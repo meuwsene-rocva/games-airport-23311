@@ -24,7 +24,7 @@
   --brand-cta-hover: #C10D1A;
   --brand-logo-red: #ED1A3B;
 
-  /* Feedbackkleuren (altijd gecombineerd met symbool en tekst) */
+  /* Feedbackkleuren (altijd gecombineerd met inline SVG-symbool en tekst) */
   --ok-bg: #E7F5EC;
   --ok-border: #26874E;
   --ok-text: #13532D;
@@ -55,7 +55,7 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --shadow-sm: 0 1px 3px rgba(54, 64, 77, 0.08);
-  --shadow-md: 0 4px 14px rgba(54, 64, 77, 0.10);
+  --shadow-md: 0 4px 16px rgba(54, 64, 77, 0.10);
 }
 
 *, *::before, *::after {
@@ -77,10 +77,18 @@ body {
   font-family: var(--font-sans);
   color: var(--text-main);
   background-color: var(--bg-page);
-  line-height: 1.5;
+  line-height: 1.48;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 :focus-visible {
@@ -91,6 +99,19 @@ body {
 svg [tabindex="0"]:focus-visible {
   outline: 3px solid #1D5FA7;
   outline-offset: 3px;
+}
+
+/* Subtiele interactieve hover- en drukfeedback voor alle klikbare SVG-onderdelen */
+svg [role="button"] {
+  transition: filter 0.14s ease, opacity 0.14s ease;
+}
+
+svg [role="button"]:hover {
+  filter: drop-shadow(0 2px 5px rgba(29, 95, 167, 0.25)) brightness(0.975);
+}
+
+svg [role="button"]:active {
+  filter: brightness(0.93);
 }
 
 .skip-link {
@@ -109,7 +130,7 @@ svg [tabindex="0"]:focus-visible {
   left: 12px;
 }
 
-/* Header & Logo (altijd linksboven op wit met ruime vrije ruimte) */
+/* Header & Logo (altijd op één compacte rij op laptop/desktop, linksboven op wit met vrije ruimte) */
 .site-header {
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
@@ -122,24 +143,25 @@ svg [tabindex="0"]:focus-visible {
 .header-inner {
   max-width: 1260px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 10px 18px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  flex-wrap: nowrap;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .logo-frame {
   background-color: #FFFFFF;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
@@ -148,7 +170,7 @@ svg [tabindex="0"]:focus-visible {
 
 .college-logo {
   display: block;
-  height: 50px;
+  height: 46px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -157,47 +179,73 @@ svg [tabindex="0"]:focus-visible {
 .header-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
+  min-width: 0;
 }
 
 .header-kicker {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-app-title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--text-main);
   margin: 0;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 920px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+  .header-controls {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .header-kicker,
+  .header-app-title {
+    white-space: normal;
+  }
 }
 
 .stat-chip {
   background: var(--bg-page);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  font-size: 0.88rem;
-  font-weight: 600;
+  padding: 6px 11px;
+  font-size: 0.85rem;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 42px;
+  white-space: nowrap;
 }
 
 .progress-track {
-  width: 92px;
+  width: 74px;
   height: 8px;
   background: #D8DFE8;
   border-radius: 999px;
@@ -208,23 +256,23 @@ svg [tabindex="0"]:focus-visible {
   height: 100%;
   background: #1D6F42;
   width: 0%;
-  transition: width 0.25s ease;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Knoppen (grote aanraakdoelen >= 44px voor tablet en muis) */
 button, .btn {
   font-family: var(--font-sans);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
   border-radius: var(--radius-sm);
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.06s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.08s ease, box-shadow 0.16s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   text-decoration: none;
   line-height: 1.25;
 }
@@ -246,6 +294,7 @@ button:disabled {
 .btn-primary:hover:not(:disabled) {
   background-color: var(--brand-cta-hover);
   border-color: var(--brand-cta-hover);
+  box-shadow: 0 3px 10px rgba(228, 0, 43, 0.22);
 }
 
 .btn-secondary {
@@ -281,24 +330,8 @@ button:disabled {
   max-width: 1260px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px;
+  padding: 14px 18px 20px;
   flex: 1;
-}
-
-.fictional-banner {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid #2B6CB0;
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  margin-bottom: 16px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 /* Werkvlakken (wit volgens huisstijl) */
@@ -307,13 +340,13 @@ button:disabled {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
 }
 
 .work-grid-2 {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.18fr 1fr;
   gap: 18px;
   align-items: start;
 }
@@ -324,18 +357,43 @@ button:disabled {
   }
 }
 
+.module-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+
 .section-heading {
-  margin: 0 0 8px 0;
-  font-size: 1.32rem;
+  margin: 0;
+  font-size: 1.24rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
-.kd-meta-row {
-  display: flex;
+.kd-subline {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+}
+
+.sim-pill {
+  background: var(--info-bg);
+  color: var(--info-text);
+  border: 1px solid #BCD4EC;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .kd-tag {
@@ -343,24 +401,85 @@ button:disabled {
   color: var(--text-main);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 0.81rem;
+  padding: 4px 9px;
+  font-size: 0.80rem;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.brief-strip {
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.90rem;
+}
+
+.brief-strip p {
+  margin: 0 0 6px 0;
+}
+
+.brief-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.brief-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text-main);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .instruction-box {
   background: #F8FAFC;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin-bottom: 16px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  font-size: 0.90rem;
 }
 
 .instruction-box p {
-  margin: 0 0 8px 0;
+  margin: 0 0 6px 0;
 }
 .instruction-box p:last-child {
   margin-bottom: 0;
+}
+
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.subtab-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* SVG Werkplek container */
@@ -368,8 +487,9 @@ button:disabled {
   background: #FFFFFF;
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 10px;
   overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(54, 64, 77, 0.04);
 }
 
 .svg-stage svg {
@@ -379,45 +499,360 @@ button:disabled {
   user-select: none;
 }
 
-/* Feedbackpaneel met symbool, tekst en hersteloptie */
-.feedback-box {
+/* Selectie-actiebalk boven palletgrid (Oefening 3 & 5) */
+.selection-banner {
+  background: var(--info-bg);
+  border: 1.5px solid #9FC2E6;
+  color: var(--info-text);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin-top: 14px;
-  border: 1.5px solid transparent;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.feedback-box[hidden] {
-  display: none !important;
+.selection-banner.is-idle {
+  background: #F8FAFC;
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* 3-koloms vergelijkingsrij voor laadeenheden (werkt ook naast elkaar op tablet 768px!) */
+.uld-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0;
+}
+
+@media (max-width: 680px) {
+  .uld-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.uld-card {
+  background: #FFFFFF;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  text-align: left;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-height: 118px;
+}
+
+.uld-card:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.uld-card.is-selected {
+  border-color: #1D5FA7;
+  background: #EAF3FC;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+.uld-card.is-correct {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+
+.uld-card.is-wrong {
+  border-color: var(--err-border);
+  background: var(--err-bg);
+}
+
+.uld-mini-svg {
+  width: 78px;
+  height: 41px;
+  display: block;
+}
+
+/* Compacte klikbare traject-pillen (vervangen laatste <select>-velden) */
+.pill-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pill-btn {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 7px 12px;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  flex: 1 1 auto;
+}
+
+.pill-btn:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.pill-btn.is-selected {
+  background: #EAF3FC;
+  border-color: #1D5FA7;
+  color: #1A4473;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+/* Realistische gespreksballonnen voor het klantgesprek (Oefening 1) */
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  animation: feedbackIn 0.22s ease-out;
+}
+
+.chat-row-student {
+  flex-direction: row-reverse;
+}
+
+.chat-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #1F4368;
+  color: #FFFFFF;
+}
+
+.chat-row-student .chat-avatar {
+  background: #1D6F42;
+}
+
+.chat-bubble {
+  background: #F0F6FC;
+  border: 1px solid #BFD5EC;
+  border-radius: 4px 12px 12px 12px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  max-width: 90%;
+}
+
+.chat-row-student .chat-bubble {
+  background: #E7F5EC;
+  border-color: #A7D7BA;
+  border-radius: 12px 4px 12px 12px;
+}
+
+.chat-speaker {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--info-text);
+  margin-bottom: 2px;
+}
+
+.chat-row-student .chat-speaker {
+  color: var(--ok-text);
+}
+
+/* Optioneel inklapbaar Formule-kladblok (Oefening 1) */
+.helper-drawer {
+  background: #F8FAFC;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+}
+
+.helper-drawer summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1A4473;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+
+/* Functionele SVG/CSS-animaties (uitgeschakeld bij prefers-reduced-motion) */
+@keyframes feedbackIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes phaseIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes conveyorScroll {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -28; }
+}
+
+@keyframes stampDrop {
+  0% { opacity: 0; transform: scale(1.6) rotate(-10deg); }
+  65% { opacity: 1; transform: scale(0.95) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+
+@keyframes slotPop {
+  0% { transform: scale(0.95); }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.phase-enter {
+  animation: phaseIn 0.28s ease-out;
+}
+
+.conveyor-flow {
+  stroke-dasharray: 10 18;
+  animation: conveyorScroll 1.1s linear infinite;
+}
+
+.conveyor-flow.is-stopped {
+  animation-play-state: paused;
+  opacity: 0.25;
+}
+
+.svg-slide-unit {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svg-arch-drop {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  transform: translateY(-26px);
+  opacity: 0;
+}
+
+.svg-arch-drop.is-dropped {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.svg-balance-group {
+  transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.svg-measure-line {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.45s ease-out, opacity 0.25s ease;
+}
+
+.svg-measure-line.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+.svg-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.svg-stamp.is-stamped {
+  animation: stampDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.svg-hotspot-pulse {
+  animation: pulseRing 2.1s ease-in-out infinite;
+}
+
+.svg-slot-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slotPop 0.24s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conveyor-flow,
+  .svg-hotspot-pulse,
+  .svg-stamp.is-stamped,
+  .svg-slot-pop,
+  .feedback-box,
+  .chat-row,
+  .phase-enter {
+    animation: none !important;
+  }
+  .svg-slide-unit,
+  .svg-arch-drop,
+  .svg-balance-group,
+  .svg-measure-line,
+  .progress-fill {
+    transition: none !important;
+  }
+  .svg-stamp.is-stamped {
+    opacity: 1;
+    transform: rotate(-4deg);
+  }
+}
+
+/* Feedbackpaneel met inline SVG-symbool, tekst en concrete hersteloptie */
+.feedback-box {
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 12px;
+  border: 1.5px solid transparent;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  animation: feedbackIn 0.2s ease-out;
 }
 
 .feedback-icon {
-  font-size: 1.3rem;
-  line-height: 1.2;
-  font-weight: 800;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .feedback-body {
   flex: 1;
+  min-width: 0;
 }
 
 .feedback-title {
   font-weight: 800;
-  margin: 0 0 4px 0;
-  font-size: 0.98rem;
+  margin: 0 0 3px 0;
+  font-size: 0.95rem;
 }
 
 .feedback-text {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.89rem;
 }
 
 .feedback-actions {
-  margin-top: 10px;
+  margin-top: 9px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -447,9 +882,16 @@ button:disabled {
 /* Formulieren & Tabellen */
 .form-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 12px;
   margin-bottom: 12px;
+  align-items: start;
+}
+
+.form-row .field-group label {
+  min-height: 2.55em;
+  display: flex;
+  align-items: flex-end;
 }
 
 .field-group {
@@ -458,14 +900,16 @@ button:disabled {
   gap: 5px;
 }
 
-.field-group label {
-  font-size: 0.88rem;
+.field-group label,
+.field-legend {
+  font-size: 0.87rem;
   font-weight: 700;
   color: var(--text-main);
+  margin: 0;
 }
 
 .field-hint {
-  font-size: 0.80rem;
+  font-size: 0.79rem;
   color: var(--text-muted);
 }
 
@@ -474,12 +918,12 @@ input[type="number"],
 select,
 textarea {
   font-family: var(--font-sans);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   color: var(--text-main);
   background: #FFFFFF;
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 9px 12px;
   min-height: 44px;
   width: 100%;
 }
@@ -491,14 +935,14 @@ input:focus, select:focus, textarea:focus {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
-  margin: 8px 0;
+  font-size: 0.88rem;
+  margin: 6px 0;
 }
 
 .data-table th,
 .data-table td {
   border: 1px solid var(--border-subtle);
-  padding: 8px 10px;
+  padding: 7px 10px;
   text-align: left;
 }
 
@@ -507,36 +951,37 @@ input:focus, select:focus, textarea:focus {
   font-weight: 700;
 }
 
-/* Keuzekaarten (bijv. dialoogopties, contractvoorstellen, laadeenheden) */
+/* Klikbare keuzekaarten & compacte radiokaarten */
 .choice-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 10px 0;
+  gap: 8px;
+  margin: 8px 0;
 }
 
 .choice-grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-  margin: 12px 0;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
 }
 
 .choice-card {
   background: #FFFFFF;
   border: 2px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 14px;
+  padding: 11px 13px;
   text-align: left;
   font-weight: 500;
+  font-size: 0.89rem;
   color: var(--text-main);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
   width: 100%;
-  min-height: 52px;
+  min-height: 48px;
 }
 
 .choice-card:hover:not(:disabled) {
@@ -560,19 +1005,80 @@ input:focus, select:focus, textarea:focus {
   background: var(--err-bg);
 }
 
-/* Vaktermen hulpkaart (altijd zonder zweven met muis bereikbaar) */
+.radio-group-block {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #FAFBFD;
+}
+
+.radio-option {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 9px 11px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  justify-content: flex-start;
+}
+
+.radio-option:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.radio-option.is-selected {
+  border-color: #1D5FA7;
+  background: #EAF3FC;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+.radio-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  margin-top: 2px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.radio-option.is-selected .radio-dot {
+  border-color: #1D5FA7;
+}
+
+.radio-option.is-selected .radio-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #1D5FA7;
+}
+
+/* Vaktermen hulpkaart */
 .glossary-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 14px 18px;
-  margin-top: 16px;
+  padding: 11px 16px;
+  margin-top: 14px;
 }
 
 .glossary-panel summary {
   font-weight: 700;
+  font-size: 0.91rem;
   cursor: pointer;
-  padding: 6px 0;
+  padding: 4px 0;
   min-height: 36px;
   list-style-position: inside;
 }
@@ -587,8 +1093,8 @@ input:focus, select:focus, textarea:focus {
 .glossary-item {
   background: var(--bg-page);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 0.87rem;
+  padding: 9px 12px;
+  font-size: 0.85rem;
 }
 
 .glossary-item strong {
@@ -601,12 +1107,13 @@ input:focus, select:focus, textarea:focus {
 .tech-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: 4px;
+  padding: 2px 8px;
   border-radius: 6px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 .tech-heavy {
   background: var(--tech-heavy-bg);
@@ -629,32 +1136,97 @@ input:focus, select:focus, textarea:focus {
   border: 1px solid #C5CED8;
 }
 
-/* Keuzemenu kaarten (alleen in index.html) */
+/* Keuzemenu kaarten (symmetrisch 2x2 grid + volle-breedte Praktijkproef met werkplekvignetten) */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 18px;
-  margin-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+@media (max-width: 740px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .menu-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.menu-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.menu-vignette {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.menu-done-badge {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.menu-card-body {
+  flex: 1;
+}
+
+.menu-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
 }
 
 .menu-card-exam {
+  grid-column: 1 / -1;
   border: 2px solid var(--text-main);
+  background: linear-gradient(90deg, #FFFFFF 0%, #F8FAFC 100%);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.menu-card-exam .menu-card-body {
+  min-width: 280px;
+  max-width: 740px;
+}
+
+.menu-card-exam .menu-card-footer {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .menu-step-num {
-  font-size: 0.80rem;
+  font-size: 0.76rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -666,8 +1238,8 @@ input:focus, select:focus, textarea:focus {
   background: #FFFFFF;
   border: 3px double var(--text-main);
   border-radius: var(--radius-md);
-  padding: 28px;
-  margin-top: 18px;
+  padding: 26px;
+  margin-top: 16px;
 }
 
 .cert-header {
@@ -677,17 +1249,17 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   gap: 16px;
   border-bottom: 2px solid var(--border-subtle);
-  padding-bottom: 18px;
-  margin-bottom: 18px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
 }
 
 .cert-logo-box {
   background: #FFFFFF;
-  padding: 8px 12px 8px 0;
+  padding: 6px 12px 6px 0;
 }
 
 .cert-logo-box img {
-  height: 62px;
+  height: 60px;
   width: auto;
   display: block;
 }
@@ -699,31 +1271,31 @@ input:focus, select:focus, textarea:focus {
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin: 16px 0;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
 }
 
 .cert-stat {
   background: #F8FAFC;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  padding: 11px 13px;
 }
 
 .cert-stat-label {
-  font-size: 0.80rem;
+  font-size: 0.79rem;
   color: var(--text-muted);
   font-weight: 700;
 }
 
 .cert-stat-value {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 800;
   margin-top: 2px;
 }
@@ -732,8 +1304,8 @@ input:focus, select:focus, textarea:focus {
 .site-footer {
   background: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
-  padding: 14px 20px;
-  font-size: 0.83rem;
+  padding: 12px 18px;
+  font-size: 0.81rem;
   color: var(--text-muted);
 }
 
@@ -743,7 +1315,7 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* Canvas / iframe & ?embed=true weergave */
@@ -753,18 +1325,18 @@ body.is-embed .embed-hide {
 }
 
 body.is-embed .main-wrap {
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
 
 body.is-embed .header-inner {
-  padding: 10px 14px;
+  padding: 8px 12px;
 }
 
 body.is-embed .college-logo {
-  height: 44px;
+  height: 40px;
 }
 
-/* Afdrukweergave (Printen / Opslaan als PDF voor Canvas) */
+/* Afdrukweergave */
 @media print {
   @page {
     size: A4 portrait;
@@ -777,7 +1349,6 @@ body.is-embed .college-logo {
   .site-header,
   .site-footer,
   .no-print,
-  .fictional-banner,
   .glossary-panel {
     display: none !important;
   }
@@ -835,161 +1406,177 @@ body.is-embed .college-logo {
           <strong id="hdr-error-count">0</strong>
         </div>
         <button type="button" class="btn-ghost" id="btn-sound-toggle" aria-pressed="true">
-          <span aria-hidden="true">🔊</span><span>Geluid aan</span>
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><path d="M15 7a4.5 4.5 0 0 1 0 6"/><path d="M17.2 4.8a7.8 7.8 0 0 1 0 10.4"/></svg><span>Geluid aan</span>
         </button>
-        <button type="button" class="btn-secondary" id="btn-reset-active">↺ Opnieuw</button>
+        <button type="button" class="btn-secondary" id="btn-reset-active"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 0 1.8-4.5L3.5 7.2"/><polyline points="3.5,3 3.5,7.2 7.7,7.2"/></svg><span>Opnieuw</span></button>
       </div>
     </div>
   </header>
 
   <main id="main-content" class="main-wrap">
 
-    <div class="fictional-banner">
-      <span><strong>Onderwijssimulatie (fictieve casussen):</strong> Alle bedrijfsnamen, routes, tariefkaarten, documentcodes en werkpleksituaties zijn fictieve oefenmodellen voor mbo-niveau 4 en geen operationeel veiligheids- of douanevoorschrift.</span>
-    </div>
-
-
 <section class="exercise-module" id="module-ex3" aria-labelledby="ex3-title">
   <div class="work-card">
-    <div class="kd-meta-row">
-      <span class="kd-tag">Oefening 3 van 5</span>
-      <span class="kd-tag">B1-K1-W1 (KD p. 7–8)</span>
-    </div>
-    <h1 class="section-heading" id="ex3-title">Laadplanning, Capaciteitskeuze &amp; Laadeenheid Opbouwen</h1>
-    <div class="instruction-box">
-      <p><strong>Werksituatie:</strong> In de loods van <em>SkyBridge Air Cargo</em> staan <strong>5 zendingen met gewone handelsgoederen</strong> klaar (totaal <strong>890 kg</strong> en <strong>5,4 m³</strong>) voor vlucht <code>SB-402</code> naar <code>MDP</code>.</p>
-      <p><strong>Jouw opdracht:</strong> Kies eerst de meest passende en kostenefficiënte fictieve laadeenheid (<code>B1-K1-W1</code>). Bouw daarna de vijf colli veilig op het SVG-laadplateau op: zware kisten onderop, breekbare dozen nooit onder een ander collo, het hoge paneelpakket onder het hoge middendeel van de opbouwmal en een goede links-rechtsbalans.</p>
+    <div class="module-top-bar">
+      <h1 class="section-heading" id="ex3-title">Laadplanning, Capaciteitskeuze &amp; Laadeenheid Opbouwen</h1>
+      <div class="kd-subline">
+        <span>Oefening 3/5 · B1-K1-W1 (KD p. 7–8)</span>
+        <span class="sim-pill"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Gewone handelsgoederen</span>
+      </div>
     </div>
 
-    <!-- STAP 1: Capaciteit & Kosten-batenafweging -->
-    <div id="ex3-step1-wrap" style="margin-bottom:18px;">
-      <h2 style="margin:0 0 8px 0; font-size:1.08rem;">Stap 1: Stem benodigde en beschikbare capaciteit af (890 kg · 5,4 m³)</h2>
-      <div class="choice-grid-2" id="ex3-uld-choices" role="group" aria-label="Kies de optimale fictieve laadeenheid">
-        <button type="button" class="choice-card" id="ex3-uld-s">
-          <strong>Fictieve Container LC-S (Klein)</strong>
-          <span style="font-size:0.87rem;">Max. laadgewicht: <strong>650 kg</strong> · Volume: <strong>3,8 m³</strong></span>
-          <span style="font-size:0.87rem;">Interne kosten: <strong>€ 140,-</strong></span>
+    <div class="brief-strip">
+      <p><strong>Werksituatie:</strong> Voor vlucht <code>SB-402</code> naar <code>MDP</code> staan <strong>5 gewone handelszendingen</strong> klaar (totaal <strong>890 kg · 5,4 m³</strong>).</p>
+      <ol class="brief-steps">
+        <li><span class="step-dot">1</span> Kies de optimale fictieve laadeenheid</li>
+        <li><span class="step-dot">2</span> Stapel veilig (zwaar onder, breekbaar boven, hoog in midden)</li>
+        <li><span class="step-dot">3</span> Laat de contourmal zakken &amp; zeker het net</li>
+      </ol>
+    </div>
+
+    <!-- STAP 1: 3-koloms vergelijkingsrij met mini-SVG-silhouetten (ook strak naast elkaar op tablet 768px) -->
+    <div id="ex3-step1-wrap" style="margin-bottom:14px;">
+      <h2 style="margin:0 0 6px 0; font-size:1.04rem;">Stap 1: Stem benodigde en beschikbare capaciteit af (890 kg · 5,4 m³)</h2>
+      <div class="uld-grid-3" id="ex3-uld-choices" role="group" aria-label="Kies de optimale fictieve laadeenheid">
+        <button type="button" class="uld-card" id="ex3-uld-s">
+          <svg class="uld-mini-svg" viewBox="0 0 88 46" aria-hidden="true"><polygon points="18,38 18,12 64,12 72,22 72,38" fill="#DCE8F5" stroke="#1F4368" stroke-width="2"/><line x1="18" y1="26" x2="72" y2="26" stroke="#1F4368" stroke-width="1.2" stroke-dasharray="3 2"/><rect x="14" y="38" width="62" height="4" rx="1.5" fill="#475569"/></svg>
+          <strong style="font-size:0.93rem;">Container LC-S (Klein)</strong>
+          <span style="font-size:0.83rem; color:var(--text-muted);">Max. <strong>650 kg</strong> · <strong>3,8 m³</strong></span>
+          <span style="font-size:0.84rem;">Kosten: <strong>€ 140,-</strong></span>
         </button>
-        <button type="button" class="choice-card" id="ex3-uld-m">
-          <strong>Fictieve Vrachtpallet VP-M (Middel)</strong>
-          <span style="font-size:0.87rem;">Max. laadgewicht: <strong>1.000 kg</strong> · Volume: <strong>6,2 m³</strong></span>
-          <span style="font-size:0.87rem;">Interne kosten: <strong>€ 210,-</strong> (zijhoogte 115 cm / midden 160 cm)</span>
+        <button type="button" class="uld-card" id="ex3-uld-m">
+          <svg class="uld-mini-svg" viewBox="0 0 88 46" aria-hidden="true"><polygon points="12,38 12,20 24,10 64,10 76,20 76,38" fill="#E7F5EC" stroke="#26874E" stroke-width="2" stroke-dasharray="4 2"/><rect x="18" y="22" width="22" height="16" rx="2" fill="#FFFFFF" stroke="#26874E" stroke-width="1.4"/><rect x="44" y="16" width="24" height="22" rx="2" fill="#FFFFFF" stroke="#26874E" stroke-width="1.4"/><rect x="8" y="38" width="72" height="4.5" rx="1.5" fill="#36404D"/></svg>
+          <strong style="font-size:0.93rem;">Vrachtpallet VP-M (Middel)</strong>
+          <span style="font-size:0.83rem; color:var(--text-muted);">Max. <strong>1.000 kg</strong> · <strong>6,2 m³</strong> (115 / 160 cm)</span>
+          <span style="font-size:0.84rem;">Kosten: <strong>€ 210,-</strong></span>
         </button>
-        <button type="button" class="choice-card" id="ex3-uld-xl">
-          <strong>Fictieve Grootpallet VP-XL (Dubbel)</strong>
-          <span style="font-size:0.87rem;">Max. laadgewicht: <strong>2.400 kg</strong> · Volume: <strong>13,0 m³</strong></span>
-          <span style="font-size:0.87rem;">Interne kosten: <strong>€ 460,-</strong></span>
+        <button type="button" class="uld-card" id="ex3-uld-xl">
+          <svg class="uld-mini-svg" viewBox="0 0 88 46" aria-hidden="true"><rect x="6" y="10" width="76" height="28" rx="3" fill="#FFF2D6" stroke="#7D4900" stroke-width="2" stroke-dasharray="4 2"/><rect x="10" y="16" width="32" height="22" rx="2" fill="#FFFFFF" stroke="#7D4900" stroke-width="1.3"/><rect x="46" y="16" width="32" height="22" rx="2" fill="#FFFFFF" stroke="#7D4900" stroke-width="1.3"/><rect x="3" y="38" width="82" height="4.5" rx="1.5" fill="#36404D"/></svg>
+          <strong style="font-size:0.93rem;">Grootpallet VP-XL (Dubbel)</strong>
+          <span style="font-size:0.83rem; color:var(--text-muted);">Max. <strong>2.400 kg</strong> · <strong>13,0 m³</strong></span>
+          <span style="font-size:0.84rem;">Kosten: <strong>€ 460,-</strong></span>
         </button>
       </div>
       <div id="ex3-fb-step1" class="feedback-box" hidden></div>
     </div>
 
-    <!-- STAP 2: Interactieve SVG Opbouwwerkplek -->
+    <!-- STAP 2: Verrijkte Interactieve SVG Opbouwwerkplek met selectiestrip & cargo-pictogrammen -->
     <div id="ex3-step2-wrap" hidden>
       <div class="work-grid-2">
-        <!-- Links: SVG Pallet + Contourmal + Balansmeter -->
         <div>
+          <div id="ex3-selection-banner" class="selection-banner is-idle" aria-live="polite">
+            <span>Klik rechts op een zending om deze te selecteren voor plaatsing op de pallet.</span>
+          </div>
+
           <div class="svg-stage" aria-label="Interactieve SVG vrachtpallet opbouwplaats">
-            <svg viewBox="0 0 580 390" role="img" aria-labelledby="ex3-svg-title ex3-svg-desc">
-              <title id="ex3-svg-title">Vrachtpallet VP-M Opbouwstation met Contourmal</title>
-              <desc id="ex3-svg-desc">Selecteer rechts een wachtende zending en klik of druk Enter op een van de zes laadposities op de pallet. Klik op een gevuld vak om het collo terug te zetten.</desc>
-              <rect x="0" y="0" width="580" height="390" fill="#F6F8FB"/>
+            <svg viewBox="0 0 580 392" role="img" aria-labelledby="ex3-svg-title ex3-svg-desc">
+              <title id="ex3-svg-title">Vrachtpallet VP-M Opbouwstation met Dalende Contourmal</title>
+              <desc id="ex3-svg-desc">Selecteer rechts een zending en klik of druk Enter op een laadpositie op de pallet. Klik op een gevuld vak om het collo terug te halen.</desc>
+              <rect x="0" y="0" width="580" height="392" fill="#F6F8FB"/>
 
-              <!-- Bovenbalk meters in SVG -->
-              <rect x="16" y="12" width="265" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="28" y="30" fill="#516072" font-size="10.5" font-weight="700">BELADING VP-M (MAX. 1.000 KG)</text>
-              <rect x="28" y="37" width="160" height="10" rx="5" fill="#E2E8F0"/>
-              <rect id="ex3-svg-wbar" x="28" y="37" width="0" height="10" rx="5" fill="#26874E"/>
-              <text id="ex3-svg-wtxt" x="268" y="46" text-anchor="end" fill="#36404D" font-size="12" font-weight="800">0 / 1000 kg</text>
+              <!-- Bovenbalk meters -->
+              <rect x="16" y="10" width="266" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="28" y="28" fill="#516072" font-size="10.2" font-weight="700">BELADING VP-M (MAX. 1.000 KG)</text>
+              <rect x="28" y="35" width="154" height="10" rx="5" fill="#E2E8F0"/>
+              <rect id="ex3-svg-wbar" x="28" y="35" width="0" height="10" rx="5" fill="#26874E" style="transition: width 0.3s ease;"/>
+              <text id="ex3-svg-wtxt" x="270" y="44" text-anchor="end" fill="#36404D" font-size="11.8" font-weight="800">0 / 1000 kg</text>
 
-              <rect x="295" y="12" width="269" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="307" y="30" fill="#516072" font-size="10.5" font-weight="700">BALANS LINKS / RECHTS (MAX. ±150 KG)</text>
-              <text id="ex3-svg-bal-txt" x="307" y="47" fill="#13532D" font-size="12" font-weight="800">L: 0 kg | M: 0 kg | R: 0 kg</text>
+              <rect x="294" y="10" width="270" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="306" y="28" fill="#516072" font-size="10.2" font-weight="700">BALANS LINKS / RECHTS (MAX. ±150 KG)</text>
+              <text id="ex3-svg-bal-txt" x="306" y="45" fill="#13532D" font-size="11.8" font-weight="800">L: 0 kg | M: 0 kg | R: 0 kg</text>
 
-              <!-- Schuine vliegtuig-contourmal (referentielijn altijd zichtbaar, boog zakt bij controle) -->
-              <polygon points="62,298 62,176 135,104 445,104 518,176 518,298" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="7 5"/>
-              <text x="290" y="95" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Fictieve Opbouwmal VP-M (schuine zijcontour 115 cm · midden 160 cm)</text>
+              <!-- Vaste referentie-contourlijn (label ruim boven de contourpil!) -->
+              <polygon points="62,298 62,174 135,102 445,102 518,174 518,298" fill="#FFFFFF" fill-opacity="0.55" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6 5"/>
+              <text x="290" y="75" text-anchor="middle" fill="#475569" font-size="10.8" font-weight="700">Fictieve Opbouwmal VP-M (zijcontour 115 cm · hoge middenzone 160 cm)</text>
 
-              <!-- Beweegbare test-contourboog -->
-              <g id="ex3-contour-arch" opacity="0.0">
-                <polyline id="ex3-arch-line" points="58,298 58,174 133,100 447,100 522,174 522,298" fill="none" stroke="#26874E" stroke-width="5"/>
+              <!-- Subtiel ladingnet met randzekering -->
+              <g id="ex3-net-overlay" opacity="0" pointer-events="none" style="transition: opacity 0.35s ease;">
+                <polyline points="66,298 66,176 138,106 442,106 514,176 514,298" fill="none" stroke="#1F4368" stroke-width="3.2" stroke-dasharray="7 5"/>
+                <circle cx="66" cy="296" r="4.5" fill="#1F4368"/>
+                <circle cx="206" cy="296" r="4.5" fill="#1F4368"/>
+                <circle cx="374" cy="296" r="4.5" fill="#1F4368"/>
+                <circle cx="514" cy="296" r="4.5" fill="#1F4368"/>
+                <line x1="66" y1="296" x2="138" y2="106" stroke="#1F4368" stroke-width="1.5" stroke-opacity="0.24" stroke-dasharray="4 4"/>
+                <line x1="514" y1="296" x2="442" y2="106" stroke="#1F4368" stroke-width="1.5" stroke-opacity="0.24" stroke-dasharray="4 4"/>
               </g>
 
-              <!-- 6 Klikbare Palletslots (3 kolommen x 2 lagen) -->
-              <!-- Bovenlaag: LB (slot 3), MB (slot 4), RB (slot 5) -->
+              <!-- 6 Klikbare Palletslots (met vector-icooncontainer per vak!) -->
               <g id="ex3-slot-3" role="button" tabindex="0" aria-label="Vak Links-Boven (onder schuine zijcontour)" style="cursor:pointer;">
-                <rect id="ex3-srect-3" x="70" y="132" width="136" height="78" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
-                <text id="ex3-slbl-3" x="138" y="166" text-anchor="middle" fill="#64748B" font-size="11" font-weight="700">Links-Boven</text>
-                <text id="ex3-ssub-3" x="138" y="184" text-anchor="middle" fill="#64748B" font-size="10">(max. standaardhoogte)</text>
+                <rect id="ex3-srect-3" x="72" y="132" width="134" height="78" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+                <g id="ex3-sico-3" pointer-events="none"></g>
+                <text id="ex3-slbl-3" x="139" y="166" text-anchor="middle" fill="#64748B" font-size="11.2" font-weight="800">Links-Boven</text>
+                <text id="ex3-ssub-3" x="139" y="185" text-anchor="middle" fill="#64748B" font-size="9.8">(zijcontour)</text>
               </g>
 
               <g id="ex3-slot-4" role="button" tabindex="0" aria-label="Vak Midden-Boven (hoge middenzone)" style="cursor:pointer;">
-                <rect id="ex3-srect-4" x="222" y="114" width="136" height="96" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
-                <text id="ex3-slbl-4" x="290" y="158" text-anchor="middle" fill="#64748B" font-size="11" font-weight="700">Midden-Boven</text>
-                <text id="ex3-ssub-4" x="290" y="176" text-anchor="middle" fill="#64748B" font-size="10">(middenzone)</text>
+                <rect id="ex3-srect-4" x="223" y="114" width="134" height="96" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+                <g id="ex3-sico-4" pointer-events="none"></g>
+                <text id="ex3-slbl-4" x="290" y="158" text-anchor="middle" fill="#64748B" font-size="11.2" font-weight="800">Midden-Boven</text>
+                <text id="ex3-ssub-4" x="290" y="176" text-anchor="middle" fill="#64748B" font-size="9.8">(middenzone)</text>
               </g>
 
               <g id="ex3-slot-5" role="button" tabindex="0" aria-label="Vak Rechts-Boven (onder schuine zijcontour)" style="cursor:pointer;">
-                <rect id="ex3-srect-5" x="374" y="132" width="136" height="78" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
-                <text id="ex3-slbl-5" x="442" y="166" text-anchor="middle" fill="#64748B" font-size="11" font-weight="700">Rechts-Boven</text>
-                <text id="ex3-ssub-5" x="442" y="184" text-anchor="middle" fill="#64748B" font-size="10">(max. standaardhoogte)</text>
+                <rect id="ex3-srect-5" x="374" y="132" width="134" height="78" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+                <g id="ex3-sico-5" pointer-events="none"></g>
+                <text id="ex3-slbl-5" x="441" y="166" text-anchor="middle" fill="#64748B" font-size="11.2" font-weight="800">Rechts-Boven</text>
+                <text id="ex3-ssub-5" x="441" y="185" text-anchor="middle" fill="#64748B" font-size="9.8">(zijcontour)</text>
               </g>
 
-              <!-- Onderlaag: LO (slot 0), MO (slot 1), RO (slot 2) -->
               <g id="ex3-slot-0" role="button" tabindex="0" aria-label="Vak Links-Onder op palletvloer" style="cursor:pointer;">
-                <rect id="ex3-srect-0" x="70" y="216" width="136" height="80" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
-                <text id="ex3-slbl-0" x="138" y="252" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Links-Onder</text>
-                <text id="ex3-ssub-0" x="138" y="270" text-anchor="middle" fill="#64748B" font-size="10">(draagvloer)</text>
+                <rect id="ex3-srect-0" x="72" y="216" width="134" height="80" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+                <g id="ex3-sico-0" pointer-events="none"></g>
+                <text id="ex3-slbl-0" x="139" y="252" text-anchor="middle" fill="#475569" font-size="11.2" font-weight="800">Links-Onder</text>
+                <text id="ex3-ssub-0" x="139" y="271" text-anchor="middle" fill="#64748B" font-size="9.8">(draagvloer)</text>
               </g>
 
-              <g id="ex3-slot-1" role="button" tabindex="0" aria-label="Vak Midden-Onder op palletvloer" style="cursor:pointer;">
-                <rect id="ex3-srect-1" x="222" y="216" width="136" height="80" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
-                <text id="ex3-slbl-1" x="290" y="252" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Midden-Onder</text>
-                <text id="ex3-ssub-1" x="290" y="270" text-anchor="middle" fill="#64748B" font-size="10">(draagvloer · hoge zone)</text>
+              <g id="ex3-slot-1" role="button" tabindex="0" aria-label="Vak Midden-Onder op palletvloer (hoge zone)" style="cursor:pointer;">
+                <rect id="ex3-srect-1" x="223" y="216" width="134" height="80" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+                <g id="ex3-sico-1" pointer-events="none"></g>
+                <text id="ex3-slbl-1" x="290" y="252" text-anchor="middle" fill="#475569" font-size="11.2" font-weight="800">Midden-Onder</text>
+                <text id="ex3-ssub-1" x="290" y="271" text-anchor="middle" fill="#64748B" font-size="9.8">(draagvloer · hoog)</text>
               </g>
 
               <g id="ex3-slot-2" role="button" tabindex="0" aria-label="Vak Rechts-Onder op palletvloer" style="cursor:pointer;">
-                <rect id="ex3-srect-2" x="374" y="216" width="136" height="80" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
-                <text id="ex3-slbl-2" x="442" y="252" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Rechts-Onder</text>
-                <text id="ex3-ssub-2" x="442" y="270" text-anchor="middle" fill="#64748B" font-size="10">(draagvloer)</text>
+                <rect id="ex3-srect-2" x="374" y="216" width="134" height="80" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+                <g id="ex3-sico-2" pointer-events="none"></g>
+                <text id="ex3-slbl-2" x="441" y="252" text-anchor="middle" fill="#475569" font-size="11.2" font-weight="800">Rechts-Onder</text>
+                <text id="ex3-ssub-2" x="441" y="271" text-anchor="middle" fill="#64748B" font-size="9.8">(draagvloer)</text>
               </g>
 
-              <!-- Ladingnet overlay bij succesvolle zekering -->
-              <g id="ex3-net-overlay" opacity="0.0" pointer-events="none">
-                <line x1="70" y1="298" x2="145" y2="112" stroke="#1F4368" stroke-width="2" stroke-dasharray="4 3"/>
-                <line x1="200" y1="298" x2="275" y2="112" stroke="#1F4368" stroke-width="2" stroke-dasharray="4 3"/>
-                <line x1="350" y1="298" x2="310" y2="112" stroke="#1F4368" stroke-width="2" stroke-dasharray="4 3"/>
-                <line x1="510" y1="298" x2="435" y2="112" stroke="#1F4368" stroke-width="2" stroke-dasharray="4 3"/>
-                <line x1="68" y1="215" x2="512" y2="215" stroke="#1F4368" stroke-width="2" stroke-dasharray="4 3"/>
+              <!-- Vloeiend dalende test-contourmal -->
+              <g id="ex3-contour-arch" class="svg-arch-drop" pointer-events="none">
+                <polyline id="ex3-arch-line" points="58,298 58,172 133,98 447,98 522,172 522,298" fill="none" stroke="#26874E" stroke-width="5" stroke-linejoin="round"/>
+                <rect id="ex3-arch-tag" x="218" y="88" width="144" height="20" rx="10" fill="#26874E"/>
+                <text id="ex3-arch-tagtxt" x="290" y="102" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">CONTOUR VRIJ ✓</text>
               </g>
 
-              <!-- Aluminium palletplaat + rollerbed -->
+              <!-- Aluminium palletplaat + rollen -->
               <rect x="48" y="298" width="484" height="14" rx="3" fill="#64748B" stroke="#36404D" stroke-width="1.5"/>
-              <circle cx="90" cy="322" r="8" fill="#475569"/>
-              <circle cx="170" cy="322" r="8" fill="#475569"/>
-              <circle cx="250" cy="322" r="8" fill="#475569"/>
-              <circle cx="330" cy="322" r="8" fill="#475569"/>
-              <circle cx="410" cy="322" r="8" fill="#475569"/>
-              <circle cx="490" cy="322" r="8" fill="#475569"/>
+              <circle cx="90" cy="322" r="7.5" fill="#475569"/><circle cx="170" cy="322" r="7.5" fill="#475569"/>
+              <circle cx="250" cy="322" r="7.5" fill="#475569"/><circle cx="330" cy="322" r="7.5" fill="#475569"/>
+              <circle cx="410" cy="322" r="7.5" fill="#475569"/><circle cx="490" cy="322" r="7.5" fill="#475569"/>
 
-              <!-- Balans-wip onderaan -->
-              <polygon points="290,342 278,364 302,364" fill="#36404D"/>
-              <line id="ex3-balance-beam" x1="170" y1="342" x2="410" y2="342" stroke="#26874E" stroke-width="5" stroke-linecap="round"/>
+              <!-- Soepel kantelende balanswip onderaan -->
+              <polygon points="290,344 278,368 302,368" fill="#36404D"/>
+              <g id="ex3-balance-group" class="svg-balance-group">
+                <line id="ex3-balance-beam" x1="170" y1="344" x2="410" y2="344" stroke="#26874E" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="170" cy="344" r="4" fill="#36404D"/>
+                <circle cx="410" cy="344" r="4" fill="#36404D"/>
+              </g>
             </svg>
           </div>
         </div>
 
-        <!-- Rechts: Wachtende gewone zendingen + Contourcheck knop -->
         <div>
-          <h2 style="margin:0 0 6px 0; font-size:1.08rem;">Stap 2: Plaats de 5 zendingen (gewone handelsgoederen)</h2>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 10px 0;">
-            1. Klik op een zending hieronder om deze te selecteren. 2. Klik op een vak op de SVG-pallet om te plaatsen (klik op een gevuld palletvak om een collo terug te halen).
+          <h2 style="margin:0 0 4px 0; font-size:1.04rem;">Stap 2: Plaats de 5 zendingen op het laadgrid</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 8px 0;">
+            Klik een zending aan en klik daarna op een vak links (klik op een gevuld vak om terug te halen).
           </p>
 
           <div id="ex3-cargo-list" class="choice-list" role="group" aria-label="Wachtende zendingen op de loodsvloer"></div>
 
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
-            <button type="button" class="btn-primary" id="ex3-btn-check-contour">Contourmal laten zakken &amp; ladingnet zekeren</button>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <button type="button" class="btn-primary" id="ex3-btn-check-contour">Contourmal laten zakken &amp; net zekeren</button>
             <button type="button" class="btn-ghost" id="ex3-btn-clear-pallet">Pallet leegmaken</button>
           </div>
 
@@ -1001,10 +1588,10 @@ body.is-embed .college-logo {
     <details class="glossary-panel">
       <summary>Vaktermen &amp; opbouwregels bij Oefening 3 (klik om te openen)</summary>
       <div class="glossary-grid">
-        <div class="glossary-item"><strong>Laadeenheid (ULD-oefenmodel)</strong>Gestandaardiseerde vliegtuigpallet of container waarmee losse colli als één veilige eenheid worden geladen.</div>
+        <div class="glossary-item"><strong>Laadeenheid (ULD-oefenmodel)</strong>Gestandaardiseerde vliegtuigpallet of container waarmee losse colli als één eenheid worden geladen.</div>
         <div class="glossary-item"><strong>Contourmal (Opbouwboog)</strong>Mal waarmee in de loods wordt gecontroleerd of de opgebouwde vracht nergens buiten de romp-vorm uitsteekt.</div>
-        <div class="glossary-item"><strong>Stapelvolgorde gewone vracht</strong>Zware kisten altijd op de onderlaag; lichte en breekbare dozen bovenop zodat verpakkingen niet bezwijken.</div>
-        <div class="glossary-item"><strong>Gewichtsverdeling / Balans</strong>Verdeel het gewicht gelijkmatig tussen links en rechts zodat het zwaartepunt stabiel rond het midden blijft.</div>
+        <div class="glossary-item"><strong>Stapelvolgorde gewone vracht</strong>Zware kisten altijd op de onderlaag; breekbare dozen bovenop zonder bovenlading.</div>
+        <div class="glossary-item"><strong>Gewichtsverdeling / Balans</strong>Verdeel het gewicht gelijkmatig tussen links en rechts (binnen ±150 kg) zodat het zwaartepunt stabiel blijft.</div>
       </div>
     </details>
   </div>
@@ -1014,8 +1601,8 @@ body.is-embed .college-logo {
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>MBO College Airport (ROC van Amsterdam) · Oefengames KD 23311 Luchtvracht – Air cargo specialist (25778, mbo-niveau 4)</span>
-      <span>Fictieve onderwijscasussen · Geen opslag van persoonsgegevens</span>
+      <span>MBO College Airport (ROC van Amsterdam) · KD 23311 Luchtvracht – Air cargo specialist (25778, niveau 4)</span>
+      <span>Fictieve onderwijscasussen (geen operationeel voorschrift) · Geen opslag van persoonsgegevens</span>
     </div>
   </footer>
 
@@ -1024,7 +1611,15 @@ body.is-embed .college-logo {
 (function() {
   'use strict';
 
-  /* Detecteer ?embed=true of plaatsing in een iframe (Canvas) */
+  var SVG_ICONS = {
+    soundOn: '<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><path d="M15 7a4.5 4.5 0 0 1 0 6"/><path d="M17.2 4.8a7.8 7.8 0 0 1 0 10.4"/></svg>',
+    soundOff: '<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><line x1="15" y1="7.5" x2="19" y2="12.5"/><line x1="19" y1="7.5" x2="15" y2="12.5"/></svg>',
+    ok: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><polyline points="7,11.5 9.8,14.2 15.2,8.3"/></svg>',
+    warn: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L20 18.5H2L11 3Z"/><line x1="11" y1="9" x2="11" y2="13.2"/><circle cx="11" cy="16" r="0.9" fill="currentColor"/></svg>',
+    err: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><line x1="7.5" y1="7.5" x2="14.5" y2="14.5"/><line x1="14.5" y1="7.5" x2="7.5" y2="14.5"/></svg>',
+    info: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><line x1="11" y1="10" x2="11" y2="15.2"/><circle cx="11" cy="6.8" r="0.9" fill="currentColor"/></svg>'
+  };
+
   function detectEmbedMode() {
     var params = new URLSearchParams(window.location.search);
     var isParamEmbed = params.get('embed') === 'true' || params.get('embed') === '1';
@@ -1040,7 +1635,6 @@ body.is-embed .college-logo {
     return isParamEmbed || isInIframe;
   }
 
-  /* Subtiel, uitschakelbaar Web Audio geluid (geen externe audiobestanden, geen opslag van persoonsgegevens) */
   var SoundFX = {
     enabled: true,
     ctx: null,
@@ -1052,8 +1646,8 @@ body.is-embed .college-logo {
         self.enabled = !self.enabled;
         btn.setAttribute('aria-pressed', self.enabled ? 'true' : 'false');
         btn.innerHTML = self.enabled
-          ? '<span aria-hidden="true">🔊</span><span>Geluid aan</span>'
-          : '<span aria-hidden="true">🔇</span><span>Geluid uit</span>';
+          ? (SVG_ICONS.soundOn + '<span>Geluid aan</span>')
+          : (SVG_ICONS.soundOff + '<span>Geluid uit</span>');
         if (self.enabled) self.play('tap');
       });
     },
@@ -1114,7 +1708,69 @@ body.is-embed .college-logo {
     }
   };
 
-  /* Toetsenbordondersteuning voor interactieve SVG-elementen met role="button" en tabindex="0" */
+  function animateNumber(el, targetVal, suffix, decimals, durationMs) {
+    if (!el) return;
+    var dec = typeof decimals === 'number' ? decimals : 1;
+    var suf = suffix || '';
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      el.textContent = targetVal.toFixed(dec).replace('.', ',') + suf;
+      return;
+    }
+    var dur = durationMs || 380;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (targetVal * eased).toFixed(dec).replace('.', ',') + suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderRadioGroup(containerId, items, selectedVal, onChange) {
+    var wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    items.forEach(function(item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = containerId + '-opt-' + idx;
+      btn.setAttribute('data-val', item.val);
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', selectedVal === item.val ? 'true' : 'false');
+      btn.className = 'radio-option' + (selectedVal === item.val ? ' is-selected' : '');
+      btn.innerHTML = '<span class="radio-dot" aria-hidden="true"></span><span>' + item.text + '</span>';
+      btn.addEventListener('click', function() {
+        SoundFX.play('tap');
+        onChange(item.val);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderPillSelector(containerId, items, selectedVal, onChange) {
+    var wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    items.forEach(function(item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = containerId + '-pill-' + idx;
+      btn.setAttribute('data-val', item.val);
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', selectedVal === item.val ? 'true' : 'false');
+      btn.className = 'pill-btn' + (selectedVal === item.val ? ' is-selected' : '');
+      btn.textContent = item.text;
+      btn.addEventListener('click', function() {
+        SoundFX.play('tap');
+        onChange(item.val);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
   function bindSvgKeyboard(root) {
     var container = root || document;
     container.addEventListener('keydown', function(ev) {
@@ -1127,7 +1783,6 @@ body.is-embed .college-logo {
     });
   }
 
-  /* Helper om voortgang en foutenteller in de bovenbalk bij te werken */
   function updateHeaderStats(opts) {
     if (typeof opts.progressPct === 'number') {
       var fill = document.getElementById('hdr-progress-fill');
@@ -1143,7 +1798,12 @@ body.is-embed .college-logo {
     }
   }
 
-  /* Helper voor rijke feedback met symbool, ketengevolg en concrete herstelknoppen */
+  function notifyExerciseDone(exNum) {
+    if (window.AirportMenuProgress && typeof window.AirportMenuProgress.markDone === 'function') {
+      window.AirportMenuProgress.markDone(exNum);
+    }
+  }
+
   function renderFeedback(el, cfg) {
     if (!el) return;
     if (!cfg) {
@@ -1152,7 +1812,6 @@ body.is-embed .college-logo {
       return;
     }
     var kind = cfg.kind || 'info';
-    var icons = { ok: '✓', warn: '⚠', err: '⛔', info: 'ℹ' };
     var cls = {
       ok: 'feedback-box feedback-ok',
       warn: 'feedback-box feedback-warn',
@@ -1163,17 +1822,11 @@ body.is-embed .college-logo {
     el.hidden = false;
     el.setAttribute('role', kind === 'err' || kind === 'warn' ? 'alert' : 'status');
 
-    var html = '<div class="feedback-icon" aria-hidden="true">' + (icons[kind] || 'ℹ') + '</div>';
+    var html = (SVG_ICONS[kind] || SVG_ICONS.info);
     html += '<div class="feedback-body">';
-    if (cfg.title) {
-      html += '<p class="feedback-title">' + cfg.title + '</p>';
-    }
-    if (cfg.text) {
-      html += '<p class="feedback-text">' + cfg.text + '</p>';
-    }
-    if (cfg.actions && cfg.actions.length) {
-      html += '<div class="feedback-actions"></div>';
-    }
+    if (cfg.title) html += '<p class="feedback-title">' + cfg.title + '</p>';
+    if (cfg.text) html += '<p class="feedback-text">' + cfg.text + '</p>';
+    if (cfg.actions && cfg.actions.length) html += '<div class="feedback-actions"></div>';
     html += '</div>';
     el.innerHTML = html;
 
@@ -1194,8 +1847,12 @@ body.is-embed .college-logo {
   window.AirportGameCore = {
     detectEmbedMode: detectEmbedMode,
     SoundFX: SoundFX,
+    animateNumber: animateNumber,
+    renderRadioGroup: renderRadioGroup,
+    renderPillSelector: renderPillSelector,
     bindSvgKeyboard: bindSvgKeyboard,
     updateHeaderStats: updateHeaderStats,
+    notifyExerciseDone: notifyExerciseDone,
     renderFeedback: renderFeedback
   };
 
@@ -1211,21 +1868,37 @@ body.is-embed .college-logo {
   'use strict';
 
   var ITEMS = [
-    { id: 'M1', name: 'Kist M1 – Stalen machineframes', weight: 320, kind: 'heavy', badge: 'ZWAAR · Onderlaag', badgeCls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
-    { id: 'M2', name: 'Krat M2 – Pompbehuizingen', weight: 280, kind: 'heavy', badge: 'ZWAAR · Onderlaag', badgeCls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
-    { id: 'T3', name: 'Dozen T3 – Kantoorstoelen', weight: 140, kind: 'normal', badge: 'STAPELBAAR', badgeCls: 'tech-badge tech-normal', fill: '#ECEFF3', stroke: '#475569' },
-    { id: 'V4', name: 'Dozen V4 – Glazen lampenkappen', weight: 70, kind: 'fragile', badge: 'BREEKBAAR · Niet onder ander collo', badgeCls: 'tech-badge tech-fragile', fill: '#E0F4F7', stroke: '#0D5964' },
-    { id: 'D5', name: 'Pakket D5 – Hoge beurswand (145 cm)', weight: 80, kind: 'tall', badge: 'HOOG FORMAAT · Alleen middenzone', badgeCls: 'tech-badge tech-tall', fill: '#FFF2D6', stroke: '#7D4900' }
+    { id: 'M1', name: 'Kist M1 – Machineframes', weight: 320, kind: 'heavy', badge: 'ZWAAR · Onderlaag', shortTag: 'ZWAAR · ONDERLAAG', badgeCls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
+    { id: 'M2', name: 'Krat M2 – Pompbehuizingen', weight: 280, kind: 'heavy', badge: 'ZWAAR · Onderlaag', shortTag: 'ZWAAR · ONDERLAAG', badgeCls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
+    { id: 'T3', name: 'Dozen T3 – Kantoorstoelen', weight: 140, kind: 'normal', badge: 'STAPELBAAR', shortTag: 'STAPELBAAR', badgeCls: 'tech-badge tech-normal', fill: '#ECEFF3', stroke: '#475569' },
+    { id: 'V4', name: 'Dozen V4 – Lampenkappen', weight: 70, kind: 'fragile', badge: 'BREEKBAAR · Bovenop', shortTag: 'BREEKBAAR', badgeCls: 'tech-badge tech-fragile', fill: '#E0F4F7', stroke: '#0D5964' },
+    { id: 'D5', name: 'Pakket D5 – Beurswand 145 cm', weight: 80, kind: 'tall', badge: 'HOOG · Middenzone', shortTag: 'HOOG 145 CM · MIDDEN', badgeCls: 'tech-badge tech-tall', fill: '#FFF2D6', stroke: '#7D4900' }
   ];
 
   var SLOT_META = [
-    { idx: 0, name: 'Links-Onder', sub: '(draagvloer)', col: 'L', layer: 'bottom' },
-    { idx: 1, name: 'Midden-Onder', sub: '(draagvloer · hoge zone)', col: 'M', layer: 'bottom' },
-    { idx: 2, name: 'Rechts-Onder', sub: '(draagvloer)', col: 'R', layer: 'bottom' },
-    { idx: 3, name: 'Links-Boven', sub: '(schuine zijcontour)', col: 'L', layer: 'top', below: 0 },
-    { idx: 4, name: 'Midden-Boven', sub: '(middenzone)', col: 'M', layer: 'top', below: 1 },
-    { idx: 5, name: 'Rechts-Boven', sub: '(schuine zijcontour)', col: 'R', layer: 'top', below: 2 }
+    { idx: 0, name: 'Links-Onder', sub: '(draagvloer)', col: 'L', layer: 'bottom', cx: 139, topY: 224 },
+    { idx: 1, name: 'Midden-Onder', sub: '(draagvloer · hoog)', col: 'M', layer: 'bottom', cx: 290, topY: 224 },
+    { idx: 2, name: 'Rechts-Onder', sub: '(draagvloer)', col: 'R', layer: 'bottom', cx: 441, topY: 224 },
+    { idx: 3, name: 'Links-Boven', sub: '(zijcontour)', col: 'L', layer: 'top', below: 0, cx: 139, topY: 140 },
+    { idx: 4, name: 'Midden-Boven', sub: '(middenzone)', col: 'M', layer: 'top', below: 1, cx: 290, topY: 124 },
+    { idx: 5, name: 'Rechts-Boven', sub: '(zijcontour)', col: 'R', layer: 'top', below: 2, cx: 441, topY: 140 }
   ];
+
+  function cargoPictogram(kind, cx, y, color) {
+    if (kind === 'heavy') {
+      return '<path d="M' + (cx - 8) + ',' + (y + 13) + ' L' + (cx - 5) + ',' + (y + 4) + ' H' + (cx + 5) + ' L' + (cx + 8) + ',' + (y + 13) + ' Z" fill="none" stroke="' + color + '" stroke-width="1.8"/>' +
+        '<circle cx="' + cx + '" cy="' + (y + 2) + '" r="2.2" fill="none" stroke="' + color + '" stroke-width="1.5"/>';
+    }
+    if (kind === 'fragile') {
+      return '<path d="M' + (cx - 5) + ',' + (y + 1) + ' H' + (cx + 5) + ' L' + (cx + 3) + ',' + (y + 8) + ' Q' + cx + ',' + (y + 10) + ' ' + (cx - 3) + ',' + (y + 8) + ' Z M' + cx + ',' + (y + 9) + ' V' + (y + 14) + ' M' + (cx - 4) + ',' + (y + 14) + ' H' + (cx + 4) + '" fill="none" stroke="' + color + '" stroke-width="1.6" stroke-linecap="round"/>';
+    }
+    if (kind === 'tall') {
+      return '<path d="M' + cx + ',' + (y + 1) + ' V' + (y + 17) + ' M' + (cx - 4) + ',' + (y + 5) + ' L' + cx + ',' + (y + 1) + ' L' + (cx + 4) + ',' + (y + 5) + ' M' + (cx - 4) + ',' + (y + 13) + ' L' + cx + ',' + (y + 17) + ' L' + (cx + 4) + ',' + (y + 13) + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    return '<rect x="' + (cx - 8) + '" y="' + (y + 7) + '" width="7" height="6" rx="1" fill="none" stroke="' + color + '" stroke-width="1.5"/>' +
+      '<rect x="' + (cx + 1) + '" y="' + (y + 7) + '" width="7" height="6" rx="1" fill="none" stroke="' + color + '" stroke-width="1.5"/>' +
+      '<rect x="' + (cx - 3.5) + '" y="' + (y + 1) + '" width="7" height="6" rx="1" fill="none" stroke="' + color + '" stroke-width="1.5"/>';
+  }
 
   var state = {
     errors: 0,
@@ -1254,21 +1927,23 @@ body.is-embed .college-logo {
   function syncHeader() {
     if (!isActiveModule()) return;
     var placedCount = state.slots.filter(Boolean).length;
-    var pct = 0;
-    if (state.completed) pct = 100;
-    else if (state.uldChosen) pct = 25 + placedCount * 12;
+    var pct = state.completed ? 100 : (state.uldChosen ? 25 + placedCount * 12 : 0);
     window.AirportGameCore.updateHeaderStats({
       progressPct: pct,
-      progressLabel: state.completed ? 'Laadplan voltooid ✓' : (placedCount + ' / 5 colli geplaatst'),
+      progressLabel: state.completed ? '5/5 ✓' : (placedCount + '/5 colli'),
       errors: state.errors
     });
+  }
+
+  function resetArchAndNet() {
+    document.getElementById('ex3-contour-arch').classList.remove('is-dropped');
+    document.getElementById('ex3-net-overlay').setAttribute('opacity', '0');
   }
 
   function chooseUld(choice) {
     var fbEl = document.getElementById('ex3-fb-step1');
     ['s', 'm', 'xl'].forEach(function(k) {
-      var b = document.getElementById('ex3-uld-' + k);
-      b.classList.remove('is-correct', 'is-wrong');
+      document.getElementById('ex3-uld-' + k).classList.remove('is-correct', 'is-wrong');
     });
 
     if (choice === 'm') {
@@ -1280,7 +1955,7 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'ok',
         title: 'Optimale capaciteits- en kostenkeuze (VP-M)',
-        text: '890 kg en 5,4 m³ passen veilig binnen VP-M (max. 1.000 kg / 6,2 m³) tegen de laagste passende kosten (€ 210,-). Bouw nu hieronder de vijf zendingen op.'
+        text: '890 kg en 5,4 m³ passen veilig binnen VP-M (max. 1.000 kg / 6,2 m³) tegen € 210,-. Bouw nu hieronder de 5 colli op.'
       });
     } else if (choice === 's') {
       state.errors += 1;
@@ -1290,7 +1965,7 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
         title: 'Te weinig capaciteit (overbelading)',
-        text: 'Gevolg: Container LC-S mag maximaal 650 kg en 3,8 m³ dragen, terwijl de vijf zendingen samen 890 kg en 5,4 m³ zijn. Hersteloptie: kies een laadeenheid met minimaal 890 kg en 5,4 m³ capaciteit.',
+        text: 'Gevolg: Container LC-S mag maximaal 650 kg en 3,8 m³ dragen, terwijl de zendingen samen 890 kg en 5,4 m³ zijn.',
         actions: [{
           label: 'Hersteloptie: Selecteer Vrachtpallet VP-M (1.000 kg · 6,2 m³)',
           onClick: function() { chooseUld('m'); }
@@ -1303,13 +1978,29 @@ body.is-embed .college-logo {
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'warn',
-        title: 'Onnodig hoge kosten en leegstand (kosten-batenanalyse B1-K1-W1)',
-        text: 'Gevolg: Grootpallet VP-XL kost € 460,- en blijft voor meer dan de helft leeg, terwijl VP-M (€ 210,-) ruim voldoende capaciteit heeft. Hersteloptie: kies de kostenefficiënte VP-M pallet.',
+        title: 'Onnodig hoge kosten en leegstand (B1-K1-W1)',
+        text: 'Gevolg: Grootpallet VP-XL kost € 460,- en blijft meer dan half leeg, terwijl VP-M (€ 210,-) ruim volstaat.',
         actions: [{
           label: 'Hersteloptie: Selecteer Vrachtpallet VP-M (€ 210,-)',
           onClick: function() { chooseUld('m'); }
         }]
       });
+    }
+  }
+
+  function updateSelectionBanner() {
+    var banner = document.getElementById('ex3-selection-banner');
+    if (!banner) return;
+    if (state.selectedItemId) {
+      var it = getItem(state.selectedItemId);
+      banner.className = 'selection-banner';
+      banner.innerHTML = '<span>Geselecteerd: <strong>' + it.name + ' (' + it.weight + ' kg)</strong> — klik nu op een vak op de pallet.</span>';
+    } else {
+      var placedCount = state.slots.filter(Boolean).length;
+      banner.className = 'selection-banner is-idle';
+      banner.innerHTML = placedCount === 5
+        ? '<span>Alle 5 zendingen staan op de pallet. Laat nu de contourmal zakken!</span>'
+        : '<span>Klik rechts op een zending om deze te selecteren (of klik op een geplaatst collo om te verplaatsen).</span>';
     }
   }
 
@@ -1323,15 +2014,15 @@ body.is-embed .college-logo {
       btn.id = 'ex3-item-' + item.id;
       btn.className = 'choice-card' + (state.selectedItemId === item.id ? ' is-selected' : '');
       var locText = placedSlot >= 0
-        ? ('✓ Geplaatst op: ' + SLOT_META[placedSlot].name + ' (klik om te verplaatsen)')
-        : (state.selectedItemId === item.id ? '→ Geselecteerd: klik nu op een palletvak links' : 'Wacht op loodsvloer — klik om te selecteren');
+        ? ('✓ Op ' + SLOT_META[placedSlot].name + ' (klik om te verplaatsen)')
+        : (state.selectedItemId === item.id ? '→ Geselecteerd: klik op een vak links' : 'Wacht op loodsvloer — klik om te selecteren');
 
       btn.innerHTML =
-        '<div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
-        '<strong>' + item.name + ' (' + item.weight + ' kg)</strong>' +
+        '<div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px;">' +
+        '<strong style="font-size:0.89rem;">' + item.name + ' (' + item.weight + ' kg)</strong>' +
         '<span class="' + item.badgeCls + '">' + item.badge + '</span>' +
         '</div>' +
-        '<span style="font-size:0.83rem; color:var(--text-muted);">' + locText + '</span>';
+        '<span style="font-size:0.81rem; color:var(--text-muted);">' + locText + '</span>';
 
       btn.addEventListener('click', function() {
         window.AirportGameCore.SoundFX.play('tap');
@@ -1341,8 +2032,7 @@ body.is-embed .college-logo {
         } else {
           state.selectedItemId = (state.selectedItemId === item.id) ? null : item.id;
         }
-        document.getElementById('ex3-contour-arch').setAttribute('opacity', '0');
-        document.getElementById('ex3-net-overlay').setAttribute('opacity', '0');
+        resetArchAndNet();
         renderAll();
       });
       wrap.appendChild(btn);
@@ -1352,11 +2042,41 @@ body.is-embed .college-logo {
   function renderPalletSvg() {
     var totalW = 0, wL = 0, wM = 0, wR = 0;
 
+    var tallFillsMid = (state.slots[1] === 'D5' && !state.slots[4]);
+    document.getElementById('ex3-slot-4').style.display = tallFillsMid ? 'none' : '';
+
     SLOT_META.forEach(function(sm) {
       var itemId = state.slots[sm.idx];
       var rect = document.getElementById('ex3-srect-' + sm.idx);
+      var ico = document.getElementById('ex3-sico-' + sm.idx);
       var lbl = document.getElementById('ex3-slbl-' + sm.idx);
       var sub = document.getElementById('ex3-ssub-' + sm.idx);
+
+      var iconY = sm.topY;
+      if (sm.idx === 1) {
+        if (tallFillsMid) {
+          rect.setAttribute('y', '114');
+          rect.setAttribute('height', '182');
+          iconY = 162;
+          lbl.setAttribute('y', '202');
+          sub.setAttribute('y', '222');
+        } else {
+          rect.setAttribute('y', '216');
+          rect.setAttribute('height', '80');
+          iconY = 223;
+          lbl.setAttribute('y', '257');
+          sub.setAttribute('y', '275');
+        }
+      } else if (sm.layer === 'bottom') {
+        lbl.setAttribute('y', itemId ? '257' : '252');
+        sub.setAttribute('y', itemId ? '275' : '271');
+      } else if (sm.idx === 4) {
+        lbl.setAttribute('y', itemId ? '164' : '158');
+        sub.setAttribute('y', itemId ? '182' : '176');
+      } else {
+        lbl.setAttribute('y', itemId ? '174' : '166');
+        sub.setAttribute('y', itemId ? '192' : '185');
+      }
 
       if (itemId) {
         var it = getItem(itemId);
@@ -1368,15 +2088,17 @@ body.is-embed .college-logo {
         rect.setAttribute('fill', it.fill);
         rect.setAttribute('stroke', it.stroke);
         rect.removeAttribute('stroke-dasharray');
+        ico.innerHTML = cargoPictogram(it.kind, sm.cx, iconY, it.stroke);
         lbl.textContent = it.id + ' · ' + it.weight + ' kg';
         lbl.setAttribute('fill', '#1E293B');
-        sub.textContent = it.badge.split(' · ')[0];
+        sub.textContent = it.shortTag;
         sub.setAttribute('fill', it.stroke);
       } else {
         rect.setAttribute('fill', state.selectedItemId ? '#F0F7FF' : '#FFFFFF');
         rect.setAttribute('stroke', state.selectedItemId ? '#1D5FA7' : (sm.layer === 'top' ? '#94A3B8' : '#64748B'));
         if (sm.layer === 'top') rect.setAttribute('stroke-dasharray', '5 4');
         else rect.removeAttribute('stroke-dasharray');
+        ico.innerHTML = '';
         lbl.textContent = sm.name;
         lbl.setAttribute('fill', '#64748B');
         sub.textContent = sm.sub;
@@ -1384,7 +2106,7 @@ body.is-embed .college-logo {
       }
     });
 
-    var pctW = Math.min(160, Math.round((totalW / 1000) * 160));
+    var pctW = Math.min(154, Math.round((totalW / 1000) * 154));
     document.getElementById('ex3-svg-wbar').setAttribute('width', String(pctW));
     document.getElementById('ex3-svg-wtxt').textContent = totalW + ' / 1000 kg';
 
@@ -1394,22 +2116,28 @@ body.is-embed .college-logo {
     var balanced = Math.abs(diffLR) <= 150;
     balEl.setAttribute('fill', balanced ? '#13532D' : '#B84227');
 
-    var tilt = Math.max(-14, Math.min(14, Math.round(diffLR / 28)));
-    var beam = document.getElementById('ex3-balance-beam');
-    beam.setAttribute('y1', String(342 - tilt));
-    beam.setAttribute('y2', String(342 + tilt));
-    beam.setAttribute('stroke', balanced ? '#26874E' : '#C77700');
+    var deg = Math.max(-7, Math.min(7, diffLR / 42));
+    document.getElementById('ex3-balance-group').style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
+    document.getElementById('ex3-balance-beam').setAttribute('stroke', balanced ? '#26874E' : '#C77700');
   }
 
   function renderAll() {
+    updateSelectionBanner();
     renderCargoList();
     renderPalletSvg();
     syncHeader();
   }
 
+  function popSlot(slotIdx) {
+    var g = document.getElementById('ex3-slot-' + slotIdx);
+    if (!g) return;
+    g.classList.remove('svg-slot-pop');
+    void g.offsetWidth;
+    g.classList.add('svg-slot-pop');
+  }
+
   function onSlotClick(slotIdx) {
-    document.getElementById('ex3-contour-arch').setAttribute('opacity', '0');
-    document.getElementById('ex3-net-overlay').setAttribute('opacity', '0');
+    resetArchAndNet();
     window.AirportGameCore.renderFeedback(document.getElementById('ex3-fb-step2'), null);
 
     var existing = state.slots[slotIdx];
@@ -1419,6 +2147,7 @@ body.is-embed .college-logo {
       state.slots[slotIdx] = state.selectedItemId;
       state.selectedItemId = null;
       window.AirportGameCore.SoundFX.play('tap');
+      popSlot(slotIdx);
     } else if (existing) {
       state.slots[slotIdx] = null;
       state.selectedItemId = existing;
@@ -1433,16 +2162,23 @@ body.is-embed .college-logo {
     renderAll();
   }
 
+  function showArchState(color, text) {
+    var arch = document.getElementById('ex3-contour-arch');
+    document.getElementById('ex3-arch-line').setAttribute('stroke', color);
+    document.getElementById('ex3-arch-tag').setAttribute('fill', color);
+    document.getElementById('ex3-arch-tagtxt').textContent = text;
+    arch.classList.remove('is-dropped');
+    void arch.offsetWidth;
+    arch.classList.add('is-dropped');
+  }
+
   function checkBuildUp() {
     var fbEl = document.getElementById('ex3-fb-step2');
-    var arch = document.getElementById('ex3-contour-arch');
-    var archLine = document.getElementById('ex3-arch-line');
-    arch.setAttribute('opacity', '1');
 
     var missing = ITEMS.filter(function(it) { return findSlotOfItem(it.id) === -1; });
     if (missing.length > 0) {
       state.errors += 1;
-      archLine.setAttribute('stroke', '#C77700');
+      showArchState('#C77700', 'ONVOLLEDIG');
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
@@ -1451,21 +2187,17 @@ body.is-embed .college-logo {
         text: 'Gevolg: ' + missing.map(function(m) { return m.id; }).join(', ') + ' blijft achter in de loods terwijl deze voor vlucht SB-402 geboekt staat.',
         actions: [{
           label: 'Hersteloptie: Selecteer ' + missing[0].id + ' om te plaatsen',
-          onClick: function() {
-            state.selectedItemId = missing[0].id;
-            renderAll();
-          }
+          onClick: function() { state.selectedItemId = missing[0].id; renderAll(); }
         }]
       });
       return;
     }
 
-    /* 1. Zwevend bovenvak zonder onderlaag */
     for (var s = 3; s <= 5; s++) {
       var belowIdx = s - 3;
       if (state.slots[s] && !state.slots[belowIdx]) {
         state.errors += 1;
-        archLine.setAttribute('stroke', '#B84227');
+        showArchState('#B84227', 'INSTABIEL');
         window.AirportGameCore.SoundFX.play('err');
         syncHeader();
         var floatingId = state.slots[s];
@@ -1479,6 +2211,7 @@ body.is-embed .college-logo {
               onClick: function() {
                 state.slots[botIdx] = fId;
                 state.slots[topIdx] = null;
+                resetArchAndNet();
                 renderAll();
                 window.AirportGameCore.renderFeedback(fbEl, null);
               }
@@ -1489,12 +2222,11 @@ body.is-embed .college-logo {
       }
     }
 
-    /* 2. Zwaar collo op bovenlaag */
     for (var t = 3; t <= 5; t++) {
       var topItem = state.slots[t] ? getItem(state.slots[t]) : null;
       if (topItem && topItem.kind === 'heavy') {
         state.errors += 1;
-        archLine.setAttribute('stroke', '#B84227');
+        showArchState('#B84227', 'ZWAAR BOVENOP');
         window.AirportGameCore.SoundFX.play('err');
         syncHeader();
         (function(topSlotIdx, hItem) {
@@ -1502,13 +2234,14 @@ body.is-embed .college-logo {
           window.AirportGameCore.renderFeedback(fbEl, {
             kind: 'err',
             title: 'Zwaar collo (' + hItem.id + ', ' + hItem.weight + ' kg) staat op de bovenlaag',
-            text: 'Gevolg: hoog zwaartepunt en pletgevaar voor de onderliggende lading tijdens transport. Zware machinekisten horen op de onderlaag.',
+            text: 'Gevolg: hoog zwaartepunt en pletgevaar voor de onderliggende lading tijdens transport.',
             actions: [{
               label: 'Hersteloptie: Wissel boven- en ondervak in deze kolom om',
               onClick: function() {
                 var tmp = state.slots[botSlotIdx];
                 state.slots[botSlotIdx] = state.slots[topSlotIdx];
                 state.slots[topSlotIdx] = tmp;
+                resetArchAndNet();
                 renderAll();
                 window.AirportGameCore.renderFeedback(fbEl, null);
               }
@@ -1519,23 +2252,23 @@ body.is-embed .college-logo {
       }
     }
 
-    /* 3. Breekbaar collo onder een ander collo */
     var v4Slot = findSlotOfItem('V4');
     if (v4Slot >= 0 && v4Slot <= 2 && state.slots[v4Slot + 3]) {
       state.errors += 1;
-      archLine.setAttribute('stroke', '#B84227');
+      showArchState('#B84227', 'BREEKBAAR BELAST');
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
         title: 'Breekbare zending V4 wordt belast door bovenliggend collo',
-        text: 'Gevolg: de glazen lampenkappen (V4) raken beschadigd door het gewicht van ' + state.slots[v4Slot + 3] + '. Breekbare dozen mogen geen bovenlading dragen.',
+        text: 'Gevolg: de glazen lampenkappen (V4) raken beschadigd door het gewicht van ' + state.slots[v4Slot + 3] + '.',
         actions: [{
           label: 'Hersteloptie: Wissel V4 naar bovenop in dezelfde kolom',
           onClick: function() {
             var above = state.slots[v4Slot + 3];
             state.slots[v4Slot + 3] = 'V4';
             state.slots[v4Slot] = above;
+            resetArchAndNet();
             renderAll();
             window.AirportGameCore.renderFeedback(fbEl, null);
           }
@@ -1544,22 +2277,22 @@ body.is-embed .college-logo {
       return;
     }
 
-    /* 4. Hoog pakket D5 buiten de middenzone (contour-overschrijding!) */
     var d5Slot = findSlotOfItem('D5');
     if (d5Slot !== 1 && d5Slot !== 4) {
       state.errors += 1;
-      archLine.setAttribute('stroke', '#B84227');
+      showArchState('#B84227', 'CONTOUR RAAKT D5');
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
         title: 'Contourmal raakt Pakket D5 (steekt buiten schuine zijcontour!)',
-        text: 'Gevolg: Pakket D5 (145 cm hoog) staat aan de zijkant (' + SLOT_META[d5Slot].name + ') waar de opbouwmal schuin afloopt tot 115 cm. De pallet past zo niet in het vrachtruim.',
+        text: 'Gevolg: Pakket D5 (145 cm hoog) staat aan de zijkant (' + SLOT_META[d5Slot].name + ') waar de opbouwmal afloopt tot 115 cm.',
         actions: [{
           label: 'Hersteloptie: Neem D5 van het zijvak zodat je het in de Midden-kolom plaatst',
           onClick: function() {
             state.slots[d5Slot] = null;
             state.selectedItemId = 'D5';
+            resetArchAndNet();
             renderAll();
             window.AirportGameCore.renderFeedback(fbEl, null);
           }
@@ -1568,22 +2301,22 @@ body.is-embed .college-logo {
       return;
     }
 
-    /* 5. Als D5 én een ander collo samen in de middenkolom gestapeld zijn -> totale middenhoogte te hoog */
     if (d5Slot === 1 && state.slots[4]) {
       state.errors += 1;
-      archLine.setAttribute('stroke', '#C77700');
+      showArchState('#C77700', 'TE HOOG MIDDEN');
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'warn',
         title: 'Middenkolom overschrijdt maximale hoogte van 160 cm',
-        text: 'Gevolg: Pakket D5 is al 145 cm hoog; met nog een collo (' + state.slots[4] + ') erbovenop komt de stapel boven de 160 cm contourmal uit.',
+        text: 'Gevolg: Pakket D5 is al 145 cm hoog; met ' + state.slots[4] + ' erbovenop past de pallet niet onder de 160 cm contourmal.',
         actions: [{
-          label: 'Hersteloptie: Haal het bovenste collo van Midden-Boven om op Links- of Rechts-Boven te plaatsen',
+          label: 'Hersteloptie: Haal bovenste collo van Midden-Boven af',
           onClick: function() {
             var topMid = state.slots[4];
             state.slots[4] = null;
             state.selectedItemId = topMid;
+            resetArchAndNet();
             renderAll();
             window.AirportGameCore.renderFeedback(fbEl, null);
           }
@@ -1592,28 +2325,28 @@ body.is-embed .college-logo {
       return;
     }
 
-    /* 6. Links-Rechts gewichtsbalans */
     var wL = (state.slots[0] ? getItem(state.slots[0]).weight : 0) + (state.slots[3] ? getItem(state.slots[3]).weight : 0);
     var wR = (state.slots[2] ? getItem(state.slots[2]).weight : 0) + (state.slots[5] ? getItem(state.slots[5]).weight : 0);
     if (Math.abs(wL - wR) > 150) {
       state.errors += 1;
-      archLine.setAttribute('stroke', '#C77700');
+      showArchState('#C77700', 'ONBALANS L/R');
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'warn',
         title: 'Onbalans tussen linker- en rechterzijde (verschil ' + Math.abs(wL - wR) + ' kg)',
-        text: 'Gevolg: een scheef beladen pallet (Links ' + wL + ' kg vs. Rechts ' + wR + ' kg) overschrijdt de veilige zwaartepuntmarge (±150 kg). Tip: zet één zware kist Links-Onder en de andere Rechts-Onder.',
+        text: 'Gevolg: scheef beladen pallet (Links ' + wL + ' kg vs. Rechts ' + wR + ' kg) overschrijdt de ±150 kg zwaartepuntmarge.',
         actions: [{
-          label: 'Hersteloptie: Maak pallet klaar om M1 Links-Onder en M2 Rechts-Onder te verdelen',
+          label: 'Hersteloptie: Zet M1 Links-Onder en M2 Rechts-Onder als gebalanceerde basis',
           onClick: function() {
             state.slots = ['M1', 'D5', 'M2', null, null, null];
             state.selectedItemId = 'T3';
+            resetArchAndNet();
             renderAll();
             window.AirportGameCore.renderFeedback(fbEl, {
               kind: 'info',
               title: 'Basislaag in balans gelegd',
-              text: 'M1 (320 kg) en M2 (280 kg) staan in balans op de onderlaag met D5 in het midden. Plaats nu zelf T3 en V4 op de bovenlaag!'
+              text: 'M1 (320 kg) en M2 (280 kg) staan in balans met D5 in het midden. Plaats nu zelf T3 en V4 op de bovenlaag!'
             });
           }
         }]
@@ -1621,16 +2354,16 @@ body.is-embed .college-logo {
       return;
     }
 
-    /* Alles veilig en binnen contour! */
     state.completed = true;
-    archLine.setAttribute('stroke', '#26874E');
+    window.AirportGameCore.notifyExerciseDone(3);
+    showArchState('#26874E', 'CONTOUR VRIJ ✓');
     document.getElementById('ex3-net-overlay').setAttribute('opacity', '1');
     window.AirportGameCore.SoundFX.play('done');
     syncHeader();
     window.AirportGameCore.renderFeedback(fbEl, {
       kind: 'ok',
       title: 'Oefening 3 voltooid: Laadplan & Palletopbouw vrijgegeven!',
-      text: 'Uitstekend voorbereid (B1-K1-W1): VP-M is kostenefficiënt gekozen, het totaalgewicht (890 / 1.000 kg) en zwaartepunt (Links ' + wL + ' kg / Rechts ' + wR + ' kg) zijn in balans, breekbare lading staat veilig bovenop, de contourmal sluit vrij en het ladingnet is gezekerd.'
+      text: 'Uitstekend voorbereid (B1-K1-W1): VP-M is kostenefficiënt gekozen, gewicht (890 / 1.000 kg) en zwaartepunt (L ' + wL + ' kg / R ' + wR + ' kg) zijn in balans, breekbare lading staat veilig bovenop, de contourmal sluit vrij en het ladingnet is gezekerd.'
     });
   }
 
@@ -1646,8 +2379,7 @@ body.is-embed .college-logo {
       if (b) b.classList.remove('is-correct', 'is-wrong');
     });
     document.getElementById('ex3-step2-wrap').hidden = true;
-    document.getElementById('ex3-contour-arch').setAttribute('opacity', '0');
-    document.getElementById('ex3-net-overlay').setAttribute('opacity', '0');
+    resetArchAndNet();
     window.AirportGameCore.renderFeedback(document.getElementById('ex3-fb-step1'), null);
     window.AirportGameCore.renderFeedback(document.getElementById('ex3-fb-step2'), null);
     renderAll();
@@ -1661,17 +2393,14 @@ body.is-embed .college-logo {
 
     for (var i = 0; i < 6; i++) {
       (function(idx) {
-        document.getElementById('ex3-slot-' + idx).addEventListener('click', function() {
-          onSlotClick(idx);
-        });
+        document.getElementById('ex3-slot-' + idx).addEventListener('click', function() { onSlotClick(idx); });
       })(i);
     }
 
     document.getElementById('ex3-btn-clear-pallet').addEventListener('click', function() {
       state.slots = [null, null, null, null, null, null];
       state.selectedItemId = null;
-      document.getElementById('ex3-contour-arch').setAttribute('opacity', '0');
-      document.getElementById('ex3-net-overlay').setAttribute('opacity', '0');
+      resetArchAndNet();
       window.AirportGameCore.renderFeedback(document.getElementById('ex3-fb-step2'), null);
       renderAll();
     });

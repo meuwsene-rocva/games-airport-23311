@@ -24,7 +24,7 @@
   --brand-cta-hover: #C10D1A;
   --brand-logo-red: #ED1A3B;
 
-  /* Feedbackkleuren (altijd gecombineerd met symbool en tekst) */
+  /* Feedbackkleuren (altijd gecombineerd met inline SVG-symbool en tekst) */
   --ok-bg: #E7F5EC;
   --ok-border: #26874E;
   --ok-text: #13532D;
@@ -55,7 +55,7 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --shadow-sm: 0 1px 3px rgba(54, 64, 77, 0.08);
-  --shadow-md: 0 4px 14px rgba(54, 64, 77, 0.10);
+  --shadow-md: 0 4px 16px rgba(54, 64, 77, 0.10);
 }
 
 *, *::before, *::after {
@@ -77,10 +77,18 @@ body {
   font-family: var(--font-sans);
   color: var(--text-main);
   background-color: var(--bg-page);
-  line-height: 1.5;
+  line-height: 1.48;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 :focus-visible {
@@ -91,6 +99,19 @@ body {
 svg [tabindex="0"]:focus-visible {
   outline: 3px solid #1D5FA7;
   outline-offset: 3px;
+}
+
+/* Subtiele interactieve hover- en drukfeedback voor alle klikbare SVG-onderdelen */
+svg [role="button"] {
+  transition: filter 0.14s ease, opacity 0.14s ease;
+}
+
+svg [role="button"]:hover {
+  filter: drop-shadow(0 2px 5px rgba(29, 95, 167, 0.25)) brightness(0.975);
+}
+
+svg [role="button"]:active {
+  filter: brightness(0.93);
 }
 
 .skip-link {
@@ -109,7 +130,7 @@ svg [tabindex="0"]:focus-visible {
   left: 12px;
 }
 
-/* Header & Logo (altijd linksboven op wit met ruime vrije ruimte) */
+/* Header & Logo (altijd op één compacte rij op laptop/desktop, linksboven op wit met vrije ruimte) */
 .site-header {
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
@@ -122,24 +143,25 @@ svg [tabindex="0"]:focus-visible {
 .header-inner {
   max-width: 1260px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 10px 18px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  flex-wrap: nowrap;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .logo-frame {
   background-color: #FFFFFF;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
@@ -148,7 +170,7 @@ svg [tabindex="0"]:focus-visible {
 
 .college-logo {
   display: block;
-  height: 50px;
+  height: 46px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -157,47 +179,73 @@ svg [tabindex="0"]:focus-visible {
 .header-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
+  min-width: 0;
 }
 
 .header-kicker {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-app-title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--text-main);
   margin: 0;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 920px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+  .header-controls {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .header-kicker,
+  .header-app-title {
+    white-space: normal;
+  }
 }
 
 .stat-chip {
   background: var(--bg-page);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  font-size: 0.88rem;
-  font-weight: 600;
+  padding: 6px 11px;
+  font-size: 0.85rem;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 42px;
+  white-space: nowrap;
 }
 
 .progress-track {
-  width: 92px;
+  width: 74px;
   height: 8px;
   background: #D8DFE8;
   border-radius: 999px;
@@ -208,23 +256,23 @@ svg [tabindex="0"]:focus-visible {
   height: 100%;
   background: #1D6F42;
   width: 0%;
-  transition: width 0.25s ease;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Knoppen (grote aanraakdoelen >= 44px voor tablet en muis) */
 button, .btn {
   font-family: var(--font-sans);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
   border-radius: var(--radius-sm);
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.06s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.08s ease, box-shadow 0.16s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   text-decoration: none;
   line-height: 1.25;
 }
@@ -246,6 +294,7 @@ button:disabled {
 .btn-primary:hover:not(:disabled) {
   background-color: var(--brand-cta-hover);
   border-color: var(--brand-cta-hover);
+  box-shadow: 0 3px 10px rgba(228, 0, 43, 0.22);
 }
 
 .btn-secondary {
@@ -281,24 +330,8 @@ button:disabled {
   max-width: 1260px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px;
+  padding: 14px 18px 20px;
   flex: 1;
-}
-
-.fictional-banner {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid #2B6CB0;
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  margin-bottom: 16px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 /* Werkvlakken (wit volgens huisstijl) */
@@ -307,13 +340,13 @@ button:disabled {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
 }
 
 .work-grid-2 {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.18fr 1fr;
   gap: 18px;
   align-items: start;
 }
@@ -324,18 +357,43 @@ button:disabled {
   }
 }
 
+.module-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+
 .section-heading {
-  margin: 0 0 8px 0;
-  font-size: 1.32rem;
+  margin: 0;
+  font-size: 1.24rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
-.kd-meta-row {
-  display: flex;
+.kd-subline {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+}
+
+.sim-pill {
+  background: var(--info-bg);
+  color: var(--info-text);
+  border: 1px solid #BCD4EC;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .kd-tag {
@@ -343,24 +401,85 @@ button:disabled {
   color: var(--text-main);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 0.81rem;
+  padding: 4px 9px;
+  font-size: 0.80rem;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.brief-strip {
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.90rem;
+}
+
+.brief-strip p {
+  margin: 0 0 6px 0;
+}
+
+.brief-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.brief-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text-main);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .instruction-box {
   background: #F8FAFC;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin-bottom: 16px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  font-size: 0.90rem;
 }
 
 .instruction-box p {
-  margin: 0 0 8px 0;
+  margin: 0 0 6px 0;
 }
 .instruction-box p:last-child {
   margin-bottom: 0;
+}
+
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.subtab-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* SVG Werkplek container */
@@ -368,8 +487,9 @@ button:disabled {
   background: #FFFFFF;
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 10px;
   overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(54, 64, 77, 0.04);
 }
 
 .svg-stage svg {
@@ -379,45 +499,360 @@ button:disabled {
   user-select: none;
 }
 
-/* Feedbackpaneel met symbool, tekst en hersteloptie */
-.feedback-box {
+/* Selectie-actiebalk boven palletgrid (Oefening 3 & 5) */
+.selection-banner {
+  background: var(--info-bg);
+  border: 1.5px solid #9FC2E6;
+  color: var(--info-text);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin-top: 14px;
-  border: 1.5px solid transparent;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.feedback-box[hidden] {
-  display: none !important;
+.selection-banner.is-idle {
+  background: #F8FAFC;
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* 3-koloms vergelijkingsrij voor laadeenheden (werkt ook naast elkaar op tablet 768px!) */
+.uld-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0;
+}
+
+@media (max-width: 680px) {
+  .uld-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.uld-card {
+  background: #FFFFFF;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  text-align: left;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-height: 118px;
+}
+
+.uld-card:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.uld-card.is-selected {
+  border-color: #1D5FA7;
+  background: #EAF3FC;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+.uld-card.is-correct {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+
+.uld-card.is-wrong {
+  border-color: var(--err-border);
+  background: var(--err-bg);
+}
+
+.uld-mini-svg {
+  width: 78px;
+  height: 41px;
+  display: block;
+}
+
+/* Compacte klikbare traject-pillen (vervangen laatste <select>-velden) */
+.pill-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pill-btn {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 7px 12px;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  flex: 1 1 auto;
+}
+
+.pill-btn:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.pill-btn.is-selected {
+  background: #EAF3FC;
+  border-color: #1D5FA7;
+  color: #1A4473;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+/* Realistische gespreksballonnen voor het klantgesprek (Oefening 1) */
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  animation: feedbackIn 0.22s ease-out;
+}
+
+.chat-row-student {
+  flex-direction: row-reverse;
+}
+
+.chat-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #1F4368;
+  color: #FFFFFF;
+}
+
+.chat-row-student .chat-avatar {
+  background: #1D6F42;
+}
+
+.chat-bubble {
+  background: #F0F6FC;
+  border: 1px solid #BFD5EC;
+  border-radius: 4px 12px 12px 12px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  max-width: 90%;
+}
+
+.chat-row-student .chat-bubble {
+  background: #E7F5EC;
+  border-color: #A7D7BA;
+  border-radius: 12px 4px 12px 12px;
+}
+
+.chat-speaker {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--info-text);
+  margin-bottom: 2px;
+}
+
+.chat-row-student .chat-speaker {
+  color: var(--ok-text);
+}
+
+/* Optioneel inklapbaar Formule-kladblok (Oefening 1) */
+.helper-drawer {
+  background: #F8FAFC;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+}
+
+.helper-drawer summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1A4473;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+
+/* Functionele SVG/CSS-animaties (uitgeschakeld bij prefers-reduced-motion) */
+@keyframes feedbackIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes phaseIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes conveyorScroll {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -28; }
+}
+
+@keyframes stampDrop {
+  0% { opacity: 0; transform: scale(1.6) rotate(-10deg); }
+  65% { opacity: 1; transform: scale(0.95) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+
+@keyframes slotPop {
+  0% { transform: scale(0.95); }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.phase-enter {
+  animation: phaseIn 0.28s ease-out;
+}
+
+.conveyor-flow {
+  stroke-dasharray: 10 18;
+  animation: conveyorScroll 1.1s linear infinite;
+}
+
+.conveyor-flow.is-stopped {
+  animation-play-state: paused;
+  opacity: 0.25;
+}
+
+.svg-slide-unit {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svg-arch-drop {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  transform: translateY(-26px);
+  opacity: 0;
+}
+
+.svg-arch-drop.is-dropped {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.svg-balance-group {
+  transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.svg-measure-line {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.45s ease-out, opacity 0.25s ease;
+}
+
+.svg-measure-line.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+.svg-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.svg-stamp.is-stamped {
+  animation: stampDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.svg-hotspot-pulse {
+  animation: pulseRing 2.1s ease-in-out infinite;
+}
+
+.svg-slot-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slotPop 0.24s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conveyor-flow,
+  .svg-hotspot-pulse,
+  .svg-stamp.is-stamped,
+  .svg-slot-pop,
+  .feedback-box,
+  .chat-row,
+  .phase-enter {
+    animation: none !important;
+  }
+  .svg-slide-unit,
+  .svg-arch-drop,
+  .svg-balance-group,
+  .svg-measure-line,
+  .progress-fill {
+    transition: none !important;
+  }
+  .svg-stamp.is-stamped {
+    opacity: 1;
+    transform: rotate(-4deg);
+  }
+}
+
+/* Feedbackpaneel met inline SVG-symbool, tekst en concrete hersteloptie */
+.feedback-box {
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 12px;
+  border: 1.5px solid transparent;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  animation: feedbackIn 0.2s ease-out;
 }
 
 .feedback-icon {
-  font-size: 1.3rem;
-  line-height: 1.2;
-  font-weight: 800;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .feedback-body {
   flex: 1;
+  min-width: 0;
 }
 
 .feedback-title {
   font-weight: 800;
-  margin: 0 0 4px 0;
-  font-size: 0.98rem;
+  margin: 0 0 3px 0;
+  font-size: 0.95rem;
 }
 
 .feedback-text {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.89rem;
 }
 
 .feedback-actions {
-  margin-top: 10px;
+  margin-top: 9px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -447,9 +882,16 @@ button:disabled {
 /* Formulieren & Tabellen */
 .form-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 12px;
   margin-bottom: 12px;
+  align-items: start;
+}
+
+.form-row .field-group label {
+  min-height: 2.55em;
+  display: flex;
+  align-items: flex-end;
 }
 
 .field-group {
@@ -458,14 +900,16 @@ button:disabled {
   gap: 5px;
 }
 
-.field-group label {
-  font-size: 0.88rem;
+.field-group label,
+.field-legend {
+  font-size: 0.87rem;
   font-weight: 700;
   color: var(--text-main);
+  margin: 0;
 }
 
 .field-hint {
-  font-size: 0.80rem;
+  font-size: 0.79rem;
   color: var(--text-muted);
 }
 
@@ -474,12 +918,12 @@ input[type="number"],
 select,
 textarea {
   font-family: var(--font-sans);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   color: var(--text-main);
   background: #FFFFFF;
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 9px 12px;
   min-height: 44px;
   width: 100%;
 }
@@ -491,14 +935,14 @@ input:focus, select:focus, textarea:focus {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
-  margin: 8px 0;
+  font-size: 0.88rem;
+  margin: 6px 0;
 }
 
 .data-table th,
 .data-table td {
   border: 1px solid var(--border-subtle);
-  padding: 8px 10px;
+  padding: 7px 10px;
   text-align: left;
 }
 
@@ -507,36 +951,37 @@ input:focus, select:focus, textarea:focus {
   font-weight: 700;
 }
 
-/* Keuzekaarten (bijv. dialoogopties, contractvoorstellen, laadeenheden) */
+/* Klikbare keuzekaarten & compacte radiokaarten */
 .choice-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 10px 0;
+  gap: 8px;
+  margin: 8px 0;
 }
 
 .choice-grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-  margin: 12px 0;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
 }
 
 .choice-card {
   background: #FFFFFF;
   border: 2px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 14px;
+  padding: 11px 13px;
   text-align: left;
   font-weight: 500;
+  font-size: 0.89rem;
   color: var(--text-main);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
   width: 100%;
-  min-height: 52px;
+  min-height: 48px;
 }
 
 .choice-card:hover:not(:disabled) {
@@ -560,19 +1005,80 @@ input:focus, select:focus, textarea:focus {
   background: var(--err-bg);
 }
 
-/* Vaktermen hulpkaart (altijd zonder zweven met muis bereikbaar) */
+.radio-group-block {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #FAFBFD;
+}
+
+.radio-option {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 9px 11px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  justify-content: flex-start;
+}
+
+.radio-option:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.radio-option.is-selected {
+  border-color: #1D5FA7;
+  background: #EAF3FC;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+.radio-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  margin-top: 2px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.radio-option.is-selected .radio-dot {
+  border-color: #1D5FA7;
+}
+
+.radio-option.is-selected .radio-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #1D5FA7;
+}
+
+/* Vaktermen hulpkaart */
 .glossary-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 14px 18px;
-  margin-top: 16px;
+  padding: 11px 16px;
+  margin-top: 14px;
 }
 
 .glossary-panel summary {
   font-weight: 700;
+  font-size: 0.91rem;
   cursor: pointer;
-  padding: 6px 0;
+  padding: 4px 0;
   min-height: 36px;
   list-style-position: inside;
 }
@@ -587,8 +1093,8 @@ input:focus, select:focus, textarea:focus {
 .glossary-item {
   background: var(--bg-page);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 0.87rem;
+  padding: 9px 12px;
+  font-size: 0.85rem;
 }
 
 .glossary-item strong {
@@ -601,12 +1107,13 @@ input:focus, select:focus, textarea:focus {
 .tech-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: 4px;
+  padding: 2px 8px;
   border-radius: 6px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 .tech-heavy {
   background: var(--tech-heavy-bg);
@@ -629,32 +1136,97 @@ input:focus, select:focus, textarea:focus {
   border: 1px solid #C5CED8;
 }
 
-/* Keuzemenu kaarten (alleen in index.html) */
+/* Keuzemenu kaarten (symmetrisch 2x2 grid + volle-breedte Praktijkproef met werkplekvignetten) */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 18px;
-  margin-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+@media (max-width: 740px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .menu-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.menu-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.menu-vignette {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.menu-done-badge {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.menu-card-body {
+  flex: 1;
+}
+
+.menu-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
 }
 
 .menu-card-exam {
+  grid-column: 1 / -1;
   border: 2px solid var(--text-main);
+  background: linear-gradient(90deg, #FFFFFF 0%, #F8FAFC 100%);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.menu-card-exam .menu-card-body {
+  min-width: 280px;
+  max-width: 740px;
+}
+
+.menu-card-exam .menu-card-footer {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .menu-step-num {
-  font-size: 0.80rem;
+  font-size: 0.76rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -666,8 +1238,8 @@ input:focus, select:focus, textarea:focus {
   background: #FFFFFF;
   border: 3px double var(--text-main);
   border-radius: var(--radius-md);
-  padding: 28px;
-  margin-top: 18px;
+  padding: 26px;
+  margin-top: 16px;
 }
 
 .cert-header {
@@ -677,17 +1249,17 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   gap: 16px;
   border-bottom: 2px solid var(--border-subtle);
-  padding-bottom: 18px;
-  margin-bottom: 18px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
 }
 
 .cert-logo-box {
   background: #FFFFFF;
-  padding: 8px 12px 8px 0;
+  padding: 6px 12px 6px 0;
 }
 
 .cert-logo-box img {
-  height: 62px;
+  height: 60px;
   width: auto;
   display: block;
 }
@@ -699,31 +1271,31 @@ input:focus, select:focus, textarea:focus {
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin: 16px 0;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
 }
 
 .cert-stat {
   background: #F8FAFC;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  padding: 11px 13px;
 }
 
 .cert-stat-label {
-  font-size: 0.80rem;
+  font-size: 0.79rem;
   color: var(--text-muted);
   font-weight: 700;
 }
 
 .cert-stat-value {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 800;
   margin-top: 2px;
 }
@@ -732,8 +1304,8 @@ input:focus, select:focus, textarea:focus {
 .site-footer {
   background: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
-  padding: 14px 20px;
-  font-size: 0.83rem;
+  padding: 12px 18px;
+  font-size: 0.81rem;
   color: var(--text-muted);
 }
 
@@ -743,7 +1315,7 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* Canvas / iframe & ?embed=true weergave */
@@ -753,18 +1325,18 @@ body.is-embed .embed-hide {
 }
 
 body.is-embed .main-wrap {
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
 
 body.is-embed .header-inner {
-  padding: 10px 14px;
+  padding: 8px 12px;
 }
 
 body.is-embed .college-logo {
-  height: 44px;
+  height: 40px;
 }
 
-/* Afdrukweergave (Printen / Opslaan als PDF voor Canvas) */
+/* Afdrukweergave */
 @media print {
   @page {
     size: A4 portrait;
@@ -777,7 +1349,6 @@ body.is-embed .college-logo {
   .site-header,
   .site-footer,
   .no-print,
-  .fictional-banner,
   .glossary-panel {
     display: none !important;
   }
@@ -835,121 +1406,154 @@ body.is-embed .college-logo {
           <strong id="hdr-error-count">0</strong>
         </div>
         <button type="button" class="btn-ghost" id="btn-sound-toggle" aria-pressed="true">
-          <span aria-hidden="true">🔊</span><span>Geluid aan</span>
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><path d="M15 7a4.5 4.5 0 0 1 0 6"/><path d="M17.2 4.8a7.8 7.8 0 0 1 0 10.4"/></svg><span>Geluid aan</span>
         </button>
-        <button type="button" class="btn-secondary" id="btn-reset-active">↺ Opnieuw</button>
+        <button type="button" class="btn-secondary" id="btn-reset-active"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 0 1.8-4.5L3.5 7.2"/><polyline points="3.5,3 3.5,7.2 7.7,7.2"/></svg><span>Opnieuw</span></button>
       </div>
     </div>
   </header>
 
   <main id="main-content" class="main-wrap">
 
-    <div class="fictional-banner">
-      <span><strong>Onderwijssimulatie (fictieve casussen):</strong> Alle bedrijfsnamen, routes, tariefkaarten, documentcodes en werkpleksituaties zijn fictieve oefenmodellen voor mbo-niveau 4 en geen operationeel veiligheids- of douanevoorschrift.</span>
-    </div>
-
-
 <section class="exercise-module" id="module-ex4" aria-labelledby="ex4-title">
   <div class="work-card">
-    <div class="kd-meta-row">
-      <span class="kd-tag">Oefening 4 van 5</span>
-      <span class="kd-tag">B1-K1-W2 (KD p. 8)</span>
-      <span class="kd-tag">B1-K2-W1 &amp; B1-K2-W2 (KD p. 10)</span>
-    </div>
-    <h1 class="section-heading" id="ex4-title">Vloerregie, Afwijkingen Afhandelen &amp; Concrete Werkplekverbetering</h1>
-    <div class="instruction-box">
-      <p><strong>Werksituatie:</strong> Op de transfervloer van <em>SkyBridge Air Cargo</em> begeleid je de overdracht van gewone vracht naar het uitrijpunt (<code>B1-K1-W2</code>). Tijdens de dienst treden twee procesafwijkingen op, en uit het weeklogboek blijkt een terugkerend knelpunt op Rollerbaan B.</p>
-      <p><strong>Jouw opdracht:</strong> Handel beide afwijkingen veilig af volgens de vaste vijfstap: <strong>1. Signaleren → 2. Stoppen → 3. Melden aan bevoegde specialist → 4. Registreren → 5. Opvolging</strong> (<code>B1-K2-W1</code>). Voer daarna in Deel 2 een <strong>concrete werkplekaanpassing</strong> uit op het SVG-vloerplan en dien een onderbouwd verbetervoorstel in bij je teamleider (<code>B1-K2-W2</code>).</p>
+    <div class="module-top-bar">
+      <h1 class="section-heading" id="ex4-title">Vloerregie, Afwijkingen Afhandelen &amp; Werkplekverbetering</h1>
+      <div class="kd-subline">
+        <span>Oefening 4/5 · B1-K1-W2 (p. 8) · B1-K2-W1 &amp; W2 (p. 10)</span>
+        <span class="sim-pill"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Fictieve gewone vracht</span>
+      </div>
     </div>
 
-    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <div role="group" aria-label="Onderdelen Oefening 4" style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="btn-secondary" id="ex4-tab-inc0">Afwijking 1: Verpakkingsschade Rollerbaan B</button>
-        <button type="button" class="btn-ghost" id="ex4-tab-inc1">Afwijking 2: Verbroken controlezegel Kooi T-09</button>
-        <button type="button" class="btn-ghost" id="ex4-tab-imp">Deel 2: Verbeteractie op Vloerplan (B1-K2-W2)</button>
+    <div class="brief-strip">
+      <p><strong>Werksituatie:</strong> Op de transfervloer van <em>SkyBridge Air Cargo</em> handel je twee vloerafwijkingen af en los je een terugkerend knelpunt op Rollerbaan B op.</p>
+      <ol class="brief-steps">
+        <li><span class="step-dot">1</span> Signaleren &amp; direct stoppen naar Wachtvak</li>
+        <li><span class="step-dot">2</span> Melden aan bevoegde specialist, registreren &amp; opvolgen</li>
+        <li><span class="step-dot">3</span> Verbetermaatregelen op vloerplan plaatsen &amp; onderbouwen</li>
+      </ol>
+    </div>
+
+    <div class="subtab-bar">
+      <div class="subtab-group" role="group" aria-label="Onderdelen Oefening 4">
+        <button type="button" class="btn-secondary" id="ex4-tab-inc0">Afwijking 1: Doos K-14</button>
+        <button type="button" class="btn-ghost" id="ex4-tab-inc1">Afwijking 2: Kooi T-09</button>
+        <button type="button" class="btn-ghost" id="ex4-tab-imp">Deel 2: Verbeteractie Vloerplan</button>
       </div>
       <span id="ex4-phase-badge" class="kd-tag">Afwijking 1 actief</span>
     </div>
 
-    <!-- DEEL 1: Afwijking afhandelen (Signaleren -> Stoppen -> Melden -> Registreren -> Opvolging) -->
+    <!-- DEEL 1: Afwijking afhandelen met zichtbare schade/verbroken zegel op het SVG-collo -->
     <div id="ex4-incident-view">
       <div class="work-grid-2">
         <div>
           <div class="svg-stage" aria-label="Interactieve SVG transfervloer en rollerbaan">
-            <svg viewBox="0 0 580 350" role="img" aria-labelledby="ex4-svg-title ex4-svg-desc">
+            <svg viewBox="0 0 600 356" role="img" aria-labelledby="ex4-svg-title ex4-svg-desc">
               <title id="ex4-svg-title">Transfervloer Rollerbaan B en Wachtvak Controle</title>
-              <desc id="ex4-svg-desc">Klik eerst op het afwijkende collo op de baan om te signaleren en druk vervolgens op de STOP- en Wachtvak-knop op het bedieningspaneel.</desc>
-              <rect x="0" y="0" width="580" height="350" fill="#F3F6FA"/>
+              <desc id="ex4-svg-desc">Klik op het afwijkende collo met zichtbare schade of verbroken controlezegel om te signaleren en druk op STOP OVERDRACHT.</desc>
+              <defs>
+                <filter id="ex4-sh" x="-8%" y="-8%" width="118%" height="122%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#36404D" flood-opacity="0.14"/>
+                </filter>
+              </defs>
+              <rect x="0" y="0" width="600" height="356" fill="#F2F5F9"/>
 
-              <!-- Rollerbaan B met haakse bocht -->
-              <rect x="28" y="96" width="356" height="84" rx="6" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
-              <line x1="65" y1="98" x2="65" y2="178" stroke="#64748B" stroke-width="3"/>
-              <line x1="105" y1="98" x2="105" y2="178" stroke="#64748B" stroke-width="3"/>
-              <line x1="145" y1="98" x2="145" y2="178" stroke="#64748B" stroke-width="3"/>
-              <line x1="185" y1="98" x2="185" y2="178" stroke="#64748B" stroke-width="3"/>
-              <line x1="225" y1="98" x2="225" y2="178" stroke="#64748B" stroke-width="3"/>
-              <line x1="265" y1="98" x2="265" y2="178" stroke="#64748B" stroke-width="3"/>
-              <line x1="305" y1="98" x2="305" y2="178" stroke="#64748B" stroke-width="3"/>
-              <line x1="345" y1="98" x2="345" y2="178" stroke="#64748B" stroke-width="3"/>
-              <text x="40" y="86" fill="#36404D" font-size="11.5" font-weight="800">ROLLERBAAN B → UITRIJSLUIS</text>
+              <rect x="402" y="76" width="182" height="122" rx="8" fill="#E6ECF3" stroke="#BCC7D4" stroke-width="1.5"/>
+              <text x="493" y="96" text-anchor="middle" fill="#475569" font-size="10.2" font-weight="800">UITRIJSLUIS VLUCHTVLOER</text>
 
-              <!-- Statuslamp baan -->
-              <rect id="ex4-belt-badge" x="402" y="96" width="154" height="44" rx="7" fill="#E7F5EC" stroke="#26874E" stroke-width="2"/>
-              <text id="ex4-belt-status" x="479" y="123" text-anchor="middle" fill="#13532D" font-size="12" font-weight="800">BAAN DRAAIT</text>
+              <!-- Rollerbaan B behuizing -->
+              <rect x="20" y="88" width="390" height="98" rx="8" fill="#B8C4D2" stroke="#475569" stroke-width="2"/>
+              <rect x="24" y="96" width="382" height="82" rx="4" fill="#CBD5E1"/>
+              <g stroke="#64748B" stroke-width="3.2">
+                <line x1="56" y1="98" x2="56" y2="176"/><line x1="92" y1="98" x2="92" y2="176"/>
+                <line x1="128" y1="98" x2="128" y2="176"/><line x1="164" y1="98" x2="164" y2="176"/>
+                <line x1="200" y1="98" x2="200" y2="176"/><line x1="236" y1="98" x2="236" y2="176"/>
+                <line x1="272" y1="98" x2="272" y2="176"/><line x1="308" y1="98" x2="308" y2="176"/>
+                <line x1="344" y1="98" x2="344" y2="176"/><line x1="380" y1="98" x2="380" y2="176"/>
+              </g>
+              <line id="ex4-belt-flow1" class="conveyor-flow" x1="34" y1="120" x2="394" y2="120" stroke="#1F4368" stroke-width="2.5" stroke-opacity="0.45"/>
+              <line id="ex4-belt-flow2" class="conveyor-flow" x1="34" y1="154" x2="394" y2="154" stroke="#1F4368" stroke-width="2.5" stroke-opacity="0.45"/>
+              <text x="26" y="76" fill="#36404D" font-size="11.2" font-weight="800">ROLLERBAAN B → RICHTING UITRIJSLUIS</text>
 
-              <!-- Geel-zwart gemarkeerd Wachtvak Controle onderaan -->
-              <rect x="44" y="226" width="236" height="98" rx="8" fill="#FFFDF5" stroke="#F2B705" stroke-width="4" stroke-dasharray="12 8"/>
-              <text x="162" y="248" text-anchor="middle" fill="#6E3F00" font-size="11.5" font-weight="800">WACHTVAK CONTROLE (GEÏSOLEERD)</text>
+              <rect id="ex4-belt-badge" x="416" y="110" width="154" height="46" rx="7" fill="#E7F5EC" stroke="#26874E" stroke-width="2"/>
+              <circle id="ex4-belt-dot" cx="434" cy="133" r="5" fill="#26874E"/>
+              <text id="ex4-belt-status" x="501" y="137" text-anchor="middle" fill="#13532D" font-size="11.5" font-weight="800">BAAN DRAAIT</text>
 
-              <!-- Normaal collo op baan -->
-              <g>
-                <rect x="48" y="112" width="76" height="52" rx="5" fill="#DCE8F5" stroke="#1F4368" stroke-width="1.8"/>
-                <text x="86" y="136" text-anchor="middle" fill="#1F4368" font-size="10.5" font-weight="800">Collo A-08</text>
-                <text x="86" y="151" text-anchor="middle" fill="#13532D" font-size="9.5" font-weight="700">Intact ✓</text>
+              <!-- Geel-zwart gemarkeerd Wachtvak Controle -->
+              <rect x="26" y="220" width="258" height="114" rx="8" fill="#FFFDF5" stroke="#F2B705" stroke-width="4" stroke-dasharray="12 8"/>
+              <text x="155" y="242" text-anchor="middle" fill="#6E3F00" font-size="11.2" font-weight="800">WACHTVAK CONTROLE (GEÏSOLEERD)</text>
+
+              <!-- Intact collo links -->
+              <g filter="url(#ex4-sh)">
+                <rect x="36" y="108" width="84" height="58" rx="5" fill="#DCE8F5" stroke="#1F4368" stroke-width="1.8"/>
+                <text x="78" y="134" text-anchor="middle" fill="#1F4368" font-size="10.8" font-weight="800">Collo A-08</text>
+                <text x="78" y="151" text-anchor="middle" fill="#13532D" font-size="9.8" font-weight="700">Intact ✓</text>
               </g>
 
-              <!-- Klikbaar Afwijkend Collo (verplaatst naar wachtvak bij Stoppen) -->
-              <g id="ex4-svg-anomaly" role="button" tabindex="0" aria-label="Klik om afwijking op dit collo te signaleren" style="cursor:pointer;">
-                <rect id="ex4-anom-rect" x="210" y="106" width="128" height="64" rx="6" fill="#FCECE8" stroke="#B84227" stroke-width="2.5"/>
-                <text id="ex4-anom-t1" x="274" y="131" text-anchor="middle" fill="#6B1D0B" font-size="11.5" font-weight="800">Doos K-14</text>
-                <text id="ex4-anom-t2" x="274" y="148" text-anchor="middle" fill="#6B1D0B" font-size="10" font-weight="700">Hoek gescheurd!</text>
-                <text id="ex4-anom-t3" x="274" y="163" text-anchor="middle" fill="#1D5FA7" font-size="9.5" font-weight="800">[Klik: Signaleer]</text>
+              <!-- Klikbaar Afwijkend Collo met ECHTE visuele schade (scheur) of verbroken zegel! -->
+              <g id="ex4-svg-anomaly" class="svg-slide-unit" role="button" tabindex="0" aria-label="Klik om afwijking op dit collo te signaleren" style="cursor:pointer;" filter="url(#ex4-sh)">
+                <rect id="ex4-anom-rect" x="206" y="101" width="160" height="72" rx="6" fill="#FCECE8" stroke="#B84227" stroke-width="2.5"/>
+
+                <!-- Visuele kartonscheur rechtsboven (alleen bij Afwijking 1: Doos K-14) -->
+                <g id="ex4-dmg-tear">
+                  <polygon points="340,101 366,101 366,127 355,119 349,125 344,113" fill="#785832" stroke="#6B1D0B" stroke-width="1.4"/>
+                  <polyline points="334,104 342,113 338,119 348,125" fill="none" stroke="#B84227" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="354" y1="106" x2="362" y2="112" stroke="#F8FAFC" stroke-width="1.4"/>
+                </g>
+
+                <!-- Visueel kooiraster + verbroken/loshangend controlezegel (alleen bij Afwijking 2: Kooi T-09) -->
+                <g id="ex4-dmg-seal" style="display:none;">
+                  <line x1="224" y1="102" x2="224" y2="172" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.5"/>
+                  <line x1="348" y1="102" x2="348" y2="172" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.5"/>
+                  <!-- Gebroken sluitstrip & loshangend oranje zegellabel -->
+                  <path d="M352,112 L366,108 L374,122" fill="none" stroke="#B84227" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M368,126 L378,136" fill="none" stroke="#B84227" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 3"/>
+                  <rect x="357" y="135" width="18" height="24" rx="3" fill="#F2B705" stroke="#6B1D0B" stroke-width="1.5" transform="rotate(14 366 147)"/>
+                  <line x1="362" y1="145" x2="371" y2="147" stroke="#6B1D0B" stroke-width="1.5"/>
+                </g>
+
+                <text id="ex4-anom-t1" x="282" y="125" text-anchor="middle" fill="#6B1D0B" font-size="11.1" font-weight="800">Doos K-14 (Onderdelen)</text>
+                <text id="ex4-anom-t2" x="282" y="143" text-anchor="middle" fill="#6B1D0B" font-size="10.1" font-weight="700">Hoek opengescheurd!</text>
+                <text id="ex4-anom-t3" x="282" y="161" text-anchor="middle" fill="#1D5FA7" font-size="9.7" font-weight="800">[Klik: 1. Signaleer]</text>
               </g>
 
-              <!-- Klikbare SVG-Bedieningsknop: STOP & Zet in Wachtvak -->
-              <g id="ex4-svg-stopbtn" role="button" tabindex="0" aria-label="Stop proces en plaats afwijkende zending veilig in het wachtvak" style="cursor:pointer;">
-                <rect id="ex4-stop-rect" x="314" y="236" width="242" height="72" rx="10" fill="#25303B" stroke="#36404D" stroke-width="2"/>
-                <text x="435" y="266" text-anchor="middle" fill="#F2B705" font-size="13" font-weight="800">⏸ STOP OVERDRACHT</text>
-                <text x="435" y="288" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600">&amp; Plaats in Wachtvak Controle</text>
+              <!-- Industriële STOP-knop -->
+              <g id="ex4-svg-stopbtn" role="button" tabindex="0" aria-label="Stop proces en plaats afwijkende zending veilig in het wachtvak" style="cursor:pointer;" filter="url(#ex4-sh)">
+                <rect id="ex4-stop-rect" x="308" y="234" width="272" height="82" rx="10" fill="#25303B" stroke="#36404D" stroke-width="2"/>
+                <rect x="326" y="255" width="38" height="38" rx="19" fill="#F2B705"/>
+                <rect x="338" y="266" width="5" height="16" rx="1" fill="#25303B"/>
+                <rect x="347" y="266" width="5" height="16" rx="1" fill="#25303B"/>
+                <text x="468" y="270" text-anchor="middle" fill="#F2B705" font-size="13.2" font-weight="800">STOP OVERDRACHT</text>
+                <text x="468" y="292" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600">&amp; Verplaats naar Wachtvak</text>
               </g>
             </svg>
           </div>
           <div id="ex4-fb-svg" class="feedback-box" hidden></div>
         </div>
 
-        <!-- Rechts: Situatiecontext + Melden, Registreren & Opvolgen -->
+        <!-- Rechts: Situatiecontext + Gevarieerde radiokaarten -->
         <div>
           <div id="ex4-scenario-box" class="instruction-box" style="background:#FFF9EB; border-color:#E0B567;"></div>
 
-          <div style="font-size:0.88rem; margin-bottom:10px; display:flex; flex-wrap:wrap; gap:6px;">
+          <div style="margin-bottom:10px; display:flex; flex-wrap:wrap; gap:6px;">
             <span id="ex4-chk-1" class="kd-tag">1. Signaleren: open</span>
             <span id="ex4-chk-2" class="kd-tag">2. Stoppen: open</span>
-            <span id="ex4-chk-345" class="kd-tag">3–5. Melden, Registreren &amp; Opvolging: open</span>
+            <span id="ex4-chk-345" class="kd-tag">3–5. Melden &amp; opvolgen: open</span>
           </div>
 
-          <div class="field-group" style="margin-bottom:10px;">
-            <label for="ex4-sel-specialist">Stap 3: Aan welke bevoegde functionaris meld je deze afwijking?</label>
-            <select id="ex4-sel-specialist"></select>
+          <div class="radio-group-block">
+            <p class="field-legend" style="margin-bottom:5px;">Stap 3: Aan wie meld je deze afwijking?</p>
+            <div id="ex4-rg-spec" class="choice-list" role="radiogroup" aria-label="Stap 3: Bevoegde functionaris kiezen"></div>
           </div>
 
-          <div class="field-group" style="margin-bottom:10px;">
-            <label for="ex4-sel-register">Stap 4: Wat registreer je feitelijk in het fictieve afwijkingsregister?</label>
-            <select id="ex4-sel-register"></select>
+          <div class="radio-group-block">
+            <p class="field-legend" style="margin-bottom:5px;">Stap 4: Wat registreer je in het afwijkingsregister?</p>
+            <div id="ex4-rg-reg" class="choice-list" role="radiogroup" aria-label="Stap 4: Registratie kiezen"></div>
           </div>
 
-          <div class="field-group" style="margin-bottom:12px;">
-            <label for="ex4-sel-followup">Stap 5: Welke opvolging en instructie geef je richting vloer &amp; planning? (B1-K1-W2)</label>
-            <select id="ex4-sel-followup"></select>
+          <div class="radio-group-block">
+            <p class="field-legend" style="margin-bottom:5px;">Stap 5: Welke opvolging geef je aan vloer &amp; planning? (B1-K1-W2)</p>
+            <div id="ex4-rg-follow" class="choice-list" role="radiogroup" aria-label="Stap 5: Opvolging kiezen"></div>
           </div>
 
           <button type="button" class="btn-primary" id="ex4-btn-submit-inc">Melding, registratie &amp; opvolging bevestigen</button>
@@ -958,73 +1562,62 @@ body.is-embed .college-logo {
       </div>
     </div>
 
-    <!-- DEEL 2: Concrete Handeling Verbetervoorstel op SVG-Vloerplan (B1-K2-W2) -->
+    <!-- DEEL 2: Vloerplan Procesverbetering -->
     <div id="ex4-improve-view" hidden>
       <div class="work-grid-2">
         <div>
           <div class="svg-stage" aria-label="Interactief SVG vloerplan voor procesverbetering">
-            <svg viewBox="0 0 580 350" role="img" aria-labelledby="ex4-imp-title ex4-imp-desc">
+            <svg viewBox="0 0 640 360" role="img" aria-labelledby="ex4-imp-title ex4-imp-desc">
               <title id="ex4-imp-title">Vloerplan Procesverbetering Rollerbaan B en Overdrachtspunt</title>
-              <desc id="ex4-imp-desc">Klik of druk Enter op Knelpunt A (haakse bocht Rollerbaan B) en Knelpunt B (overdrachtslijn ploegwissel) om de twee fysieke verbetermaatregelen op de werkvloer te plaatsen.</desc>
-              <rect x="0" y="0" width="580" height="350" fill="#F6F8FB"/>
-              <text x="20" y="28" fill="#36404D" font-size="12.5" font-weight="800"> BOVENAANZICHT VLOERPLAN — KLIK OP BEIDE KNELPUNTZONES OM TE VERBETEREN</text>
+              <desc id="ex4-imp-desc">Klik of druk Enter op Knelpunt 1 (haakse bocht Rollerbaan B) en Knelpunt 2 (overdrachtszone) om beide fysieke verbetermaatregelen te plaatsen.</desc>
+              <rect x="0" y="0" width="640" height="360" fill="#F5F8FC"/>
+              <text x="20" y="28" fill="#36404D" font-size="12.2" font-weight="800">BOVENAANZICHT VLOERPLAN — KLIK OP BEIDE KNELPUNTEN OM TE VERBETEREN</text>
 
-              <!-- L-vormige Rollerbaan B bovenaanzicht -->
-              <path d="M 40 90 L 310 90 L 310 250 L 230 250 L 230 160 L 40 160 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
-              <text x="70" y="130" fill="#36404D" font-size="11.5" font-weight="800">Rollerbaan B →</text>
+              <path d="M 32 108 L 306 108 L 306 286 L 222 286 L 222 182 L 32 182 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+              <text x="54" y="150" fill="#36404D" font-size="12" font-weight="800">Rollerbaan B →</text>
 
-              <!-- Knelpunt Hotspot 1: Haakse buitenbocht zonder geleiderail -->
               <g id="ex4-hotspot-rail" role="button" tabindex="0" aria-label="Knelpunt 1: Haakse bocht Rollerbaan B. Klik om geleiderail met stootdemper te plaatsen" style="cursor:pointer;">
-                <rect id="ex4-hs1-box" x="218" y="64" width="122" height="106" rx="10" fill="#FFF6E5" fill-opacity="0.75" stroke="#C77700" stroke-width="2.5" stroke-dasharray="6 4"/>
-                <text id="ex4-hs1-lbl" x="279" y="83" text-anchor="middle" fill="#6E3F00" font-size="10.5" font-weight="800">⚠ KNELPUNT 1: BOCHT</text>
-                <text id="ex4-hs1-act" x="279" y="156" text-anchor="middle" fill="#1D5FA7" font-size="10" font-weight="800">[Klik: Plaats geleiderail]</text>
-                <!-- Geplaatste gebogen geleiderail (zichtbaar na klik) -->
-                <path id="ex4-installed-rail" d="M 225 84 Q 318 84 318 168" fill="none" stroke="#26874E" stroke-width="9" stroke-linecap="round" opacity="0"/>
+                <rect id="ex4-hs1-box" class="svg-hotspot-pulse" x="196" y="54" width="174" height="172" rx="10" fill="#FFF6E5" fill-opacity="0.72" stroke="#C77700" stroke-width="2.4" stroke-dasharray="6 4"/>
+                <text id="ex4-hs1-lbl" x="283" y="76" text-anchor="middle" fill="#6E3F00" font-size="10.8" font-weight="800">KNELPUNT 1: HAAKSE BOCHT</text>
+                <path id="ex4-installed-rail" d="M 224 102 Q 314 102 314 186" fill="none" stroke="#26874E" stroke-width="9" stroke-linecap="round" opacity="0" style="transition: opacity 0.3s ease;"/>
+                <text id="ex4-hs1-act" x="283" y="212" text-anchor="middle" fill="#1D5FA7" font-size="10.4" font-weight="800">[Klik: Plaats geleiderail]</text>
               </g>
 
-              <!-- Overdrachtslijn naar uitrijgebied -->
-              <line x1="380" y1="56" x2="380" y2="316" stroke="#64748B" stroke-width="3" stroke-dasharray="8 6"/>
-              <text x="392" y="72" fill="#475569" font-size="11" font-weight="700">OVERDRACHTSZONE PLOEGWISSEL</text>
+              <line x1="396" y1="54" x2="396" y2="330" stroke="#64748B" stroke-width="2.5" stroke-dasharray="8 6"/>
+              <text x="512" y="72" text-anchor="middle" fill="#475569" font-size="10.8" font-weight="800">OVERDRACHTSZONE PLOEGWISSEL</text>
 
-              <!-- Knelpunt Hotspot 2: Ontbrekend overdrachtsbord bij ploegwissel -->
-              <g id="ex4-hotspot-board" role="button" tabindex="0" aria-label="Knelpunt 2: Overdrachtspunt ploegwissel. Klik om vast ploegwissel-checkbord en scanpunt te plaatsen" style="cursor:pointer;">
-                <rect id="ex4-hs2-box" x="392" y="148" width="166" height="122" rx="10" fill="#FFF6E5" fill-opacity="0.75" stroke="#C77700" stroke-width="2.5" stroke-dasharray="6 4"/>
-                <text id="ex4-hs2-lbl" x="475" y="172" text-anchor="middle" fill="#6E3F00" font-size="10.5" font-weight="800">⚠ KNELPUNT 2: OVERDRACHT</text>
-                <text id="ex4-hs2-sub" x="475" y="192" text-anchor="middle" fill="#516072" font-size="10">Geen vast checkpunt bij wissel</text>
-                <text id="ex4-hs2-act" x="475" y="254" text-anchor="middle" fill="#1D5FA7" font-size="10" font-weight="800">[Klik: Plaats checkbord]</text>
-                <!-- Geplaatst checkbord (zichtbaar na klik) -->
-                <g id="ex4-installed-board" opacity="0">
-                  <rect x="412" y="182" width="126" height="58" rx="6" fill="#E7F5EC" stroke="#26874E" stroke-width="2.5"/>
-                  <text x="475" y="205" text-anchor="middle" fill="#13532D" font-size="10.5" font-weight="800">✓ PLOEGWISSEL-BORD</text>
-                  <text x="475" y="223" text-anchor="middle" fill="#13532D" font-size="9.5" font-weight="700">Zegel- &amp; schadecheck</text>
+              <g id="ex4-hotspot-board" role="button" tabindex="0" aria-label="Knelpunt 2: Overdrachtspunt ploegwissel. Klik om vast ploegwissel-checkbord te plaatsen" style="cursor:pointer;">
+                <rect id="ex4-hs2-box" class="svg-hotspot-pulse" x="414" y="96" width="204" height="176" rx="10" fill="#FFF6E5" fill-opacity="0.72" stroke="#C77700" stroke-width="2.4" stroke-dasharray="6 4"/>
+                <text id="ex4-hs2-lbl" x="516" y="122" text-anchor="middle" fill="#6E3F00" font-size="10.8" font-weight="800">KNELPUNT 2: OVERDRACHT</text>
+                <text id="ex4-hs2-sub" x="516" y="176" text-anchor="middle" fill="#516072" font-size="10.4">Geen vast checkpunt bij wissel</text>
+                <g id="ex4-installed-board" opacity="0" style="transition: opacity 0.3s ease;">
+                  <rect x="434" y="142" width="164" height="72" rx="7" fill="#E7F5EC" stroke="#26874E" stroke-width="2.5"/>
+                  <text x="516" y="172" text-anchor="middle" fill="#13532D" font-size="11.2" font-weight="800">✓ PLOEGWISSEL-BORD</text>
+                  <text x="516" y="194" text-anchor="middle" fill="#13532D" font-size="10" font-weight="700">Zegel- &amp; schadecheck (5 min)</text>
                 </g>
+                <text id="ex4-hs2-act" x="516" y="252" text-anchor="middle" fill="#1D5FA7" font-size="10.4" font-weight="800">[Klik: Plaats checkbord]</text>
               </g>
             </svg>
           </div>
         </div>
 
         <div>
-          <h2 style="margin:0 0 8px 0; font-size:1.08rem;">Deel 2: Analyseer knelpuntdata &amp; stel verbetervoorstel op (B1-K2-W2)</h2>
-          <div class="instruction-box" style="font-size:0.89rem;">
-            <p><strong>Gegevens uit het weeklogboek (3 ploegen):</strong></p>
+          <h2 style="margin:0 0 8px 0; font-size:1.06rem;">Deel 2: Knelpuntdata &amp; Verbetervoorstel (B1-K2-W2)</h2>
+          <div class="instruction-box" style="font-size:0.87rem;">
+            <p><strong>Weeklogboek (3 ploegen):</strong></p>
             <ul style="margin:4px 0 0 18px; padding:0;">
               <li>4× verpakkingsschade aan dozen in de onbeschermde haakse bocht van Rollerbaan B.</li>
-              <li>3× onopgemerkte afwijking bij drukke ploegwissels doordat een vast overdrachtsmoment ontbrak.</li>
+              <li>3× onopgemerkte afwijking bij ploegwissels door gebrek aan vast overdrachtsmoment.</li>
             </ul>
           </div>
 
-          <p id="ex4-imp-status" style="font-size:0.89rem; font-weight:700; color:var(--text-muted);">
-            Geplaatste werkplekaanpassingen op het SVG-vloerplan: 0 / 2
+          <p id="ex4-imp-status" style="font-size:0.88rem; font-weight:800; color:var(--text-muted); margin:0 0 8px 0;">
+            Geplaatste vloeraanpassingen: 0 / 2
           </p>
 
-          <div class="field-group" style="margin-bottom:10px;">
-            <label for="ex4-imp-proposal">Onderbouwing verbetervoorstel aan teamleider (oorzaak → aanpassing → keteneffect)</label>
-            <select id="ex4-imp-proposal">
-              <option value="">-- Kies onderbouwing voor het teamoverleg --</option>
-              <option value="WRONG-BLAME">Medewerkers strenger aanspreken zonder de rollerbaan of overdracht aan te passen</option>
-              <option value="OK-PROPOSAL">Geleiderail met stootdemper in bocht B + vaste 5-minutencheck op het ploegwisselsbord verminderen transportschade en voorkomen vertraagde herstelrondes verderop in de keten</option>
-              <option value="WRONG-SPEED">Snelheid van Rollerbaan B verdubbelen zodat beschadigde dozen sneller het magazijn verlaten</option>
-            </select>
+          <div class="radio-group-block">
+            <p class="field-legend" style="margin-bottom:5px;">Onderbouwing voor teamleider (oorzaak → aanpassing → keteneffect):</p>
+            <div id="ex4-rg-imp" class="choice-list" role="radiogroup" aria-label="Onderbouwing verbetervoorstel"></div>
           </div>
 
           <button type="button" class="btn-primary" id="ex4-btn-submit-imp">Verbetervoorstel indienen bij teamleider</button>
@@ -1036,10 +1629,10 @@ body.is-embed .college-logo {
     <details class="glossary-panel">
       <summary>Vaktermen &amp; werkafspraken bij Oefening 4 (klik om te openen)</summary>
       <div class="glossary-grid">
-        <div class="glossary-item"><strong>Vijfstap bij afwijkingen (B1-K2-W1)</strong>1. Signaleren → 2. Proces veilig stoppen/isoleren → 3. Melden aan bevoegde specialist → 4. Feitelijk registreren → 5. Opvolging en communicatie.</div>
-        <div class="glossary-item"><strong>Wachtvak Controle</strong>Gemarkeerde plaats buiten de doorgaande vrachtstroom waar een afwijkend collo veilig wacht op beoordeling door een bevoegde specialist.</div>
-        <div class="glossary-item"><strong>Ketengevolgen overzien (KD p. 6 &amp; 10)</strong>Door een afwijking direct op de vloer te stoppen en te melden voorkom je schade, uitval of vertraging bij vervolgschakels.</div>
-        <div class="glossary-item"><strong>Verbetervoorstel (B1-K2-W2)</strong>Haalbare aanpassing van werkplek of werkwijze op basis van gesignaleerde knelpunten, met heldere toelichting van het effect op het proces.</div>
+        <div class="glossary-item"><strong>Vijfstap bij afwijkingen (B1-K2-W1)</strong>1. Signaleren → 2. Stoppen/isoleren → 3. Melden aan bevoegde specialist → 4. Feitelijk registreren → 5. Opvolging.</div>
+        <div class="glossary-item"><strong>Wachtvak Controle</strong>Gemarkeerde zone buiten de doorgaande stroom waar een afwijkend collo wacht op beoordeling door een specialist.</div>
+        <div class="glossary-item"><strong>Ketengevolgen overzien (KD p. 6 &amp; 10)</strong>Direct stoppen en melden voorkomt schade, uitval of vertraging bij vervolgschakels.</div>
+        <div class="glossary-item"><strong>Verbetervoorstel (B1-K2-W2)</strong>Haalbare werkplek- of procesaanpassing gebaseerd op gesignaleerde knelpunten en keteneffect.</div>
       </div>
     </details>
   </div>
@@ -1049,8 +1642,8 @@ body.is-embed .college-logo {
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>MBO College Airport (ROC van Amsterdam) · Oefengames KD 23311 Luchtvracht – Air cargo specialist (25778, mbo-niveau 4)</span>
-      <span>Fictieve onderwijscasussen · Geen opslag van persoonsgegevens</span>
+      <span>MBO College Airport (ROC van Amsterdam) · KD 23311 Luchtvracht – Air cargo specialist (25778, niveau 4)</span>
+      <span>Fictieve onderwijscasussen (geen operationeel voorschrift) · Geen opslag van persoonsgegevens</span>
     </div>
   </footer>
 
@@ -1059,7 +1652,15 @@ body.is-embed .college-logo {
 (function() {
   'use strict';
 
-  /* Detecteer ?embed=true of plaatsing in een iframe (Canvas) */
+  var SVG_ICONS = {
+    soundOn: '<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><path d="M15 7a4.5 4.5 0 0 1 0 6"/><path d="M17.2 4.8a7.8 7.8 0 0 1 0 10.4"/></svg>',
+    soundOff: '<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><line x1="15" y1="7.5" x2="19" y2="12.5"/><line x1="19" y1="7.5" x2="15" y2="12.5"/></svg>',
+    ok: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><polyline points="7,11.5 9.8,14.2 15.2,8.3"/></svg>',
+    warn: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L20 18.5H2L11 3Z"/><line x1="11" y1="9" x2="11" y2="13.2"/><circle cx="11" cy="16" r="0.9" fill="currentColor"/></svg>',
+    err: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><line x1="7.5" y1="7.5" x2="14.5" y2="14.5"/><line x1="14.5" y1="7.5" x2="7.5" y2="14.5"/></svg>',
+    info: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><line x1="11" y1="10" x2="11" y2="15.2"/><circle cx="11" cy="6.8" r="0.9" fill="currentColor"/></svg>'
+  };
+
   function detectEmbedMode() {
     var params = new URLSearchParams(window.location.search);
     var isParamEmbed = params.get('embed') === 'true' || params.get('embed') === '1';
@@ -1075,7 +1676,6 @@ body.is-embed .college-logo {
     return isParamEmbed || isInIframe;
   }
 
-  /* Subtiel, uitschakelbaar Web Audio geluid (geen externe audiobestanden, geen opslag van persoonsgegevens) */
   var SoundFX = {
     enabled: true,
     ctx: null,
@@ -1087,8 +1687,8 @@ body.is-embed .college-logo {
         self.enabled = !self.enabled;
         btn.setAttribute('aria-pressed', self.enabled ? 'true' : 'false');
         btn.innerHTML = self.enabled
-          ? '<span aria-hidden="true">🔊</span><span>Geluid aan</span>'
-          : '<span aria-hidden="true">🔇</span><span>Geluid uit</span>';
+          ? (SVG_ICONS.soundOn + '<span>Geluid aan</span>')
+          : (SVG_ICONS.soundOff + '<span>Geluid uit</span>');
         if (self.enabled) self.play('tap');
       });
     },
@@ -1149,7 +1749,69 @@ body.is-embed .college-logo {
     }
   };
 
-  /* Toetsenbordondersteuning voor interactieve SVG-elementen met role="button" en tabindex="0" */
+  function animateNumber(el, targetVal, suffix, decimals, durationMs) {
+    if (!el) return;
+    var dec = typeof decimals === 'number' ? decimals : 1;
+    var suf = suffix || '';
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      el.textContent = targetVal.toFixed(dec).replace('.', ',') + suf;
+      return;
+    }
+    var dur = durationMs || 380;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (targetVal * eased).toFixed(dec).replace('.', ',') + suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderRadioGroup(containerId, items, selectedVal, onChange) {
+    var wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    items.forEach(function(item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = containerId + '-opt-' + idx;
+      btn.setAttribute('data-val', item.val);
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', selectedVal === item.val ? 'true' : 'false');
+      btn.className = 'radio-option' + (selectedVal === item.val ? ' is-selected' : '');
+      btn.innerHTML = '<span class="radio-dot" aria-hidden="true"></span><span>' + item.text + '</span>';
+      btn.addEventListener('click', function() {
+        SoundFX.play('tap');
+        onChange(item.val);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderPillSelector(containerId, items, selectedVal, onChange) {
+    var wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    items.forEach(function(item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = containerId + '-pill-' + idx;
+      btn.setAttribute('data-val', item.val);
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', selectedVal === item.val ? 'true' : 'false');
+      btn.className = 'pill-btn' + (selectedVal === item.val ? ' is-selected' : '');
+      btn.textContent = item.text;
+      btn.addEventListener('click', function() {
+        SoundFX.play('tap');
+        onChange(item.val);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
   function bindSvgKeyboard(root) {
     var container = root || document;
     container.addEventListener('keydown', function(ev) {
@@ -1162,7 +1824,6 @@ body.is-embed .college-logo {
     });
   }
 
-  /* Helper om voortgang en foutenteller in de bovenbalk bij te werken */
   function updateHeaderStats(opts) {
     if (typeof opts.progressPct === 'number') {
       var fill = document.getElementById('hdr-progress-fill');
@@ -1178,7 +1839,12 @@ body.is-embed .college-logo {
     }
   }
 
-  /* Helper voor rijke feedback met symbool, ketengevolg en concrete herstelknoppen */
+  function notifyExerciseDone(exNum) {
+    if (window.AirportMenuProgress && typeof window.AirportMenuProgress.markDone === 'function') {
+      window.AirportMenuProgress.markDone(exNum);
+    }
+  }
+
   function renderFeedback(el, cfg) {
     if (!el) return;
     if (!cfg) {
@@ -1187,7 +1853,6 @@ body.is-embed .college-logo {
       return;
     }
     var kind = cfg.kind || 'info';
-    var icons = { ok: '✓', warn: '⚠', err: '⛔', info: 'ℹ' };
     var cls = {
       ok: 'feedback-box feedback-ok',
       warn: 'feedback-box feedback-warn',
@@ -1198,17 +1863,11 @@ body.is-embed .college-logo {
     el.hidden = false;
     el.setAttribute('role', kind === 'err' || kind === 'warn' ? 'alert' : 'status');
 
-    var html = '<div class="feedback-icon" aria-hidden="true">' + (icons[kind] || 'ℹ') + '</div>';
+    var html = (SVG_ICONS[kind] || SVG_ICONS.info);
     html += '<div class="feedback-body">';
-    if (cfg.title) {
-      html += '<p class="feedback-title">' + cfg.title + '</p>';
-    }
-    if (cfg.text) {
-      html += '<p class="feedback-text">' + cfg.text + '</p>';
-    }
-    if (cfg.actions && cfg.actions.length) {
-      html += '<div class="feedback-actions"></div>';
-    }
+    if (cfg.title) html += '<p class="feedback-title">' + cfg.title + '</p>';
+    if (cfg.text) html += '<p class="feedback-text">' + cfg.text + '</p>';
+    if (cfg.actions && cfg.actions.length) html += '<div class="feedback-actions"></div>';
     html += '</div>';
     el.innerHTML = html;
 
@@ -1229,8 +1888,12 @@ body.is-embed .college-logo {
   window.AirportGameCore = {
     detectEmbedMode: detectEmbedMode,
     SoundFX: SoundFX,
+    animateNumber: animateNumber,
+    renderRadioGroup: renderRadioGroup,
+    renderPillSelector: renderPillSelector,
     bindSvgKeyboard: bindSvgKeyboard,
     updateHeaderStats: updateHeaderStats,
+    notifyExerciseDone: notifyExerciseDone,
     renderFeedback: renderFeedback
   };
 
@@ -1245,63 +1908,65 @@ body.is-embed .college-logo {
 (function() {
   'use strict';
 
+  /* Gevarieerde optieposities (goede optie staat op index 1!) */
+  var IMP_OPTIONS = [
+    { val: 'WRONG-BLAME', text: 'Medewerkers strenger aanspreken zonder de rollerbaan of het overdrachtsmoment aan te passen' },
+    { val: 'OK-PROPOSAL', text: 'Geleiderail met stootdemper in bocht B + vaste 5-minutencheck op het ploegwisselbord verminderen transportschade en voorkomen vertraagde herstelrondes in de keten' },
+    { val: 'WRONG-SPEED', text: 'Snelheid van Rollerbaan B verdubbelen zodat beschadigde dozen sneller naar de uitrijsluis gaan' }
+  ];
+
   var INCIDENTS = [
     {
       id: 'inc0',
       boxT1: 'Doos K-14 (Onderdelen)',
       boxT2: 'Hoek opengescheurd!',
-      contextHtml: '<p style="margin:0 0 4px 0;"><strong>Situatie 1 – Beschadigde omdoos op Rollerbaan B:</strong></p>' +
-        '<p style="margin:0; font-size:0.89rem;">Tijdens het laden zie je dat <code>Doos K-14</code> (gewone machineonderdelen) in de bocht van Rollerbaan B is ingedeukt en opengescheurd. Een collega roept: <em>“We hebben haast, zal ik er snel tape omheen wikkelen en hem gewoon meesturen?”</em></p>',
+      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Situatie 1 – Beschadigde omdoos op Rollerbaan B:</strong></p>' +
+        '<p style="margin:0; font-size:0.87rem;"><code>Doos K-14</code> (gewone machineonderdelen) heeft een zichtbare scheur rechtsboven in de bocht van Rollerbaan B. Een collega vraagt: <em>“Zal ik er snel tape omheen doen en hem meesturen?”</em></p>',
       specialists: [
-        { val: '', text: '-- Kies bevoegde functionaris --' },
         { val: 'WRONG-SELF', text: 'Niemand melden; zelf dichtplakken en doorladen om tijd te winnen' },
         { val: 'OK-SPEC', text: 'Bevoegde kwaliteitsspecialist / dienstdoend teamleider loods inschakelen' },
         { val: 'WRONG-BILLING', text: 'Alleen achteraf volgende maand aan de facturatie doorgeven' }
       ],
       registers: [
-        { val: '', text: '-- Kies registratie in afwijkingsformulier --' },
-        { val: 'OK-REG', text: 'Zendingnummer K-14, tijdstip, locatie (bocht Rollerbaan B), aard verpakkingsschade en status Wachtvak' },
+        { val: 'OK-REG', text: 'Zendingnummer K-14, tijdstip, locatie (bocht Rollerbaan B), aard schade en status Wachtvak' },
         { val: 'WRONG-NONE', text: 'Niets registreren zolang de klant nog niet heeft geklaagd' }
       ],
       followups: [
-        { val: '', text: '-- Kies opvolging richting vloer & planning --' },
         { val: 'WRONG-LOAD', text: 'Collega opdracht geven de beschadigde doos toch op de uitgaande pallet te zetten' },
-        { val: 'OK-FOLLOW', text: 'Collega toelichten dat beschadigde colli nooit ongecontroleerd mee mogen + transportplanning direct informeren over wachtstatus' }
+        { val: 'OK-FOLLOW', text: 'Collega uitleggen dat beschadigde colli niet door mogen + transportplanning direct informeren' }
       ]
     },
     {
       id: 'inc1',
       boxT1: 'Transportkooi T-09',
       boxT2: 'Controlezegel verbroken!',
-      contextHtml: '<p style="margin:0 0 4px 0;"><strong>Situatie 2 – Afwijkende sluitstrip &amp; ontbrekende bon bij Transportkooi T-09:</strong></p>' +
-        '<p style="margin:0; font-size:0.89rem;">Bij het overdrachtsvlak staat <code>Transportkooi T-09</code> (fictieve oefenzending textiel) klaar om uit te rijden, maar de genummerde controlezegel hangt los en de overdrachtsbon ontbreekt.</p>',
+      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Situatie 2 – Verbroken sluitstrip &amp; ontbrekende bon (Kooi T-09):</strong></p>' +
+        '<p style="margin:0; font-size:0.87rem;">Bij het overdrachtsvlak staat <code>Transportkooi T-09</code> (fictieve oefenzending textiel) met een zichtbaar gebroken, loshangend controlezegel en zonder overdrachtsbon.</p>',
       specialists: [
-        { val: '', text: '-- Kies bevoegde functionaris --' },
-        { val: 'WRONG-OPEN', text: 'Zelf de kooi openmaken en zonder melding een nieuwe sluitstrip aanbrengen' },
-        { val: 'OK-SPEC', text: 'Kooi gesloten laten en direct melden aan de bevoegde controlespecialist en teamleider' },
-        { val: 'WRONG-IGNORE', text: 'Zonder zegel en zonder bon vrijgeven aan de chauffeur' }
+        { val: 'WRONG-OPEN', text: 'Zelf de kooi openmaken en zonder melding een nieuwe sluitstrip plaatsen' },
+        { val: 'WRONG-IGNORE', text: 'Zonder zegel en zonder bon vrijgeven aan de chauffeur' },
+        { val: 'OK-SPEC', text: 'Kooi gesloten laten en direct melden aan bevoegde controlespecialist en teamleider' }
       ],
       registers: [
-        { val: '', text: '-- Kies registratie in afwijkingsformulier --' },
         { val: 'WRONG-GUESS', text: 'Zelf een verzonnen zegelnummer op de vrachtbrief invullen' },
-        { val: 'OK-REG', text: 'Kooinummer T-09, tijdstip constatering, verbroken zegel + ontbrekende bon en blokkadestatus vastleggen' }
+        { val: 'OK-REG', text: 'Kooinummer T-09, tijdstip, verbroken zegel + ontbrekende bon en blokkadestatus vastleggen' }
       ],
       followups: [
-        { val: '', text: '-- Kies opvolging richting vloer & planning --' },
-        { val: 'OK-FOLLOW', text: 'Laadploeg instrueren dat Kooi T-09 geblokkeerd blijft in het wachtvak tot vrijgave door de specialist + planning bijwerken' },
+        { val: 'OK-FOLLOW', text: 'Laadploeg instrueren dat Kooi T-09 geblokkeerd blijft tot vrijgave door specialist + planning bijwerken' },
         { val: 'WRONG-QUIET', text: 'Geen informatie doorgeven aan de volgende ploeg bij de dienstoverdracht' }
       ]
     }
   ];
 
   var state = {
-    mode: 'inc0', /* inc0 | inc1 | imp */
+    mode: 'inc0',
     errors: 0,
     incProgress: {
-      inc0: { signaled: false, stopped: false, done: false },
-      inc1: { signaled: false, stopped: false, done: false }
+      inc0: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' },
+      inc1: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' }
     },
     impInstalled: { rail: false, board: false },
+    impProposal: '',
     impDone: false
   };
 
@@ -1315,67 +1980,81 @@ body.is-embed .college-logo {
     var doneParts = (state.incProgress.inc0.done ? 1 : 0) +
                     (state.incProgress.inc1.done ? 1 : 0) +
                     (state.impDone ? 1 : 0);
-    var pct = Math.round((doneParts / 3) * 100);
     window.AirportGameCore.updateHeaderStats({
-      progressPct: pct,
-      progressLabel: doneParts + ' / 3 onderdelen voltooid',
+      progressPct: Math.round((doneParts / 3) * 100),
+      progressLabel: doneParts === 3 ? '3/3 ✓' : (doneParts + '/3 delen'),
       errors: state.errors
     });
   }
 
-  function fillSelect(selId, items) {
-    var sel = document.getElementById(selId);
-    sel.innerHTML = items.map(function(it) {
-      return '<option value="' + it.val + '">' + it.text + '</option>';
-    }).join('');
+  function renderIncidentRadios() {
+    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+    var prog = state.incProgress[inc.id];
+    window.AirportGameCore.renderRadioGroup('ex4-rg-spec', inc.specialists, prog.spec, function(v) {
+      prog.spec = v; renderIncidentRadios();
+    });
+    window.AirportGameCore.renderRadioGroup('ex4-rg-reg', inc.registers, prog.reg, function(v) {
+      prog.reg = v; renderIncidentRadios();
+    });
+    window.AirportGameCore.renderRadioGroup('ex4-rg-follow', inc.followups, prog.follow, function(v) {
+      prog.follow = v; renderIncidentRadios();
+    });
+  }
+
+  function renderImpRadios() {
+    window.AirportGameCore.renderRadioGroup('ex4-rg-imp', IMP_OPTIONS, state.impProposal, function(v) {
+      state.impProposal = v; renderImpRadios();
+    });
   }
 
   function updateIncidentVisuals() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+    var isInc1 = (state.mode === 'inc1');
+    var inc = INCIDENTS[isInc1 ? 1 : 0];
     var prog = state.incProgress[inc.id];
 
     document.getElementById('ex4-anom-t1').textContent = inc.boxT1;
     document.getElementById('ex4-anom-t2').textContent = inc.boxT2;
+    document.getElementById('ex4-dmg-tear').style.display = isInc1 ? 'none' : '';
+    document.getElementById('ex4-dmg-seal').style.display = isInc1 ? '' : 'none';
 
+    var anomG = document.getElementById('ex4-svg-anomaly');
     var anomRect = document.getElementById('ex4-anom-rect');
-    var anomT1 = document.getElementById('ex4-anom-t1');
-    var anomT2 = document.getElementById('ex4-anom-t2');
     var anomT3 = document.getElementById('ex4-anom-t3');
     var beltBadge = document.getElementById('ex4-belt-badge');
+    var beltDot = document.getElementById('ex4-belt-dot');
     var beltStatus = document.getElementById('ex4-belt-status');
+    var f1 = document.getElementById('ex4-belt-flow1');
+    var f2 = document.getElementById('ex4-belt-flow2');
 
     if (prog.stopped) {
-      /* Verplaatst naar het geel-zwarte Wachtvak Controle */
-      anomRect.setAttribute('x', '98');
-      anomRect.setAttribute('y', '256');
+      anomG.style.transform = 'translate(-131px, 152px)';
       anomRect.setAttribute('fill', '#FFF6E5');
       anomRect.setAttribute('stroke', '#C77700');
-      anomT1.setAttribute('x', '162'); anomT1.setAttribute('y', '279');
-      anomT2.setAttribute('x', '162'); anomT2.setAttribute('y', '296');
-      anomT3.setAttribute('x', '162'); anomT3.setAttribute('y', '311');
       anomT3.textContent = 'Geïsoleerd in Wachtvak ✓';
       beltBadge.setAttribute('fill', '#FFF6E5');
       beltBadge.setAttribute('stroke', '#C77700');
-      beltStatus.textContent = 'OVERDRACHT GESTOPT ⏸';
+      beltDot.setAttribute('fill', '#C77700');
+      beltStatus.textContent = 'BAAN GESTOPT';
       beltStatus.setAttribute('fill', '#6E3F00');
+      f1.classList.add('is-stopped');
+      f2.classList.add('is-stopped');
     } else {
-      anomRect.setAttribute('x', '210');
-      anomRect.setAttribute('y', '106');
+      anomG.style.transform = 'translate(0px, 0px)';
       anomRect.setAttribute('fill', prog.signaled ? '#FFF6E5' : '#FCECE8');
       anomRect.setAttribute('stroke', prog.signaled ? '#C77700' : '#B84227');
-      anomT1.setAttribute('x', '274'); anomT1.setAttribute('y', '131');
-      anomT2.setAttribute('x', '274'); anomT2.setAttribute('y', '148');
-      anomT3.setAttribute('x', '274'); anomT3.setAttribute('y', '163');
       anomT3.textContent = prog.signaled ? 'Gesignaleerd ✓ → Druk STOP' : '[Klik: 1. Signaleer]';
       beltBadge.setAttribute('fill', '#E7F5EC');
       beltBadge.setAttribute('stroke', '#26874E');
+      beltDot.setAttribute('fill', '#26874E');
       beltStatus.textContent = 'BAAN DRAAIT';
       beltStatus.setAttribute('fill', '#13532D');
+      f1.classList.remove('is-stopped');
+      f2.classList.remove('is-stopped');
     }
 
     document.getElementById('ex4-chk-1').textContent = '1. Signaleren: ' + (prog.signaled ? '✓' : 'open');
     document.getElementById('ex4-chk-2').textContent = '2. Stoppen: ' + (prog.stopped ? '✓' : 'open');
-    document.getElementById('ex4-chk-345').textContent = '3–5. Melden & Registreren: ' + (prog.done ? '✓' : 'open');
+    document.getElementById('ex4-chk-345').textContent = '3–5. Melden & opvolgen: ' + (prog.done ? '✓' : 'open');
   }
 
   function switchTab(mode) {
@@ -1387,8 +2066,9 @@ body.is-embed .college-logo {
     if (mode === 'imp') {
       document.getElementById('ex4-incident-view').hidden = true;
       document.getElementById('ex4-improve-view').hidden = false;
-      document.getElementById('ex4-phase-badge').textContent = state.impDone ? 'Deel 2 voltooid ✓' : 'Deel 2 · Werkplekverbetering';
+      document.getElementById('ex4-phase-badge').textContent = state.impDone ? 'Deel 2 voltooid ✓' : 'Deel 2 · Vloerplan';
       updateImproveVisuals();
+      renderImpRadios();
     } else {
       document.getElementById('ex4-incident-view').hidden = false;
       document.getElementById('ex4-improve-view').hidden = true;
@@ -1396,11 +2076,9 @@ body.is-embed .college-logo {
       document.getElementById('ex4-phase-badge').textContent =
         (mode === 'inc0' ? 'Afwijking 1' : 'Afwijking 2') + (state.incProgress[inc.id].done ? ' (Voltooid ✓)' : ' actief');
       document.getElementById('ex4-scenario-box').innerHTML = inc.contextHtml;
-      fillSelect('ex4-sel-specialist', inc.specialists);
-      fillSelect('ex4-sel-register', inc.registers);
-      fillSelect('ex4-sel-followup', inc.followups);
       window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), null);
       window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-inc'), null);
+      renderIncidentRadios();
       updateIncidentVisuals();
     }
     syncHeader();
@@ -1408,32 +2086,27 @@ body.is-embed .college-logo {
 
   function onSignalClick() {
     var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
-    var prog = state.incProgress[inc.id];
-    prog.signaled = true;
+    state.incProgress[inc.id].signaled = true;
     window.AirportGameCore.SoundFX.play('ok');
     updateIncidentVisuals();
     window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), {
       kind: 'info',
       title: 'Stap 1 uitgevoerd: Afwijking gesignaleerd',
-      text: 'Druk nu in de SVG-werkplek op “STOP OVERDRACHT & Plaats in Wachtvak Controle” zodat de zending niet ongecontroleerd doorrolt.'
+      text: 'Druk nu in de SVG-werkplek op “STOP OVERDRACHT” zodat de rollerbaan stilvalt en het collo naar het Wachtvak Controle glijdt.'
     });
   }
 
   function onStopClick() {
     var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
     var prog = state.incProgress[inc.id];
-    var fbSvg = document.getElementById('ex4-fb-svg');
-
-    if (!prog.signaled) {
-      prog.signaled = true;
-    }
+    prog.signaled = true;
     prog.stopped = true;
     window.AirportGameCore.SoundFX.play('ok');
     updateIncidentVisuals();
-    window.AirportGameCore.renderFeedback(fbSvg, {
+    window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), {
       kind: 'ok',
-      title: 'Stap 1 & 2 uitgevoerd: Proces veilig gestopt en zending geïsoleerd',
-      text: inc.boxT1 + ' staat veilig in het Wachtvak Controle. Handel nu rechts Stap 3 (melden aan specialist), Stap 4 (registreren) en Stap 5 (opvolging) af.'
+      title: 'Stap 1 & 2 uitgevoerd: Rollerbaan gestopt en collo geïsoleerd',
+      text: inc.boxT1 + ' staat veilig in het Wachtvak Controle. Rond nu rechts Stap 3 (melden), Stap 4 (registreren) en Stap 5 (opvolging) af.'
     });
   }
 
@@ -1449,9 +2122,9 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
         title: 'Zending rolt nog op de actieve baan!',
-        text: 'Gevolg: als je eerst papierwerk invult zonder het proces te stoppen, rolt de afwijkende zending al door naar de uitrijsluis.',
+        text: 'Gevolg: als je eerst papierwerk kiest zonder het proces te stoppen, rolt de afwijkende zending door naar de uitrijsluis.',
         actions: [{
-          label: 'Hersteloptie: Signaleer en STOP de overdracht nu direct',
+          label: 'Hersteloptie: Signaleer en STOP de rollerbaan nu direct',
           onClick: function() {
             onStopClick();
             window.AirportGameCore.renderFeedback(fbEl, null);
@@ -1461,53 +2134,49 @@ body.is-embed .college-logo {
       return;
     }
 
-    var sp = document.getElementById('ex4-sel-specialist').value;
-    var rg = document.getElementById('ex4-sel-register').value;
-    var fu = document.getElementById('ex4-sel-followup').value;
-
-    if (sp !== 'OK-SPEC') {
+    if (prog.spec !== 'OK-SPEC') {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
         title: 'Onjuiste keuze bij Stap 3 (Melden aan bevoegde specialist)',
-        text: 'Gevolg: zelf sleutelen aan een beschadigde verpakking of verbroken zegel (of niets melden) brengt kwaliteit en ketenbetrouwbaarheid in gevaar. Schakel altijd de bevoegde specialist en teamleider in.',
+        text: 'Gevolg: zelf sleutelen aan een beschadigde verpakking of verbroken zegel (of niet melden) brengt de keten in gevaar. Schakel altijd de bevoegde specialist en teamleider in.',
         actions: [{
-          label: 'Hersteloptie: Focus op Stap 3 (Bevoegde specialist kiezen)',
-          onClick: function() { document.getElementById('ex4-sel-specialist').focus(); }
+          label: 'Hersteloptie: Bekijk opties bij Stap 3 opnieuw',
+          onClick: function() { var el = document.getElementById('ex4-rg-spec-opt-0'); if (el) el.focus(); }
         }]
       });
       return;
     }
 
-    if (rg !== 'OK-REG') {
+    if (prog.reg !== 'OK-REG') {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
         title: 'Onvolledige registratie bij Stap 4',
-        text: 'Gevolg: zonder feitelijke registratie van nummer, tijdstip, aard van de afwijking en wachtvakstatus ontbreekt dossiervorming in de keten.',
+        text: 'Gevolg: zonder feitelijke registratie van nummer, tijdstip, aard van de afwijking en wachtvakstatus ontbreekt dossiervorming.',
         actions: [{
-          label: 'Hersteloptie: Corrigeer Stap 4 (Registratie)',
-          onClick: function() { document.getElementById('ex4-sel-register').focus(); }
+          label: 'Hersteloptie: Bekijk opties bij Stap 4 opnieuw',
+          onClick: function() { var el = document.getElementById('ex4-rg-reg-opt-0'); if (el) el.focus(); }
         }]
       });
       return;
     }
 
-    if (fu !== 'OK-FOLLOW') {
+    if (prog.follow !== 'OK-FOLLOW') {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Opvolging richting vloer en planning (B1-K1-W2) klopt nog niet',
-        text: 'Gevolg: medewerkers en planning weten niet dat de zending geblokkeerd in het wachtvak staat. Geef heldere instructie aan het team en informeer de planning.',
+        title: 'Opvolging richting vloer en planning (B1-K1-W2) ontbreekt',
+        text: 'Gevolg: laadploeg en planning weten niet dat de zending geblokkeerd staat. Geef heldere instructie aan het team en informeer de planning.',
         actions: [{
-          label: 'Hersteloptie: Corrigeer Stap 5 (Opvolging)',
-          onClick: function() { document.getElementById('ex4-sel-followup').focus(); }
+          label: 'Hersteloptie: Bekijk opties bij Stap 5 opnieuw',
+          onClick: function() { var el = document.getElementById('ex4-rg-follow-opt-0'); if (el) el.focus(); }
         }]
       });
       return;
@@ -1515,7 +2184,9 @@ body.is-embed .college-logo {
 
     prog.done = true;
     updateIncidentVisuals();
-    window.AirportGameCore.SoundFX.play('ok');
+    var allThree = state.incProgress.inc0.done && state.incProgress.inc1.done && state.impDone;
+    if (allThree) window.AirportGameCore.notifyExerciseDone(4);
+    window.AirportGameCore.SoundFX.play(allThree ? 'done' : 'ok');
     syncHeader();
 
     var nextActions = [];
@@ -1527,7 +2198,7 @@ body.is-embed .college-logo {
       });
     } else if (!state.impDone) {
       nextActions.push({
-        label: 'Ga naar Deel 2: Werkplekverbetering op Vloerplan →',
+        label: 'Ga naar Deel 2: Verbeteractie op Vloerplan →',
         className: 'btn-primary',
         onClick: function() { switchTab('imp'); }
       });
@@ -1536,7 +2207,7 @@ body.is-embed .college-logo {
     window.AirportGameCore.renderFeedback(fbEl, {
       kind: 'ok',
       title: 'Afwijking professioneel afgehandeld (B1-K1-W2 & B1-K2-W1)',
-      text: 'Je hebt tijdig gesignaleerd, het proces veilig gestopt, de bevoegde specialist ingeschakeld, feitelijk geregistreerd en het team helder aangestuurd.',
+      text: 'Je hebt gesignaleerd, de rollerbaan veilig gestopt, de bevoegde specialist ingeschakeld, feitelijk geregistreerd en het team helder aangestuurd.',
       actions: nextActions
     });
   }
@@ -1544,22 +2215,30 @@ body.is-embed .college-logo {
   function updateImproveVisuals() {
     var r = state.impInstalled.rail;
     var b = state.impInstalled.board;
-    document.getElementById('ex4-installed-rail').setAttribute('opacity', r ? '1' : '0');
-    document.getElementById('ex4-hs1-box').setAttribute('stroke', r ? '#26874E' : '#C77700');
-    document.getElementById('ex4-hs1-box').setAttribute('fill', r ? '#E7F5EC' : '#FFF6E5');
-    document.getElementById('ex4-hs1-lbl').textContent = r ? '✓ GELEIDERAIL GEPLAATST' : '⚠ KNELPUNT 1: BOCHT';
-    document.getElementById('ex4-hs1-act').textContent = r ? 'Stootdemper actief' : '[Klik: Plaats geleiderail]';
 
+    var hs1 = document.getElementById('ex4-hs1-box');
+    document.getElementById('ex4-installed-rail').setAttribute('opacity', r ? '1' : '0');
+    hs1.setAttribute('stroke', r ? '#26874E' : '#C77700');
+    hs1.setAttribute('fill', r ? '#E7F5EC' : '#FFF6E5');
+    hs1.classList.toggle('svg-hotspot-pulse', !r);
+    document.getElementById('ex4-hs1-lbl').textContent = r ? '✓ GELEIDERAIL GEPLAATST' : 'KNELPUNT 1: HAAKSE BOCHT';
+    document.getElementById('ex4-hs1-lbl').setAttribute('fill', r ? '#13532D' : '#6E3F00');
+    document.getElementById('ex4-hs1-act').textContent = r ? 'Stootdemper actief' : '[Klik: Plaats geleiderail]';
+    document.getElementById('ex4-hs1-act').setAttribute('fill', r ? '#13532D' : '#1D5FA7');
+
+    var hs2 = document.getElementById('ex4-hs2-box');
     document.getElementById('ex4-installed-board').setAttribute('opacity', b ? '1' : '0');
     document.getElementById('ex4-hs2-sub').setAttribute('opacity', b ? '0' : '1');
-    document.getElementById('ex4-hs2-box').setAttribute('stroke', b ? '#26874E' : '#C77700');
-    document.getElementById('ex4-hs2-box').setAttribute('fill', b ? '#E7F5EC' : '#FFF6E5');
-    document.getElementById('ex4-hs2-lbl').textContent = b ? '✓ OVERDRACHTSPUNT ACTIEF' : '⚠ KNELPUNT 2: OVERDRACHT';
-    document.getElementById('ex4-hs2-act').textContent = b ? '5-minuten wisselcheck actief' : '[Klik: Plaats checkbord]';
+    hs2.setAttribute('stroke', b ? '#26874E' : '#C77700');
+    hs2.setAttribute('fill', b ? '#E7F5EC' : '#FFF6E5');
+    hs2.classList.toggle('svg-hotspot-pulse', !b);
+    document.getElementById('ex4-hs2-lbl').textContent = b ? '✓ OVERDRACHTSPUNT ACTIEF' : 'KNELPUNT 2: OVERDRACHT';
+    document.getElementById('ex4-hs2-lbl').setAttribute('fill', b ? '#13532D' : '#6E3F00');
+    document.getElementById('ex4-hs2-act').textContent = b ? 'Vaste wisselcheck actief' : '[Klik: Plaats checkbord]';
+    document.getElementById('ex4-hs2-act').setAttribute('fill', b ? '#13532D' : '#1D5FA7');
 
     var cnt = (r ? 1 : 0) + (b ? 1 : 0);
-    document.getElementById('ex4-imp-status').textContent =
-      'Geplaatste werkplekaanpassingen op het SVG-vloerplan: ' + cnt + ' / 2';
+    document.getElementById('ex4-imp-status').textContent = 'Geplaatste vloeraanpassingen: ' + cnt + ' / 2';
   }
 
   function submitImprovement() {
@@ -1571,9 +2250,9 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'warn',
         title: 'Plaats eerst beide verbetermaatregelen op het SVG-vloerplan',
-        text: 'Klik links op zowel Knelpunt 1 (bocht Rollerbaan B) als Knelpunt 2 (overdrachtszone) zodat je voorstel concreet zichtbaar is uitgewerkt.',
+        text: 'Klik links op zowel Knelpunt 1 (haakse bocht) als Knelpunt 2 (overdrachtszone) zodat je voorstel concreet zichtbaar is.',
         actions: [{
-          label: 'Hersteloptie: Plaats ontbrekende maatregelen op het vloerplan',
+          label: 'Hersteloptie: Plaats beide maatregelen op het vloerplan',
           onClick: function() {
             state.impInstalled.rail = true;
             state.impInstalled.board = true;
@@ -1585,8 +2264,7 @@ body.is-embed .college-logo {
       return;
     }
 
-    var prop = document.getElementById('ex4-imp-proposal').value;
-    if (prop !== 'OK-PROPOSAL') {
+    if (state.impProposal !== 'OK-PROPOSAL') {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
@@ -1595,8 +2273,8 @@ body.is-embed .college-logo {
         title: 'Onderbouwing sluit nog niet aan bij een realistisch verbetervoorstel (B1-K2-W2)',
         text: 'Gevolg: zonder concrete koppeling tussen oorzaak, fysieke maatregel en keteneffect overtuigt het voorstel niet in het teamoverleg.',
         actions: [{
-          label: 'Hersteloptie: Kies een haalbare en onderbouwde toelichting',
-          onClick: function() { document.getElementById('ex4-imp-proposal').focus(); }
+          label: 'Hersteloptie: Bekijk de onderbouwingsopties opnieuw',
+          onClick: function() { var el = document.getElementById('ex4-rg-imp-opt-0'); if (el) el.focus(); }
         }]
       });
       return;
@@ -1604,6 +2282,7 @@ body.is-embed .college-logo {
 
     state.impDone = true;
     var allThree = state.incProgress.inc0.done && state.incProgress.inc1.done && state.impDone;
+    if (allThree) window.AirportGameCore.notifyExerciseDone(4);
     window.AirportGameCore.SoundFX.play(allThree ? 'done' : 'ok');
     document.getElementById('ex4-phase-badge').textContent = 'Deel 2 voltooid ✓';
     syncHeader();
@@ -1618,7 +2297,7 @@ body.is-embed .college-logo {
     window.AirportGameCore.renderFeedback(fbEl, {
       kind: 'ok',
       title: allThree ? 'Oefening 4 volledig afgerond!' : 'Verbetervoorstel goedgekeurd door teamleider (B1-K2-W2)!',
-      text: 'Je hebt op basis van de knelpuntanalyse concrete aanpassingen op het vloerplan ingericht én de betekenis voor schadereductie en ketendoorlooptijd helder onderbouwd.',
+      text: 'Je hebt op basis van de knelpuntanalyse concrete aanpassingen op het vloerplan ingericht én het keteneffect helder onderbouwd.',
       actions: acts
     });
   }
@@ -1626,12 +2305,12 @@ body.is-embed .college-logo {
   function resetEx4() {
     state.errors = 0;
     state.incProgress = {
-      inc0: { signaled: false, stopped: false, done: false },
-      inc1: { signaled: false, stopped: false, done: false }
+      inc0: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' },
+      inc1: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' }
     };
     state.impInstalled = { rail: false, board: false };
+    state.impProposal = '';
     state.impDone = false;
-    document.getElementById('ex4-imp-proposal').value = '';
     window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-imp'), null);
     switchTab('inc0');
   }

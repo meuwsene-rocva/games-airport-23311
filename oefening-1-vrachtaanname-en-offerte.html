@@ -24,7 +24,7 @@
   --brand-cta-hover: #C10D1A;
   --brand-logo-red: #ED1A3B;
 
-  /* Feedbackkleuren (altijd gecombineerd met symbool en tekst) */
+  /* Feedbackkleuren (altijd gecombineerd met inline SVG-symbool en tekst) */
   --ok-bg: #E7F5EC;
   --ok-border: #26874E;
   --ok-text: #13532D;
@@ -55,7 +55,7 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --shadow-sm: 0 1px 3px rgba(54, 64, 77, 0.08);
-  --shadow-md: 0 4px 14px rgba(54, 64, 77, 0.10);
+  --shadow-md: 0 4px 16px rgba(54, 64, 77, 0.10);
 }
 
 *, *::before, *::after {
@@ -77,10 +77,18 @@ body {
   font-family: var(--font-sans);
   color: var(--text-main);
   background-color: var(--bg-page);
-  line-height: 1.5;
+  line-height: 1.48;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 :focus-visible {
@@ -91,6 +99,19 @@ body {
 svg [tabindex="0"]:focus-visible {
   outline: 3px solid #1D5FA7;
   outline-offset: 3px;
+}
+
+/* Subtiele interactieve hover- en drukfeedback voor alle klikbare SVG-onderdelen */
+svg [role="button"] {
+  transition: filter 0.14s ease, opacity 0.14s ease;
+}
+
+svg [role="button"]:hover {
+  filter: drop-shadow(0 2px 5px rgba(29, 95, 167, 0.25)) brightness(0.975);
+}
+
+svg [role="button"]:active {
+  filter: brightness(0.93);
 }
 
 .skip-link {
@@ -109,7 +130,7 @@ svg [tabindex="0"]:focus-visible {
   left: 12px;
 }
 
-/* Header & Logo (altijd linksboven op wit met ruime vrije ruimte) */
+/* Header & Logo (altijd op één compacte rij op laptop/desktop, linksboven op wit met vrije ruimte) */
 .site-header {
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
@@ -122,24 +143,25 @@ svg [tabindex="0"]:focus-visible {
 .header-inner {
   max-width: 1260px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 10px 18px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  flex-wrap: nowrap;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .logo-frame {
   background-color: #FFFFFF;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
@@ -148,7 +170,7 @@ svg [tabindex="0"]:focus-visible {
 
 .college-logo {
   display: block;
-  height: 50px;
+  height: 46px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -157,47 +179,73 @@ svg [tabindex="0"]:focus-visible {
 .header-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
+  min-width: 0;
 }
 
 .header-kicker {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-app-title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--text-main);
   margin: 0;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 920px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+  .header-controls {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .header-kicker,
+  .header-app-title {
+    white-space: normal;
+  }
 }
 
 .stat-chip {
   background: var(--bg-page);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  font-size: 0.88rem;
-  font-weight: 600;
+  padding: 6px 11px;
+  font-size: 0.85rem;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 42px;
+  white-space: nowrap;
 }
 
 .progress-track {
-  width: 92px;
+  width: 74px;
   height: 8px;
   background: #D8DFE8;
   border-radius: 999px;
@@ -208,23 +256,23 @@ svg [tabindex="0"]:focus-visible {
   height: 100%;
   background: #1D6F42;
   width: 0%;
-  transition: width 0.25s ease;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Knoppen (grote aanraakdoelen >= 44px voor tablet en muis) */
 button, .btn {
   font-family: var(--font-sans);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
   border-radius: var(--radius-sm);
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.06s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.08s ease, box-shadow 0.16s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   text-decoration: none;
   line-height: 1.25;
 }
@@ -246,6 +294,7 @@ button:disabled {
 .btn-primary:hover:not(:disabled) {
   background-color: var(--brand-cta-hover);
   border-color: var(--brand-cta-hover);
+  box-shadow: 0 3px 10px rgba(228, 0, 43, 0.22);
 }
 
 .btn-secondary {
@@ -281,24 +330,8 @@ button:disabled {
   max-width: 1260px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px;
+  padding: 14px 18px 20px;
   flex: 1;
-}
-
-.fictional-banner {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid #2B6CB0;
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  margin-bottom: 16px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 /* Werkvlakken (wit volgens huisstijl) */
@@ -307,13 +340,13 @@ button:disabled {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
 }
 
 .work-grid-2 {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.18fr 1fr;
   gap: 18px;
   align-items: start;
 }
@@ -324,18 +357,43 @@ button:disabled {
   }
 }
 
+.module-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+
 .section-heading {
-  margin: 0 0 8px 0;
-  font-size: 1.32rem;
+  margin: 0;
+  font-size: 1.24rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
-.kd-meta-row {
-  display: flex;
+.kd-subline {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+}
+
+.sim-pill {
+  background: var(--info-bg);
+  color: var(--info-text);
+  border: 1px solid #BCD4EC;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .kd-tag {
@@ -343,24 +401,85 @@ button:disabled {
   color: var(--text-main);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 0.81rem;
+  padding: 4px 9px;
+  font-size: 0.80rem;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.brief-strip {
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.90rem;
+}
+
+.brief-strip p {
+  margin: 0 0 6px 0;
+}
+
+.brief-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.brief-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text-main);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .instruction-box {
   background: #F8FAFC;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin-bottom: 16px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  font-size: 0.90rem;
 }
 
 .instruction-box p {
-  margin: 0 0 8px 0;
+  margin: 0 0 6px 0;
 }
 .instruction-box p:last-child {
   margin-bottom: 0;
+}
+
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.subtab-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* SVG Werkplek container */
@@ -368,8 +487,9 @@ button:disabled {
   background: #FFFFFF;
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 10px;
   overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(54, 64, 77, 0.04);
 }
 
 .svg-stage svg {
@@ -379,45 +499,360 @@ button:disabled {
   user-select: none;
 }
 
-/* Feedbackpaneel met symbool, tekst en hersteloptie */
-.feedback-box {
+/* Selectie-actiebalk boven palletgrid (Oefening 3 & 5) */
+.selection-banner {
+  background: var(--info-bg);
+  border: 1.5px solid #9FC2E6;
+  color: var(--info-text);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin-top: 14px;
-  border: 1.5px solid transparent;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.feedback-box[hidden] {
-  display: none !important;
+.selection-banner.is-idle {
+  background: #F8FAFC;
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* 3-koloms vergelijkingsrij voor laadeenheden (werkt ook naast elkaar op tablet 768px!) */
+.uld-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0;
+}
+
+@media (max-width: 680px) {
+  .uld-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.uld-card {
+  background: #FFFFFF;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  text-align: left;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-height: 118px;
+}
+
+.uld-card:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.uld-card.is-selected {
+  border-color: #1D5FA7;
+  background: #EAF3FC;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+.uld-card.is-correct {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+
+.uld-card.is-wrong {
+  border-color: var(--err-border);
+  background: var(--err-bg);
+}
+
+.uld-mini-svg {
+  width: 78px;
+  height: 41px;
+  display: block;
+}
+
+/* Compacte klikbare traject-pillen (vervangen laatste <select>-velden) */
+.pill-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pill-btn {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 7px 12px;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  flex: 1 1 auto;
+}
+
+.pill-btn:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.pill-btn.is-selected {
+  background: #EAF3FC;
+  border-color: #1D5FA7;
+  color: #1A4473;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+/* Realistische gespreksballonnen voor het klantgesprek (Oefening 1) */
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  animation: feedbackIn 0.22s ease-out;
+}
+
+.chat-row-student {
+  flex-direction: row-reverse;
+}
+
+.chat-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #1F4368;
+  color: #FFFFFF;
+}
+
+.chat-row-student .chat-avatar {
+  background: #1D6F42;
+}
+
+.chat-bubble {
+  background: #F0F6FC;
+  border: 1px solid #BFD5EC;
+  border-radius: 4px 12px 12px 12px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  max-width: 90%;
+}
+
+.chat-row-student .chat-bubble {
+  background: #E7F5EC;
+  border-color: #A7D7BA;
+  border-radius: 12px 4px 12px 12px;
+}
+
+.chat-speaker {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--info-text);
+  margin-bottom: 2px;
+}
+
+.chat-row-student .chat-speaker {
+  color: var(--ok-text);
+}
+
+/* Optioneel inklapbaar Formule-kladblok (Oefening 1) */
+.helper-drawer {
+  background: #F8FAFC;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+}
+
+.helper-drawer summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1A4473;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+
+/* Functionele SVG/CSS-animaties (uitgeschakeld bij prefers-reduced-motion) */
+@keyframes feedbackIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes phaseIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes conveyorScroll {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -28; }
+}
+
+@keyframes stampDrop {
+  0% { opacity: 0; transform: scale(1.6) rotate(-10deg); }
+  65% { opacity: 1; transform: scale(0.95) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+
+@keyframes slotPop {
+  0% { transform: scale(0.95); }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.phase-enter {
+  animation: phaseIn 0.28s ease-out;
+}
+
+.conveyor-flow {
+  stroke-dasharray: 10 18;
+  animation: conveyorScroll 1.1s linear infinite;
+}
+
+.conveyor-flow.is-stopped {
+  animation-play-state: paused;
+  opacity: 0.25;
+}
+
+.svg-slide-unit {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svg-arch-drop {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  transform: translateY(-26px);
+  opacity: 0;
+}
+
+.svg-arch-drop.is-dropped {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.svg-balance-group {
+  transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.svg-measure-line {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.45s ease-out, opacity 0.25s ease;
+}
+
+.svg-measure-line.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+.svg-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.svg-stamp.is-stamped {
+  animation: stampDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.svg-hotspot-pulse {
+  animation: pulseRing 2.1s ease-in-out infinite;
+}
+
+.svg-slot-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slotPop 0.24s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conveyor-flow,
+  .svg-hotspot-pulse,
+  .svg-stamp.is-stamped,
+  .svg-slot-pop,
+  .feedback-box,
+  .chat-row,
+  .phase-enter {
+    animation: none !important;
+  }
+  .svg-slide-unit,
+  .svg-arch-drop,
+  .svg-balance-group,
+  .svg-measure-line,
+  .progress-fill {
+    transition: none !important;
+  }
+  .svg-stamp.is-stamped {
+    opacity: 1;
+    transform: rotate(-4deg);
+  }
+}
+
+/* Feedbackpaneel met inline SVG-symbool, tekst en concrete hersteloptie */
+.feedback-box {
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 12px;
+  border: 1.5px solid transparent;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  animation: feedbackIn 0.2s ease-out;
 }
 
 .feedback-icon {
-  font-size: 1.3rem;
-  line-height: 1.2;
-  font-weight: 800;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .feedback-body {
   flex: 1;
+  min-width: 0;
 }
 
 .feedback-title {
   font-weight: 800;
-  margin: 0 0 4px 0;
-  font-size: 0.98rem;
+  margin: 0 0 3px 0;
+  font-size: 0.95rem;
 }
 
 .feedback-text {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.89rem;
 }
 
 .feedback-actions {
-  margin-top: 10px;
+  margin-top: 9px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -447,9 +882,16 @@ button:disabled {
 /* Formulieren & Tabellen */
 .form-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 12px;
   margin-bottom: 12px;
+  align-items: start;
+}
+
+.form-row .field-group label {
+  min-height: 2.55em;
+  display: flex;
+  align-items: flex-end;
 }
 
 .field-group {
@@ -458,14 +900,16 @@ button:disabled {
   gap: 5px;
 }
 
-.field-group label {
-  font-size: 0.88rem;
+.field-group label,
+.field-legend {
+  font-size: 0.87rem;
   font-weight: 700;
   color: var(--text-main);
+  margin: 0;
 }
 
 .field-hint {
-  font-size: 0.80rem;
+  font-size: 0.79rem;
   color: var(--text-muted);
 }
 
@@ -474,12 +918,12 @@ input[type="number"],
 select,
 textarea {
   font-family: var(--font-sans);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   color: var(--text-main);
   background: #FFFFFF;
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 9px 12px;
   min-height: 44px;
   width: 100%;
 }
@@ -491,14 +935,14 @@ input:focus, select:focus, textarea:focus {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
-  margin: 8px 0;
+  font-size: 0.88rem;
+  margin: 6px 0;
 }
 
 .data-table th,
 .data-table td {
   border: 1px solid var(--border-subtle);
-  padding: 8px 10px;
+  padding: 7px 10px;
   text-align: left;
 }
 
@@ -507,36 +951,37 @@ input:focus, select:focus, textarea:focus {
   font-weight: 700;
 }
 
-/* Keuzekaarten (bijv. dialoogopties, contractvoorstellen, laadeenheden) */
+/* Klikbare keuzekaarten & compacte radiokaarten */
 .choice-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 10px 0;
+  gap: 8px;
+  margin: 8px 0;
 }
 
 .choice-grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-  margin: 12px 0;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
 }
 
 .choice-card {
   background: #FFFFFF;
   border: 2px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 14px;
+  padding: 11px 13px;
   text-align: left;
   font-weight: 500;
+  font-size: 0.89rem;
   color: var(--text-main);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
   width: 100%;
-  min-height: 52px;
+  min-height: 48px;
 }
 
 .choice-card:hover:not(:disabled) {
@@ -560,19 +1005,80 @@ input:focus, select:focus, textarea:focus {
   background: var(--err-bg);
 }
 
-/* Vaktermen hulpkaart (altijd zonder zweven met muis bereikbaar) */
+.radio-group-block {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #FAFBFD;
+}
+
+.radio-option {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 9px 11px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  justify-content: flex-start;
+}
+
+.radio-option:hover:not(:disabled) {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.radio-option.is-selected {
+  border-color: #1D5FA7;
+  background: #EAF3FC;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px #1D5FA7;
+}
+
+.radio-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  margin-top: 2px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.radio-option.is-selected .radio-dot {
+  border-color: #1D5FA7;
+}
+
+.radio-option.is-selected .radio-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #1D5FA7;
+}
+
+/* Vaktermen hulpkaart */
 .glossary-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 14px 18px;
-  margin-top: 16px;
+  padding: 11px 16px;
+  margin-top: 14px;
 }
 
 .glossary-panel summary {
   font-weight: 700;
+  font-size: 0.91rem;
   cursor: pointer;
-  padding: 6px 0;
+  padding: 4px 0;
   min-height: 36px;
   list-style-position: inside;
 }
@@ -587,8 +1093,8 @@ input:focus, select:focus, textarea:focus {
 .glossary-item {
   background: var(--bg-page);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 0.87rem;
+  padding: 9px 12px;
+  font-size: 0.85rem;
 }
 
 .glossary-item strong {
@@ -601,12 +1107,13 @@ input:focus, select:focus, textarea:focus {
 .tech-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: 4px;
+  padding: 2px 8px;
   border-radius: 6px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 .tech-heavy {
   background: var(--tech-heavy-bg);
@@ -629,32 +1136,97 @@ input:focus, select:focus, textarea:focus {
   border: 1px solid #C5CED8;
 }
 
-/* Keuzemenu kaarten (alleen in index.html) */
+/* Keuzemenu kaarten (symmetrisch 2x2 grid + volle-breedte Praktijkproef met werkplekvignetten) */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 18px;
-  margin-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+@media (max-width: 740px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .menu-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.menu-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.menu-vignette {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.menu-done-badge {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.menu-card-body {
+  flex: 1;
+}
+
+.menu-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
 }
 
 .menu-card-exam {
+  grid-column: 1 / -1;
   border: 2px solid var(--text-main);
+  background: linear-gradient(90deg, #FFFFFF 0%, #F8FAFC 100%);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.menu-card-exam .menu-card-body {
+  min-width: 280px;
+  max-width: 740px;
+}
+
+.menu-card-exam .menu-card-footer {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .menu-step-num {
-  font-size: 0.80rem;
+  font-size: 0.76rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -666,8 +1238,8 @@ input:focus, select:focus, textarea:focus {
   background: #FFFFFF;
   border: 3px double var(--text-main);
   border-radius: var(--radius-md);
-  padding: 28px;
-  margin-top: 18px;
+  padding: 26px;
+  margin-top: 16px;
 }
 
 .cert-header {
@@ -677,17 +1249,17 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   gap: 16px;
   border-bottom: 2px solid var(--border-subtle);
-  padding-bottom: 18px;
-  margin-bottom: 18px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
 }
 
 .cert-logo-box {
   background: #FFFFFF;
-  padding: 8px 12px 8px 0;
+  padding: 6px 12px 6px 0;
 }
 
 .cert-logo-box img {
-  height: 62px;
+  height: 60px;
   width: auto;
   display: block;
 }
@@ -699,31 +1271,31 @@ input:focus, select:focus, textarea:focus {
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin: 16px 0;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
 }
 
 .cert-stat {
   background: #F8FAFC;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  padding: 11px 13px;
 }
 
 .cert-stat-label {
-  font-size: 0.80rem;
+  font-size: 0.79rem;
   color: var(--text-muted);
   font-weight: 700;
 }
 
 .cert-stat-value {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 800;
   margin-top: 2px;
 }
@@ -732,8 +1304,8 @@ input:focus, select:focus, textarea:focus {
 .site-footer {
   background: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
-  padding: 14px 20px;
-  font-size: 0.83rem;
+  padding: 12px 18px;
+  font-size: 0.81rem;
   color: var(--text-muted);
 }
 
@@ -743,7 +1315,7 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* Canvas / iframe & ?embed=true weergave */
@@ -753,18 +1325,18 @@ body.is-embed .embed-hide {
 }
 
 body.is-embed .main-wrap {
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
 
 body.is-embed .header-inner {
-  padding: 10px 14px;
+  padding: 8px 12px;
 }
 
 body.is-embed .college-logo {
-  height: 44px;
+  height: 40px;
 }
 
-/* Afdrukweergave (Printen / Opslaan als PDF voor Canvas) */
+/* Afdrukweergave */
 @media print {
   @page {
     size: A4 portrait;
@@ -777,7 +1349,6 @@ body.is-embed .college-logo {
   .site-header,
   .site-footer,
   .no-print,
-  .fictional-banner,
   .glossary-panel {
     display: none !important;
   }
@@ -835,154 +1406,226 @@ body.is-embed .college-logo {
           <strong id="hdr-error-count">0</strong>
         </div>
         <button type="button" class="btn-ghost" id="btn-sound-toggle" aria-pressed="true">
-          <span aria-hidden="true">🔊</span><span>Geluid aan</span>
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><path d="M15 7a4.5 4.5 0 0 1 0 6"/><path d="M17.2 4.8a7.8 7.8 0 0 1 0 10.4"/></svg><span>Geluid aan</span>
         </button>
-        <button type="button" class="btn-secondary" id="btn-reset-active">↺ Opnieuw</button>
+        <button type="button" class="btn-secondary" id="btn-reset-active"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 0 1.8-4.5L3.5 7.2"/><polyline points="3.5,3 3.5,7.2 7.7,7.2"/></svg><span>Opnieuw</span></button>
       </div>
     </div>
   </header>
 
   <main id="main-content" class="main-wrap">
 
-    <div class="fictional-banner">
-      <span><strong>Onderwijssimulatie (fictieve casussen):</strong> Alle bedrijfsnamen, routes, tariefkaarten, documentcodes en werkpleksituaties zijn fictieve oefenmodellen voor mbo-niveau 4 en geen operationeel veiligheids- of douanevoorschrift.</span>
-    </div>
-
-
 <section class="exercise-module" id="module-ex1" aria-labelledby="ex1-title">
   <div class="work-card">
-    <div class="kd-meta-row">
-      <span class="kd-tag">Oefening 1 van 5</span>
-      <span class="kd-tag">B1-K4-W4 (KD p. 16)</span>
-      <span class="kd-tag">B1-K4-W1 &amp; W2 &amp; W3 (KD p. 14–16)</span>
-    </div>
-    <h1 class="section-heading" id="ex1-title">Vrachtaanname, Meetbrug, Klantgesprek &amp; Contractvoorstel</h1>
-    <div class="instruction-box">
-      <p><strong>Werksituatie:</strong> Aan de vrachtbalie van het fictieve leerbedrijf <em>SkyBridge Air Cargo</em> op hub <code>NLA</code> (Polderport) ontvang je twee transportaanvragen voor gewone handelsgoederen.</p>
-      <p><strong>Jouw opdracht:</strong> Meet en weeg elke zending op de meetbrug, bereken het <em>vrachtplichtig gewicht</em> en de vrachtprijs met de <strong>expliciete rekenfactor en afrondingsregel van de casus</strong>, voer een kort klantgesprek en kies het juiste contractvoorstel.</p>
+    <div class="module-top-bar">
+      <h1 class="section-heading" id="ex1-title">Vrachtaanname, Meetbrug, Klantgesprek &amp; Contractvoorstel</h1>
+      <div class="kd-subline">
+        <span>Oefening 1/5 · B1-K4-W1 t/m W4 (KD p. 14–16)</span>
+        <span class="sim-pill"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Fictieve casus</span>
+      </div>
     </div>
 
-    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:14px;">
-      <div role="group" aria-label="Casusselectie Oefening 1" style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="btn-secondary" id="ex1-tab-c0">Casus 1: Atrium Verlichting B.V. (afronding 0,5 kg)</button>
-        <button type="button" class="btn-ghost" id="ex1-tab-c1">Casus 2: PolderTech Montage B.V. (afronding 1,0 kg)</button>
+    <div class="brief-strip">
+      <p><strong>Werksituatie:</strong> Aan de vrachtbalie van <em>SkyBridge Air Cargo</em> (hub <code>NLA</code>) behandel je twee aanvragen voor gewone handelsgoederen.</p>
+      <ol class="brief-steps">
+        <li><span class="step-dot">1</span> Meet L, B, H &amp; weeg op de meetbrug</li>
+        <li><span class="step-dot">2</span> Bereken vrachtplichtig gewicht &amp; prijs</li>
+        <li><span class="step-dot">3</span> Voer klantgesprek &amp; kies contractvoorstel</li>
+      </ol>
+    </div>
+
+    <div class="subtab-bar">
+      <div class="subtab-group" role="group" aria-label="Casusselectie Oefening 1">
+        <button type="button" class="btn-secondary" id="ex1-tab-c0">Casus 1: Atrium Verlichting (4 dozen · 0,5 kg)</button>
+        <button type="button" class="btn-ghost" id="ex1-tab-c1">Casus 2: PolderTech Montage (2 kisten · 1,0 kg)</button>
       </div>
-      <span id="ex1-case-badge" class="kd-tag">Casus 1 actief · Stap 1 van 3</span>
+      <span id="ex1-case-badge" class="kd-tag">Casus 1 · Stap 1/3</span>
     </div>
 
     <div class="work-grid-2">
-      <!-- Linkerkolom: Inline SVG Meet- en Weegbrug + Fictieve Tariefkaart -->
+      <!-- Linkerkolom: Inline SVG Meet- en Weegbrug (4-dozenstapel vs. 2 houten kisten) -->
       <div>
         <div class="svg-stage" aria-label="Interactieve meet- en weegbrug">
-          <svg viewBox="0 0 580 350" role="img" aria-labelledby="ex1-svg-title ex1-svg-desc">
+          <svg viewBox="0 0 600 344" role="img" aria-labelledby="ex1-svg-title ex1-svg-desc">
             <title id="ex1-svg-title">SkyBridge Cargo Meet- en Weegbrug</title>
-            <desc id="ex1-svg-desc">Klik of gebruik Enter op Lengte, Breedte, Hoogte en de Weegknop om de colli op te meten en te wegen.</desc>
-            <rect x="0" y="0" width="580" height="350" fill="#F8FAFC"/>
-            <!-- Loodsvloer -->
-            <polygon points="30,275 410,275 450,325 10,325" fill="#E3E9F0" stroke="#BCC7D4" stroke-width="1.5"/>
+            <desc id="ex1-svg-desc">Klik of druk Enter op Lengte, Breedte, Hoogte en de Weegknop om de colli op te meten en te wegen.</desc>
+            <defs>
+              <linearGradient id="ex1-floor-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F7F9FC"/>
+                <stop offset="100%" stop-color="#EBF0F6"/>
+              </linearGradient>
+              <filter id="ex1-shadow" x="-10%" y="-10%" width="125%" height="130%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#36404D" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+
+            <rect x="0" y="0" width="600" height="344" fill="url(#ex1-floor-grad)"/>
+            <line x1="0" y1="228" x2="600" y2="228" stroke="#D5DEE8" stroke-width="1.5"/>
+            <rect x="18" y="60" width="66" height="168" fill="#EDF2F7" stroke="#DCE4EE"/>
+            <line x1="18" y1="95" x2="84" y2="95" stroke="#DCE4EE"/>
+            <line x1="18" y1="130" x2="84" y2="130" stroke="#DCE4EE"/>
+            <line x1="18" y1="165" x2="84" y2="165" stroke="#DCE4EE"/>
+
+            <polygon points="36,276 414,276 452,324 14,324" fill="#DFE6EF" stroke="#B8C4D2" stroke-width="1.5"/>
+
             <!-- Weegbrug plateau -->
-            <polygon points="85,250 355,250 382,292 58,292" fill="#5D6D7E" stroke="#36404D" stroke-width="2"/>
-            <rect x="58" y="292" width="324" height="12" rx="3" fill="#36404D"/>
-            <!-- Geel-zwarte veiligheidsrand plateau -->
-            <line x1="62" y1="292" x2="378" y2="292" stroke="#F2B705" stroke-width="3" stroke-dasharray="10 8"/>
+            <g id="ex1-scale-platform" class="svg-slide-unit">
+              <polygon points="82,250 360,250 388,292 54,292" fill="#526273" stroke="#36404D" stroke-width="2" filter="url(#ex1-shadow)"/>
+              <rect x="54" y="292" width="334" height="12" rx="3" fill="#36404D"/>
+              <line x1="58" y1="292" x2="384" y2="292" stroke="#F2B705" stroke-width="3" stroke-dasharray="10 8"/>
+
+              <!-- CASUS 1 VISUAL: Stapel van 4 identieke kartonnen dozen (achterste 3 zichtbaar + voorste gemeten doos) -->
+              <g id="ex1-visual-stack4">
+                <!-- Achterste rij dozen (schaduw/diepte voor 4-colli beeld) -->
+                <polygon points="172,96 296,96 330,72 206,72" fill="#E3C499" stroke="#785832" stroke-width="1.4"/>
+                <polygon points="296,96 330,72 330,174 296,198" fill="#BA8F59" stroke="#785832" stroke-width="1.4"/>
+                <rect x="172" y="96" width="124" height="50" fill="#CFA674" stroke="#785832" stroke-width="1.4"/>
+                <!-- Badge '4 identieke dozen' op achterste stapel -->
+                <rect x="276" y="76" width="58" height="22" rx="11" fill="#1F4368"/>
+                <text x="305" y="91" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4× collo</text>
+
+                <!-- Voorste te meten doos -->
+                <polygon points="124,146 276,146 276,254 124,254" fill="#D9B382" stroke="#785832" stroke-width="2"/>
+                <polygon points="124,146 168,114 320,114 276,146" fill="#EAD0AC" stroke="#785832" stroke-width="2"/>
+                <polygon points="276,146 320,114 320,222 276,254" fill="#C49A66" stroke="#785832" stroke-width="2"/>
+                <!-- Verpakkingstape -->
+                <polygon points="191,146 210,146 254,114 235,114" fill="#B88E5A" opacity="0.55"/>
+                <rect x="191" y="146" width="19" height="16" fill="#A87E4B" opacity="0.55"/>
+                <!-- Verzendetiket -->
+                <rect x="138" y="168" width="124" height="68" rx="4" fill="#FFFFFF" stroke="#785832" stroke-width="1.2"/>
+                <text x="146" y="186" fill="#36404D" font-size="11.4" font-weight="800">NLA → NTH</text>
+                <text x="146" y="202" fill="#516072" font-size="10.2" font-weight="600">4x LED-armatuur</text>
+                <text x="146" y="216" fill="#1F4368" font-size="9.4" font-weight="800">GEWONE VRACHT</text>
+                <g fill="#36404D" opacity="0.72">
+                  <rect x="146" y="222" width="2" height="8"/><rect x="150" y="222" width="4" height="8"/>
+                  <rect x="156" y="222" width="1.5" height="8"/><rect x="160" y="222" width="3" height="8"/>
+                  <rect x="165" y="222" width="2" height="8"/><rect x="170" y="222" width="4" height="8"/>
+                  <rect x="176" y="222" width="2" height="8"/><rect x="180" y="222" width="3" height="8"/>
+                </g>
+                <path d="M292,212 L292,198 M288,202 L292,198 L296,202 M303,205 L303,191 M299,195 L303,191 L307,195" stroke="#5A3E1E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- CASUS 2 VISUAL: 2 houten kisten met schoorlatten en stalen hoekprofielen -->
+              <g id="ex1-visual-crates2" style="display:none;">
+                <!-- Tweede kist schuin erachter -->
+                <polygon points="184,116 300,116 332,94 216,94" fill="#C9A87D" stroke="#6E4E27" stroke-width="1.6"/>
+                <polygon points="300,116 332,94 332,198 300,220" fill="#9E7E56" stroke="#6E4E27" stroke-width="1.6"/>
+                <rect x="276" y="84" width="58" height="22" rx="11" fill="#7D4900"/>
+                <text x="305" y="99" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">2× kist</text>
+
+                <!-- Voorste te meten houten kist -->
+                <polygon points="124,146 276,146 276,254 124,254" fill="#B9986E" stroke="#5E4220" stroke-width="2"/>
+                <polygon points="124,146 168,114 320,114 276,146" fill="#D4B790" stroke="#5E4220" stroke-width="2"/>
+                <polygon points="276,146 320,114 320,222 276,254" fill="#9E7E56" stroke="#5E4220" stroke-width="2"/>
+                <!-- Houten raamwerk + diagonale schoorlatten op voorvlak -->
+                <rect x="132" y="154" width="136" height="92" fill="none" stroke="#6E4E27" stroke-width="5"/>
+                <line x1="134" y1="156" x2="266" y2="244" stroke="#7A572E" stroke-width="5"/>
+                <line x1="266" y1="156" x2="134" y2="244" stroke="#7A572E" stroke-width="5"/>
+                <!-- Metalen hoekbeslag -->
+                <rect x="124" y="146" width="12" height="12" fill="#475569"/>
+                <rect x="264" y="146" width="12" height="12" fill="#475569"/>
+                <rect x="124" y="242" width="12" height="12" fill="#475569"/>
+                <rect x="264" y="242" width="12" height="12" fill="#475569"/>
+                <!-- Etiket op kist -->
+                <rect x="142" y="170" width="118" height="60" rx="4" fill="#FFFFFF" stroke="#5E4220" stroke-width="1.4"/>
+                <text x="150" y="188" fill="#36404D" font-size="11.4" font-weight="800">NLA → ALP</text>
+                <text x="150" y="204" fill="#516072" font-size="10.2" font-weight="600">2x Kist tandwielen</text>
+                <text x="150" y="219" fill="#1F4368" font-size="9.4" font-weight="800">ZWARE KIST · GEWOON</text>
+              </g>
+            </g>
 
             <!-- Weegdisplay zuil -->
-            <rect x="448" y="105" width="16" height="195" fill="#6E7D8E"/>
-            <rect x="422" y="296" width="68" height="10" rx="3" fill="#36404D"/>
-            <rect x="404" y="42" width="156" height="96" rx="10" fill="#25303B" stroke="#36404D" stroke-width="2"/>
-            <text x="482" y="63" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="700">WEEGBRUG NLA-01</text>
-            <rect x="418" y="71" width="128" height="34" rx="5" fill="#10251A" stroke="#2F6B48"/>
-            <text id="ex1-svg-weight-text" x="536" y="94" text-anchor="end" fill="#6EE7B7" font-family="monospace" font-size="19" font-weight="700">---.- kg</text>
-            <text id="ex1-svg-pcs-text" x="482" y="123" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">4 identieke dozen</text>
+            <rect x="466" y="114" width="16" height="186" fill="#64748B"/>
+            <rect x="440" y="296" width="68" height="10" rx="3" fill="#36404D"/>
+            <rect x="418" y="44" width="164" height="96" rx="10" fill="#25303B" stroke="#36404D" stroke-width="2" filter="url(#ex1-shadow)"/>
+            <circle cx="434" cy="60" r="4" id="ex1-led-dot" fill="#64748B"/>
+            <text x="504" y="64" text-anchor="middle" fill="#CBD5E1" font-size="10.8" font-weight="700">WEEGBRUG NLA-01</text>
+            <rect x="432" y="72" width="136" height="36" rx="5" fill="#0F2419" stroke="#2D6A4F"/>
+            <text id="ex1-svg-weight-text" x="558" y="96" text-anchor="end" fill="#6EE7B7" font-family="monospace" font-size="20" font-weight="700">---,- kg</text>
+            <text id="ex1-svg-pcs-text" x="500" y="126" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">4 identieke dozen</text>
 
-            <!-- Collo op weegbrug (isometrische doos/kist) -->
-            <g id="ex1-svg-box-group">
-              <!-- Voorvlak -->
-              <polygon id="ex1-box-front" points="135,145 275,145 275,255 135,255" fill="#D9B382" stroke="#785832" stroke-width="2"/>
-              <!-- Bovenvlak -->
-              <polygon id="ex1-box-top" points="135,145 180,112 320,112 275,145" fill="#EAD0AC" stroke="#785832" stroke-width="2"/>
-              <!-- Zijvlak rechts -->
-              <polygon id="ex1-box-side" points="275,145 320,112 320,222 275,255" fill="#C49A66" stroke="#785832" stroke-width="2"/>
-              <!-- Verzendetiket op doos -->
-              <rect x="155" y="166" width="98" height="54" rx="4" fill="#FFFFFF" stroke="#785832"/>
-              <text id="ex1-box-label-1" x="163" y="183" fill="#36404D" font-size="11" font-weight="800">NLA → NTH</text>
-              <text id="ex1-box-label-2" x="163" y="199" fill="#516072" font-size="10" font-weight="600">4x LED-armatuur</text>
-              <text id="ex1-box-label-3" x="163" y="213" fill="#1F4368" font-size="10" font-weight="700">GEWONE VRACHT</text>
+            <!-- Maatlijnen L, B, H -->
+            <g id="ex1-dim-l" opacity="0.22">
+              <line id="ex1-line-l" class="svg-measure-line" x1="124" y1="270" x2="276" y2="270" stroke="#1D5FA7" stroke-width="2.6"/>
+              <line x1="124" y1="263" x2="124" y2="277" stroke="#1D5FA7" stroke-width="2.5"/>
+              <line x1="276" y1="263" x2="276" y2="277" stroke="#1D5FA7" stroke-width="2.5"/>
+              <rect x="157" y="259" width="86" height="22" rx="4" fill="#FFFFFF" stroke="#1D5FA7" stroke-width="1.6"/>
+              <text id="ex1-dim-l-val" x="200" y="274" text-anchor="middle" fill="#1D5FA7" font-size="11.8" font-weight="800">L = ? cm</text>
             </g>
 
-            <!-- Maatlijn Lengte (L) -->
-            <g id="ex1-dim-l" opacity="0.25">
-              <line x1="135" y1="270" x2="275" y2="270" stroke="#1D5FA7" stroke-width="2.5"/>
-              <line x1="135" y1="263" x2="135" y2="277" stroke="#1D5FA7" stroke-width="2.5"/>
-              <line x1="275" y1="263" x2="275" y2="277" stroke="#1D5FA7" stroke-width="2.5"/>
-              <rect x="165" y="259" width="82" height="22" rx="4" fill="#FFFFFF" stroke="#1D5FA7" stroke-width="1.5"/>
-              <text id="ex1-dim-l-val" x="206" y="274" text-anchor="middle" fill="#1D5FA7" font-size="12" font-weight="800">L = ? cm</text>
+            <g id="ex1-dim-b" opacity="0.22">
+              <line id="ex1-line-b" class="svg-measure-line" x1="286" y1="256" x2="334" y2="222" stroke="#0D5964" stroke-width="2.6"/>
+              <rect x="306" y="229" width="86" height="22" rx="4" fill="#FFFFFF" stroke="#0D5964" stroke-width="1.6"/>
+              <text id="ex1-dim-b-val" x="349" y="244" text-anchor="middle" fill="#0D5964" font-size="11.8" font-weight="800">B = ? cm</text>
             </g>
 
-            <!-- Maatlijn Breedte (B) -->
-            <g id="ex1-dim-b" opacity="0.25">
-              <line x1="286" y1="257" x2="332" y2="224" stroke="#0D5964" stroke-width="2.5"/>
-              <rect x="304" y="230" width="82" height="22" rx="4" fill="#FFFFFF" stroke="#0D5964" stroke-width="1.5"/>
-              <text id="ex1-dim-b-val" x="345" y="245" text-anchor="middle" fill="#0D5964" font-size="12" font-weight="800">B = ? cm</text>
+            <g id="ex1-dim-h" opacity="0.22">
+              <line id="ex1-line-h" class="svg-measure-line" x1="104" y1="146" x2="104" y2="254" stroke="#7D4900" stroke-width="2.6"/>
+              <line x1="97" y1="146" x2="111" y2="146" stroke="#7D4900" stroke-width="2.5"/>
+              <line x1="97" y1="254" x2="111" y2="254" stroke="#7D4900" stroke-width="2.5"/>
+              <rect x="14" y="189" width="84" height="22" rx="4" fill="#FFFFFF" stroke="#7D4900" stroke-width="1.6"/>
+              <text id="ex1-dim-h-val" x="56" y="204" text-anchor="middle" fill="#7D4900" font-size="11.8" font-weight="800">H = ? cm</text>
             </g>
 
-            <!-- Maatlijn Hoogte (H) -->
-            <g id="ex1-dim-h" opacity="0.25">
-              <line x1="115" y1="145" x2="115" y2="255" stroke="#7D4900" stroke-width="2.5"/>
-              <line x1="108" y1="145" x2="122" y2="145" stroke="#7D4900" stroke-width="2.5"/>
-              <line x1="108" y1="255" x2="122" y2="255" stroke="#7D4900" stroke-width="2.5"/>
-              <rect x="28" y="189" width="80" height="22" rx="4" fill="#FFFFFF" stroke="#7D4900" stroke-width="1.5"/>
-              <text id="ex1-dim-h-val" x="68" y="204" text-anchor="middle" fill="#7D4900" font-size="12" font-weight="800">H = ? cm</text>
-            </g>
-
-            <!-- Interactieve SVG-knoppen onderin -->
+            <!-- SVG-meetknoppen -->
             <g id="ex1-svg-btn-l" role="button" tabindex="0" aria-label="Meet lengte met rolmaat" style="cursor:pointer;">
-              <rect x="18" y="14" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#1D5FA7" stroke-width="2"/>
-              <text x="63" y="34" text-anchor="middle" fill="#1D5FA7" font-size="12" font-weight="800">📏 Meet L</text>
+              <rect id="ex1-btnr-l" x="18" y="14" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#1D5FA7" stroke-width="2"/>
+              <path d="M29,30 H41 M29,27 V33 M41,27 V33" stroke="#1D5FA7" stroke-width="1.8" fill="none"/>
+              <text x="72" y="34" text-anchor="middle" fill="#1D5FA7" font-size="11.8" font-weight="800">Meet L</text>
             </g>
             <g id="ex1-svg-btn-b" role="button" tabindex="0" aria-label="Meet breedte met rolmaat" style="cursor:pointer;">
-              <rect x="116" y="14" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#0D5964" stroke-width="2"/>
-              <text x="161" y="34" text-anchor="middle" fill="#0D5964" font-size="12" font-weight="800">📏 Meet B</text>
+              <rect id="ex1-btnr-b" x="116" y="14" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#0D5964" stroke-width="2"/>
+              <path d="M127,33 L139,25" stroke="#0D5964" stroke-width="1.8" fill="none"/>
+              <text x="170" y="34" text-anchor="middle" fill="#0D5964" font-size="11.8" font-weight="800">Meet B</text>
             </g>
             <g id="ex1-svg-btn-h" role="button" tabindex="0" aria-label="Meet hoogte met rolmaat" style="cursor:pointer;">
-              <rect x="214" y="14" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#7D4900" stroke-width="2"/>
-              <text x="259" y="34" text-anchor="middle" fill="#7D4900" font-size="12" font-weight="800">📏 Meet H</text>
+              <rect id="ex1-btnr-h" x="214" y="14" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#7D4900" stroke-width="2"/>
+              <path d="M231,24 V36 M228,24 H234 M228,36 H234" stroke="#7D4900" stroke-width="1.8" fill="none"/>
+              <text x="268" y="34" text-anchor="middle" fill="#7D4900" font-size="11.8" font-weight="800">Meet H</text>
             </g>
             <g id="ex1-svg-btn-w" role="button" tabindex="0" aria-label="Activeer weegbrug voor totaal brutogewicht" style="cursor:pointer;">
-              <rect x="312" y="14" width="82" height="32" rx="6" fill="#FFFFFF" stroke="#26874E" stroke-width="2"/>
-              <text x="353" y="34" text-anchor="middle" fill="#13532D" font-size="12" font-weight="800">⚖️ Weeg</text>
+              <rect id="ex1-btnr-w" x="312" y="14" width="94" height="32" rx="6" fill="#FFFFFF" stroke="#26874E" stroke-width="2"/>
+              <path d="M324,35 H338 L335,26 H327 Z" stroke="#13532D" stroke-width="1.6" fill="none"/>
+              <text x="369" y="34" text-anchor="middle" fill="#13532D" font-size="11.8" font-weight="800">Weeg</text>
             </g>
           </svg>
         </div>
 
-        <!-- Fictieve Tariefkaart met expliciete rekenfactor en afrondingsregel -->
-        <div class="instruction-box" style="margin-top:14px; margin-bottom:0;" id="ex1-ratecard-box">
-          <!-- Gevuld door JS per casus -->
-        </div>
+        <div class="instruction-box" style="margin-top:12px; margin-bottom:0;" id="ex1-ratecard-box"></div>
       </div>
 
-      <!-- Rechterkolom: Stap 1 Calculatie -> Stap 2 Klantdialoog -> Stap 3 Contractkeuze -->
+      <!-- Rechterkolom -->
       <div>
-        <!-- STAP 1: Calculatie -->
         <div id="ex1-step1-panel">
-          <h2 style="margin:0 0 8px 0; font-size:1.1rem;">Stap 1: Meetgegevens &amp; Vrachtcalculatie (B1-K4-W4)</h2>
-          <p id="ex1-measure-status" style="font-size:0.9rem; color:var(--text-muted); margin-top:0;">
-            Klik op de vier meetknoppen in de werkplek (of gebruik onderstaande snelknop) om L, B, H en totaal brutogewicht uit te lezen.
-          </p>
-          <div style="margin-bottom:12px;">
-            <button type="button" class="btn-ghost" id="ex1-btn-measure-all">📏 Alle maten &amp; weegbrug uitlezen</button>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <h2 style="margin:0; font-size:1.06rem;">Stap 1: Meetgegevens &amp; Calculatie (B1-K4-W4)</h2>
+            <button type="button" class="btn-ghost" id="ex1-btn-measure-all" style="min-height:38px; padding:6px 12px; font-size:0.84rem;"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="16" height="8" rx="1.5"/><line x1="6" y1="6" x2="6" y2="10"/><line x1="10" y1="6" x2="10" y2="11"/><line x1="14" y1="6" x2="14" y2="10"/></svg> Alles meten</button>
           </div>
+          <p id="ex1-measure-status" style="font-size:0.88rem; color:var(--text-muted); margin:0 0 10px 0;">
+            Klik op de vier meetknoppen links om L, B, H en het totaal brutogewicht uit te lezen.
+          </p>
+
+          <!-- Optioneel formatief Formule-kladblok (verklapt géén getallen/antwoorden) -->
+          <details class="helper-drawer">
+            <summary><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2"/><rect x="6.5" y="5" width="7" height="3" rx="0.6"/><circle cx="7.5" cy="11.5" r="0.7" fill="currentColor"/><circle cx="10" cy="11.5" r="0.7" fill="currentColor"/><circle cx="12.5" cy="11.5" r="0.7" fill="currentColor"/><circle cx="7.5" cy="14.5" r="0.7" fill="currentColor"/><circle cx="10" cy="14.5" r="0.7" fill="currentColor"/><circle cx="12.5" cy="14.5" r="0.7" fill="currentColor"/></svg> Rekenhulp: Formule-stappenplan tonen</summary>
+            <ol style="margin:6px 0 2px 18px; padding:0; display:flex; flex-direction:column; gap:3px;">
+              <li><strong>Volumegewicht per collo:</strong> <code>(L × B × H) ÷ 6000</code></li>
+              <li><strong>Totaal volumegewicht:</strong> uitkomst stap 1 × aantal colli</li>
+              <li><strong>Vrachtplichtig gewicht:</strong> hoogste van <em>brutogewicht</em> en <em>volumegewicht</em>, naar boven afronden volgens de tariefkaart</li>
+              <li><strong>Totaalprijs:</strong> <code>vrachtplichtig gewicht × staffeltarief + vaste dossierkosten</code></li>
+            </ol>
+          </details>
 
           <div class="form-row">
             <div class="field-group">
               <label for="ex1-inp-cw">Vrachtplichtig gewicht (totaal in kg)</label>
-              <input type="number" id="ex1-inp-cw" step="0.5" min="0" placeholder="Bijv. 480">
-              <span class="field-hint" id="ex1-hint-rounding">Volg de afrondingsregel op de tariefkaart.</span>
+              <input type="number" id="ex1-inp-cw" step="0.5" min="0" placeholder="Voer gewicht in (kg)">
+              <span class="field-hint" id="ex1-hint-rounding">Volg de afronding op de tariefkaart.</span>
             </div>
             <div class="field-group">
-              <label for="ex1-inp-price">Totale vrachtprijs (incl. vaste dossierkosten, in €)</label>
-              <input type="number" id="ex1-inp-price" step="0.01" min="0" placeholder="Bijv. 803.00">
-              <span class="field-hint">Gebruik een punt of komma voor decimalen.</span>
+              <label for="ex1-inp-price">Totale vrachtprijs incl. dossierkosten (€)</label>
+              <input type="number" id="ex1-inp-price" step="0.01" min="0" placeholder="Voer bedrag in (€)">
+              <span class="field-hint">Punt of komma voor decimalen.</span>
             </div>
           </div>
 
@@ -990,18 +1633,18 @@ body.is-embed .college-logo {
           <div id="ex1-fb-step1" class="feedback-box" hidden></div>
         </div>
 
-        <!-- STAP 2: Korte Klantdialoog (B1-K4-W1 & B1-K4-W3) -->
-        <div id="ex1-step2-panel" hidden style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-subtle);">
-          <h2 style="margin:0 0 8px 0; font-size:1.1rem;">Stap 2: Klantgesprek voeren (B1-K4-W1 &amp; B1-K4-W3)</h2>
-          <div id="ex1-dialogue-prompt" class="instruction-box" style="background:#F0F6FC; border-color:#B8D0EB;"></div>
+        <!-- STAP 2: Klantgesprek met realistische gespreksballonnen -->
+        <div id="ex1-step2-panel" hidden style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+          <h2 style="margin:0 0 8px 0; font-size:1.06rem;">Stap 2: Klantgesprek voeren (B1-K4-W1 &amp; B1-K4-W3)</h2>
+          <div id="ex1-chat-thread" class="chat-thread" aria-live="polite"></div>
           <div id="ex1-dialogue-choices" class="choice-list" role="group" aria-label="Kies je reactie in het klantgesprek"></div>
           <div id="ex1-fb-step2" class="feedback-box" hidden></div>
         </div>
 
-        <!-- STAP 3: Keuze uit twee Contractvoorstellen (B1-K4-W3 & B1-K4-W1) -->
-        <div id="ex1-step3-panel" hidden style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-subtle);">
-          <h2 style="margin:0 0 8px 0; font-size:1.1rem;">Stap 3: Kies het passende contractvoorstel (B1-K4-W2 &amp; W3)</h2>
-          <p style="font-size:0.9rem; margin-top:0;">Vergelijk beide conceptcontracten en kies het voorstel dat zowel rekenkundig als volgens het klantgesprek klopt.</p>
+        <!-- STAP 3: Contractkeuze -->
+        <div id="ex1-step3-panel" hidden style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+          <h2 style="margin:0 0 6px 0; font-size:1.06rem;">Stap 3: Kies het passende contractvoorstel (B1-K4-W2 &amp; W3)</h2>
+          <p style="font-size:0.88rem; margin:0 0 8px 0;">Vergelijk beide conceptcontracten en kies het voorstel dat rekenkundig én inhoudelijk klopt.</p>
           <div id="ex1-contract-choices" class="choice-grid-2"></div>
           <div id="ex1-fb-step3" class="feedback-box" hidden></div>
         </div>
@@ -1024,8 +1667,8 @@ body.is-embed .college-logo {
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>MBO College Airport (ROC van Amsterdam) · Oefengames KD 23311 Luchtvracht – Air cargo specialist (25778, mbo-niveau 4)</span>
-      <span>Fictieve onderwijscasussen · Geen opslag van persoonsgegevens</span>
+      <span>MBO College Airport (ROC van Amsterdam) · KD 23311 Luchtvracht – Air cargo specialist (25778, niveau 4)</span>
+      <span>Fictieve onderwijscasussen (geen operationeel voorschrift) · Geen opslag van persoonsgegevens</span>
     </div>
   </footer>
 
@@ -1034,7 +1677,15 @@ body.is-embed .college-logo {
 (function() {
   'use strict';
 
-  /* Detecteer ?embed=true of plaatsing in een iframe (Canvas) */
+  var SVG_ICONS = {
+    soundOn: '<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><path d="M15 7a4.5 4.5 0 0 1 0 6"/><path d="M17.2 4.8a7.8 7.8 0 0 1 0 10.4"/></svg>',
+    soundOff: '<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,7 7,7 12,3 12,17 7,13 3,13"/><line x1="15" y1="7.5" x2="19" y2="12.5"/><line x1="19" y1="7.5" x2="15" y2="12.5"/></svg>',
+    ok: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><polyline points="7,11.5 9.8,14.2 15.2,8.3"/></svg>',
+    warn: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L20 18.5H2L11 3Z"/><line x1="11" y1="9" x2="11" y2="13.2"/><circle cx="11" cy="16" r="0.9" fill="currentColor"/></svg>',
+    err: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><line x1="7.5" y1="7.5" x2="14.5" y2="14.5"/><line x1="14.5" y1="7.5" x2="7.5" y2="14.5"/></svg>',
+    info: '<svg class="feedback-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><line x1="11" y1="10" x2="11" y2="15.2"/><circle cx="11" cy="6.8" r="0.9" fill="currentColor"/></svg>'
+  };
+
   function detectEmbedMode() {
     var params = new URLSearchParams(window.location.search);
     var isParamEmbed = params.get('embed') === 'true' || params.get('embed') === '1';
@@ -1050,7 +1701,6 @@ body.is-embed .college-logo {
     return isParamEmbed || isInIframe;
   }
 
-  /* Subtiel, uitschakelbaar Web Audio geluid (geen externe audiobestanden, geen opslag van persoonsgegevens) */
   var SoundFX = {
     enabled: true,
     ctx: null,
@@ -1062,8 +1712,8 @@ body.is-embed .college-logo {
         self.enabled = !self.enabled;
         btn.setAttribute('aria-pressed', self.enabled ? 'true' : 'false');
         btn.innerHTML = self.enabled
-          ? '<span aria-hidden="true">🔊</span><span>Geluid aan</span>'
-          : '<span aria-hidden="true">🔇</span><span>Geluid uit</span>';
+          ? (SVG_ICONS.soundOn + '<span>Geluid aan</span>')
+          : (SVG_ICONS.soundOff + '<span>Geluid uit</span>');
         if (self.enabled) self.play('tap');
       });
     },
@@ -1124,7 +1774,69 @@ body.is-embed .college-logo {
     }
   };
 
-  /* Toetsenbordondersteuning voor interactieve SVG-elementen met role="button" en tabindex="0" */
+  function animateNumber(el, targetVal, suffix, decimals, durationMs) {
+    if (!el) return;
+    var dec = typeof decimals === 'number' ? decimals : 1;
+    var suf = suffix || '';
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      el.textContent = targetVal.toFixed(dec).replace('.', ',') + suf;
+      return;
+    }
+    var dur = durationMs || 380;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (targetVal * eased).toFixed(dec).replace('.', ',') + suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderRadioGroup(containerId, items, selectedVal, onChange) {
+    var wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    items.forEach(function(item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = containerId + '-opt-' + idx;
+      btn.setAttribute('data-val', item.val);
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', selectedVal === item.val ? 'true' : 'false');
+      btn.className = 'radio-option' + (selectedVal === item.val ? ' is-selected' : '');
+      btn.innerHTML = '<span class="radio-dot" aria-hidden="true"></span><span>' + item.text + '</span>';
+      btn.addEventListener('click', function() {
+        SoundFX.play('tap');
+        onChange(item.val);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderPillSelector(containerId, items, selectedVal, onChange) {
+    var wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    items.forEach(function(item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = containerId + '-pill-' + idx;
+      btn.setAttribute('data-val', item.val);
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', selectedVal === item.val ? 'true' : 'false');
+      btn.className = 'pill-btn' + (selectedVal === item.val ? ' is-selected' : '');
+      btn.textContent = item.text;
+      btn.addEventListener('click', function() {
+        SoundFX.play('tap');
+        onChange(item.val);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
   function bindSvgKeyboard(root) {
     var container = root || document;
     container.addEventListener('keydown', function(ev) {
@@ -1137,7 +1849,6 @@ body.is-embed .college-logo {
     });
   }
 
-  /* Helper om voortgang en foutenteller in de bovenbalk bij te werken */
   function updateHeaderStats(opts) {
     if (typeof opts.progressPct === 'number') {
       var fill = document.getElementById('hdr-progress-fill');
@@ -1153,7 +1864,12 @@ body.is-embed .college-logo {
     }
   }
 
-  /* Helper voor rijke feedback met symbool, ketengevolg en concrete herstelknoppen */
+  function notifyExerciseDone(exNum) {
+    if (window.AirportMenuProgress && typeof window.AirportMenuProgress.markDone === 'function') {
+      window.AirportMenuProgress.markDone(exNum);
+    }
+  }
+
   function renderFeedback(el, cfg) {
     if (!el) return;
     if (!cfg) {
@@ -1162,7 +1878,6 @@ body.is-embed .college-logo {
       return;
     }
     var kind = cfg.kind || 'info';
-    var icons = { ok: '✓', warn: '⚠', err: '⛔', info: 'ℹ' };
     var cls = {
       ok: 'feedback-box feedback-ok',
       warn: 'feedback-box feedback-warn',
@@ -1173,17 +1888,11 @@ body.is-embed .college-logo {
     el.hidden = false;
     el.setAttribute('role', kind === 'err' || kind === 'warn' ? 'alert' : 'status');
 
-    var html = '<div class="feedback-icon" aria-hidden="true">' + (icons[kind] || 'ℹ') + '</div>';
+    var html = (SVG_ICONS[kind] || SVG_ICONS.info);
     html += '<div class="feedback-body">';
-    if (cfg.title) {
-      html += '<p class="feedback-title">' + cfg.title + '</p>';
-    }
-    if (cfg.text) {
-      html += '<p class="feedback-text">' + cfg.text + '</p>';
-    }
-    if (cfg.actions && cfg.actions.length) {
-      html += '<div class="feedback-actions"></div>';
-    }
+    if (cfg.title) html += '<p class="feedback-title">' + cfg.title + '</p>';
+    if (cfg.text) html += '<p class="feedback-text">' + cfg.text + '</p>';
+    if (cfg.actions && cfg.actions.length) html += '<div class="feedback-actions"></div>';
     html += '</div>';
     el.innerHTML = html;
 
@@ -1204,8 +1913,12 @@ body.is-embed .college-logo {
   window.AirportGameCore = {
     detectEmbedMode: detectEmbedMode,
     SoundFX: SoundFX,
+    animateNumber: animateNumber,
+    renderRadioGroup: renderRadioGroup,
+    renderPillSelector: renderPillSelector,
     bindSvgKeyboard: bindSvgKeyboard,
     updateHeaderStats: updateHeaderStats,
+    notifyExerciseDone: notifyExerciseDone,
     renderFeedback: renderFeedback
   };
 
@@ -1224,21 +1937,19 @@ body.is-embed .college-logo {
     {
       id: 'c0',
       client: 'Atrium Verlichting B.V.',
+      avatar: 'AV',
       route: 'NLA (Polderport) → NTH (Northgate)',
-      goodsLabel: '4x LED-armatuur',
       pcsCount: 4,
       pcsText: '4 identieke dozen',
       L: 120, B: 80, H: 75,
       grossTotal: 88.0,
-      volPerPiece: 120.0,
       volTotal: 480.0,
       roundingStep: 0.5,
-      roundingRuleText: 'Naar boven afronden op 0,5 kg',
+      roundingRuleText: 'Naar boven op 0,5 kg',
       expectedCW: 480.0,
       dossierFee: 35.00,
       appliedRate: 1.60,
       expectedPrice: 803.00,
-      boxColors: ['#D9B382', '#EAD0AC', '#C49A66'],
       rateRows: [
         ['< 100 kg', '€ 2,40 per kg'],
         ['100 – 299,5 kg', '€ 1,95 per kg'],
@@ -1246,7 +1957,7 @@ body.is-embed .college-logo {
       ],
       dialogues: [
         {
-          speaker: 'Inkoopmanager Atrium Verlichting B.V.:',
+          speaker: 'Inkoopmanager Atrium Verlichting B.V.',
           quote: '“Onze vier dozen wegen samen maar 88 kilo op onze eigen weegschaal. Waarom rekent u met 480 kilo, en hoe weten wij tijdens het traject waar de zending is?”',
           options: [
             {
@@ -1258,12 +1969,12 @@ body.is-embed .college-logo {
             {
               correct: true,
               text: '“Omdat de vier grote dozen veel laadruimte innemen (120×80×75 cm per doos), rekenen we volgens de tariefkaart met het volumegewicht van 480,0 kg tegen het lagere ≥300 kg-staffeltarief. Daarnaast sturen wij u proactief statusmeldingen bij vertrek van NLA en aankomst op NTH.”',
-              okFeedback: 'Sterk relatiebeheer (B1-K4-W1): je legt de berekening klantvriendelijk en transparant uit en spreekt direct tijdige trajectinformatie af.'
+              okFeedback: 'Sterk relatiebeheer (B1-K4-W1): je legt de berekening klantvriendelijk uit en spreekt tijdige trajectinformatie af.'
             }
           ]
         },
         {
-          speaker: 'Inkoopmanager Atrium Verlichting B.V.:',
+          speaker: 'Inkoopmanager Atrium Verlichting B.V.',
           quote: '“Helder! Voor onze monteurs is het belangrijk dat de zending uiterlijk donderdag 14:00 uur op terminal NTH klaarstaat voor afhaling.”',
           options: [
             {
@@ -1275,7 +1986,7 @@ body.is-embed .college-logo {
               correct: false,
               text: '“Prima, ik zet direct een standaardcontract op de mail zonder specifieke tijdsafspraak, dan komt het vast goed.”',
               errTitle: 'Geen samenvatting en verificatie (B1-K4-W3)',
-              errFeedback: 'Gevolg: een cruciale klanteis (beschikbaar vóór donderdag 14:00 uur op NTH) ontbreekt in de afspraak. Hersteloptie: vat de wensen en condities eerst samen en verifieer deze bij de opdrachtgever.'
+              errFeedback: 'Gevolg: een cruciale klanteis (beschikbaar vóór donderdag 14:00 uur op NTH) ontbreekt in de afspraak. Hersteloptie: vat de wensen en condities eerst samen en verifieer deze bij de klant.'
             }
           ]
         }
@@ -1290,7 +2001,7 @@ body.is-embed .college-logo {
             'Levertijd: vrijblijvend binnen 5 werkdagen, geen tussentijdse statusmeldingen'
           ],
           correct: false,
-          feedback: 'Onjuist contractvoorstel: dit voorstel gebruikt ten onrechte het lage brutogewicht (verliesgevend op laadruimte) én negeert zowel het geverifieerde tijdvenster (donderdag 14:00 uur, B1-K4-W3) als de afgesproken trajectupdates (B1-K4-W1).'
+          feedback: 'Onjuist contractvoorstel: gebruikt het lage brutogewicht (verliesgevend op laadruimte) én negeert het geverifieerde tijdvenster (donderdag 14:00 uur, B1-K4-W3) en de trajectupdates (B1-K4-W1).'
         },
         {
           id: 'B',
@@ -1298,31 +2009,29 @@ body.is-embed .college-logo {
           lines: [
             'Traject: NLA → NTH (4 colli LED-armaturen, 120×80×75 cm per collo)',
             'Vrachtplichtig gewicht: 480,0 kg × € 1,60 + € 35,00 dossierkosten = € 803,00',
-            'Condities: gereed op terminal NTH vóór donderdag 14:00 uur + proactieve trajectmeldingen bij vertrek en aankomst'
+            'Condities: gereed op terminal NTH vóór donderdag 14:00 uur + proactieve trajectmeldingen'
           ],
           correct: true,
-          feedback: 'Passend contractvoorstel! Terugkoppeling B1-K4-W1 & W3: je hebt de vrachtprijs foutloos berekend (€ 803,00), de klantwensen geverifieerd in het gesprek (W3) en proactieve informatievoorziening over het traject vastgelegd (W1).'
+          feedback: 'Passend contractvoorstel! Terugkoppeling B1-K4-W1 & W3: vrachtprijs (€ 803,00), geverifieerde klantwensen (W3) en proactieve trajectinformatie (W1) kloppen volledig.'
         }
       ]
     },
     {
       id: 'c1',
       client: 'PolderTech Montage B.V.',
+      avatar: 'PT',
       route: 'NLA (Polderport) → ALP (AlpenCargo)',
-      goodsLabel: '2x Houten kist tandwielen',
       pcsCount: 2,
       pcsText: '2 houten kisten',
       L: 80, B: 60, H: 55,
       grossTotal: 184.3,
-      volPerPiece: 44.0,
       volTotal: 88.0,
       roundingStep: 1.0,
-      roundingRuleText: 'Naar boven afronden op 1,0 kg (hele kilo’s)',
+      roundingRuleText: 'Naar boven op 1,0 kg',
       expectedCW: 185.0,
       dossierFee: 40.00,
       appliedRate: 2.10,
       expectedPrice: 428.50,
-      boxColors: ['#B9986E', '#D1B38A', '#9E7E56'],
       rateRows: [
         ['< 100 kg', '€ 2,50 per kg'],
         ['100 – 249 kg', '€ 2,10 per kg'],
@@ -1330,35 +2039,35 @@ body.is-embed .college-logo {
       ],
       dialogues: [
         {
-          speaker: 'Logistiek planner PolderTech Montage B.V.:',
-          quote: '“Onze twee kisten zijn vrij compact maar zwaar: 184,3 kg samen. Hoe rondt u dit af op deze route en kunnen wij bij vertraging onderweg direct gebeld worden?”',
+          speaker: 'Logistiek planner PolderTech Montage B.V.',
+          quote: '“Onze twee kisten zijn compact maar zwaar: 184,3 kg samen. Hoe rondt u dit af op deze route en kunnen wij bij vertraging onderweg direct gebeld worden?”',
           options: [
             {
               correct: true,
-              text: '“Op de ALP-tariefkaart geldt het hoogste gewicht, naar boven afgerond op hele kilo’s: 184,3 kg bruto wordt dus 185 kg vrachtplichtig gewicht (het volumegewicht is slechts 88 kg). Wij monitoren de vlucht en nemen bij een afwijking direct telefonisch én digitaal contact op.”',
+              text: '“Op de ALP-tariefkaart geldt het hoogste gewicht, naar boven afgerond op hele kilo’s: 184,3 kg bruto wordt dus 185 kg vrachtplichtig gewicht (volumegewicht is slechts 88 kg). Wij monitoren de vlucht en nemen bij een afwijking direct telefonisch én digitaal contact op.”',
               okFeedback: 'Juist toegepast (B1-K4-W1): heldere uitleg van de casus-afrondingsregel én proactieve communicatie-afspraak over het traject.'
             },
             {
               correct: false,
               text: '“We ronden 184,3 kg naar beneden af op 184 kg en u kunt zelf online kijken of het toestel op tijd is.”',
               errTitle: 'Foutieve afrondingsuitleg & passief relatiebeheer',
-              errFeedback: 'Gevolg: vrachtplichtig gewicht wordt op deze tariefkaart altijd naar bóven afgerond op 1,0 kg (185 kg), en passieve communicatie schiet tekort op B1-K4-W1. Hersteloptie: kies het antwoord met correcte afronding naar boven en actieve trajectmelding.'
+              errFeedback: 'Gevolg: vrachtplichtig gewicht wordt naar bóven afgerond op 1,0 kg (185 kg), en passieve communicatie schiet tekort op B1-K4-W1.'
             }
           ]
         },
         {
-          speaker: 'Logistiek planner PolderTech Montage B.V.:',
+          speaker: 'Logistiek planner PolderTech Montage B.V.',
           quote: '“Uitstekend. De kisten moeten met een heftruck gelost worden op terminal ALP en onze referentie PT-904 moet op het contract staan.”',
           options: [
             {
               correct: false,
               text: '“Ik stuur meteen de prijs door; specifieke loswensen en klantreferenties vult de loods later zelf wel in.”',
               errTitle: 'Klantwensen niet geverifieerd of vastgelegd (B1-K4-W3)',
-              errFeedback: 'Gevolg: zonder heftruckmelding en referentie PT-904 loopt de afhandeling en facturatie vast. Hersteloptie: vat alle eisen samen en verifieer deze bij de klant.'
+              errFeedback: 'Gevolg: zonder heftruckmelding en referentie PT-904 loopt de afhandeling en facturatie vast. Vat eerst alle eisen samen en verifieer deze.'
             },
             {
               correct: true,
-              text: '“Ter verificatie vat ik samen: 2 houten kisten (185 kg vrachtplichtig gewicht) van NLA naar terminal ALP incl. heftruckafhandeling, klantreferentie PT-904, actieve telefonische melding bij trajectafwijkingen en totaalprijs € 428,50. Gaat u akkoord met deze uitwerking?”',
+              text: '“Ter verificatie vat ik samen: 2 houten kisten (185 kg vrachtplichtig gewicht) van NLA naar terminal ALP incl. heftruckafhandeling, klantreferentie PT-904, actieve melding bij trajectafwijkingen en totaalprijs € 428,50. Gaat u akkoord met deze uitwerking?”',
               okFeedback: 'Nauwkeurig verkoopgesprek (B1-K4-W3): alle operationele en administratieve klantwensen zijn samengevat en geverifieerd.'
             }
           ]
@@ -1374,7 +2083,7 @@ body.is-embed .college-logo {
             'Service: proactieve trajectmonitoring met directe melding bij afwijkingen'
           ],
           correct: true,
-          feedback: 'Helemaal juist! Terugkoppeling B1-K4-W1 & W3: de afronding op hele kilo’s (185 kg → € 428,50), klantreferentie PT-904, heftruckconditie (W3) en proactieve trajectbewaking (W1) zijn volledig en correct verwerkt.'
+          feedback: 'Helemaal juist! Terugkoppeling B1-K4-W1 & W3: afronding op 185 kg (€ 428,50), referentie PT-904, heftruckconditie (W3) en proactieve trajectbewaking (W1) zijn volledig verwerkt.'
         },
         {
           id: 'B',
@@ -1385,7 +2094,7 @@ body.is-embed .college-logo {
             'Service: standaard balie-afhaling zonder heftruckreservering'
           ],
           correct: false,
-          feedback: 'Niet passend: hier is ten onrechte het lagere volumegewicht (88 kg i.p.v. 185 kg bruto) gebruikt én ontbreken de geverifieerde heftruckafhandeling en referentie PT-904 (B1-K4-W3).'
+          feedback: 'Niet passend: gebruikt het lagere volumegewicht (88 kg i.p.v. 185 kg bruto) én laat de geverifieerde heftruckafhandeling en referentie PT-904 weg (B1-K4-W3).'
         }
       ]
     }
@@ -1396,7 +2105,8 @@ body.is-embed .college-logo {
     errors: 0,
     completedCases: { c0: false, c1: false },
     measured: { L: false, B: false, H: false, W: false },
-    dialogueStep: 0
+    dialogueStep: 0,
+    chatHistory: []
   };
 
   function isActiveModule() {
@@ -1414,10 +2124,9 @@ body.is-embed .college-logo {
       if (s3) subProgress = 33;
       else if (s2) subProgress = 18;
     }
-    var pct = Math.min(100, doneCount * 50 + subProgress);
     window.AirportGameCore.updateHeaderStats({
-      progressPct: pct,
-      progressLabel: doneCount + ' / 2 casussen voltooid',
+      progressPct: Math.min(100, doneCount * 50 + subProgress),
+      progressLabel: doneCount === 2 ? '2/2 ✓' : (doneCount + '/2 casussen'),
       errors: state.errors
     });
   }
@@ -1428,36 +2137,56 @@ body.is-embed .college-logo {
       return '<tr><td>' + r[0] + '</td><td><strong>' + r[1] + '</strong></td></tr>';
     }).join('');
     box.innerHTML =
-      '<p style="margin:0 0 6px 0;"><strong>Fictieve Les-Tariefkaart – ' + c.route + '</strong> (' + c.client + ')</p>' +
-      '<ul style="margin:0 0 8px 18px; padding:0; font-size:0.88rem;">' +
-      '<li><strong>Expliciete rekenfactor volumegewicht:</strong> <code>(L × B × H in cm) ÷ 6000</code> per collo × aantal colli (' + c.pcsCount + ' stuks).</li>' +
-      '<li><strong>Expliciete afrondingsregel in deze casus:</strong> ' + c.roundingRuleText + '.</li>' +
-      '<li><strong>Vaste dossierkosten per zending:</strong> € ' + c.dossierFee.toFixed(2).replace('.', ',') + '</li>' +
+      '<p style="margin:0 0 5px 0;"><strong>Fictieve Tariefkaart – ' + c.route + '</strong> (' + c.client + ')</p>' +
+      '<ul style="margin:0 0 7px 18px; padding:0; font-size:0.86rem;">' +
+      '<li><strong>Rekenfactor volumegewicht:</strong> <code>(L × B × H in cm) ÷ 6000</code> × ' + c.pcsCount + ' colli.</li>' +
+      '<li><strong>Afrondingsregel casus:</strong> ' + c.roundingRuleText + '.</li>' +
+      '<li><strong>Vaste dossierkosten:</strong> € ' + c.dossierFee.toFixed(2).replace('.', ',') + ' per zending.</li>' +
       '</ul>' +
-      '<table class="data-table" aria-label="Fictieve gewichtstaffel"><thead><tr><th>Gewichtsschijf (vrachtplichtig)</th><th>Fictief tarief</th></tr></thead><tbody>' +
+      '<table class="data-table" aria-label="Fictieve gewichtstaffel"><thead><tr><th>Vrachtplichtig gewicht</th><th>Fictief tarief</th></tr></thead><tbody>' +
       rowsHtml + '</tbody></table>';
   }
 
-  function updateMeasureVisuals() {
+  function updateMeasureVisuals(justWeighed) {
     var c = CASES[state.caseIdx];
-    var dl = document.getElementById('ex1-dim-l');
-    var db = document.getElementById('ex1-dim-b');
-    var dh = document.getElementById('ex1-dim-h');
-    dl.setAttribute('opacity', state.measured.L ? '1' : '0.25');
-    db.setAttribute('opacity', state.measured.B ? '1' : '0.25');
-    dh.setAttribute('opacity', state.measured.H ? '1' : '0.25');
+    document.getElementById('ex1-dim-l').setAttribute('opacity', state.measured.L ? '1' : '0.22');
+    document.getElementById('ex1-dim-b').setAttribute('opacity', state.measured.B ? '1' : '0.22');
+    document.getElementById('ex1-dim-h').setAttribute('opacity', state.measured.H ? '1' : '0.22');
+    document.getElementById('ex1-line-l').classList.toggle('is-drawn', state.measured.L);
+    document.getElementById('ex1-line-b').classList.toggle('is-drawn', state.measured.B);
+    document.getElementById('ex1-line-h').classList.toggle('is-drawn', state.measured.H);
+
+    document.getElementById('ex1-btnr-l').setAttribute('fill', state.measured.L ? '#E9F2FA' : '#FFFFFF');
+    document.getElementById('ex1-btnr-b').setAttribute('fill', state.measured.B ? '#E0F4F7' : '#FFFFFF');
+    document.getElementById('ex1-btnr-h').setAttribute('fill', state.measured.H ? '#FFF2D6' : '#FFFFFF');
+    document.getElementById('ex1-btnr-w').setAttribute('fill', state.measured.W ? '#E7F5EC' : '#FFFFFF');
+
     document.getElementById('ex1-dim-l-val').textContent = state.measured.L ? ('L = ' + c.L + ' cm') : 'L = ? cm';
     document.getElementById('ex1-dim-b-val').textContent = state.measured.B ? ('B = ' + c.B + ' cm') : 'B = ? cm';
     document.getElementById('ex1-dim-h-val').textContent = state.measured.H ? ('H = ' + c.H + ' cm') : 'H = ? cm';
-    document.getElementById('ex1-svg-weight-text').textContent = state.measured.W
-      ? (c.grossTotal.toFixed(1).replace('.', ',') + ' kg')
-      : '---.- kg';
+
+    var wEl = document.getElementById('ex1-svg-weight-text');
+    var led = document.getElementById('ex1-led-dot');
+    var plat = document.getElementById('ex1-scale-platform');
+    if (state.measured.W) {
+      led.setAttribute('fill', '#34D399');
+      if (justWeighed) {
+        plat.style.transform = 'translateY(3px)';
+        setTimeout(function() { plat.style.transform = 'translateY(0px)'; }, 220);
+        window.AirportGameCore.animateNumber(wEl, c.grossTotal, ' kg', 1, 360);
+      } else {
+        wEl.textContent = c.grossTotal.toFixed(1).replace('.', ',') + ' kg';
+      }
+    } else {
+      led.setAttribute('fill', '#64748B');
+      wEl.textContent = '---,- kg';
+    }
 
     var allDone = state.measured.L && state.measured.B && state.measured.H && state.measured.W;
     var st = document.getElementById('ex1-measure-status');
     if (allDone) {
       st.innerHTML = '<strong>Uitgelezen op meetbrug:</strong> ' + c.pcsCount + ' colli van elk <code>' +
-        c.L + ' × ' + c.B + ' × ' + c.H + ' cm</code> · Totaal brutogewicht op weegbrug: <strong>' +
+        c.L + ' × ' + c.B + ' × ' + c.H + ' cm</code> · Brutogewicht totaal: <strong>' +
         c.grossTotal.toFixed(1).replace('.', ',') + ' kg</strong>.';
     } else {
       st.textContent = 'Meet eerst L, B, H en activeer de weegbrug zodat alle meetwaarden beschikbaar zijn.';
@@ -1468,24 +2197,22 @@ body.is-embed .college-logo {
     state.caseIdx = idx;
     state.measured = { L: false, B: false, H: false, W: false };
     state.dialogueStep = 0;
+    state.chatHistory = [];
 
     var c = CASES[idx];
     document.getElementById('ex1-tab-c0').className = idx === 0 ? 'btn-secondary' : 'btn-ghost';
     document.getElementById('ex1-tab-c1').className = idx === 1 ? 'btn-secondary' : 'btn-ghost';
     document.getElementById('ex1-case-badge').textContent =
-      'Casus ' + (idx + 1) + (state.completedCases[c.id] ? ' (Voltooid ✓)' : ' · Stap 1 van 3');
+      'Casus ' + (idx + 1) + (state.completedCases[c.id] ? ' (Voltooid ✓)' : ' · Stap 1/3');
 
-    document.getElementById('ex1-box-front').setAttribute('fill', c.boxColors[0]);
-    document.getElementById('ex1-box-top').setAttribute('fill', c.boxColors[1]);
-    document.getElementById('ex1-box-side').setAttribute('fill', c.boxColors[2]);
-    document.getElementById('ex1-box-label-1').textContent = c.route.split(' ')[0] + ' → ' + c.route.split('→ ')[1].split(' ')[0];
-    document.getElementById('ex1-box-label-2').textContent = c.goodsLabel;
+    document.getElementById('ex1-visual-stack4').style.display = idx === 0 ? '' : 'none';
+    document.getElementById('ex1-visual-crates2').style.display = idx === 1 ? '' : 'none';
     document.getElementById('ex1-svg-pcs-text').textContent = c.pcsText;
 
     document.getElementById('ex1-inp-cw').value = '';
     document.getElementById('ex1-inp-cw').step = String(c.roundingStep);
     document.getElementById('ex1-inp-price').value = '';
-    document.getElementById('ex1-hint-rounding').textContent = 'Afrondingsregel casus: ' + c.roundingRuleText + '.';
+    document.getElementById('ex1-hint-rounding').textContent = 'Afronding: ' + c.roundingRuleText + '.';
 
     window.AirportGameCore.renderFeedback(document.getElementById('ex1-fb-step1'), null);
     window.AirportGameCore.renderFeedback(document.getElementById('ex1-fb-step2'), null);
@@ -1495,14 +2222,13 @@ body.is-embed .college-logo {
     document.getElementById('ex1-step3-panel').hidden = true;
 
     renderRateCard(c);
-    updateMeasureVisuals();
+    updateMeasureVisuals(false);
     syncHeader();
   }
 
   function parseNum(val) {
     if (typeof val !== 'string') val = String(val || '');
-    var cleaned = val.trim().replace(',', '.');
-    return parseFloat(cleaned);
+    return parseFloat(val.trim().replace(',', '.'));
   }
 
   function checkStep1() {
@@ -1517,12 +2243,12 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'warn',
         title: 'Meetbrug nog niet volledig uitgelezen',
-        text: 'Gevolg: zonder gecontroleerde L×B×H-maten en weegbruggewicht riskeer je een foutieve vrachtprijs. Gebruik de herstelknop om direct alle maten en het gewicht op te meten.',
+        text: 'Gevolg: zonder gecontroleerde L×B×H-maten en weegbruggewicht riskeer je een foutieve vrachtprijs.',
         actions: [{
           label: 'Hersteloptie: Nu alle maten & weegbrug uitlezen',
           onClick: function() {
             state.measured = { L: true, B: true, H: true, W: true };
-            updateMeasureVisuals();
+            updateMeasureVisuals(true);
             window.AirportGameCore.renderFeedback(fbEl, {
               kind: 'info',
               title: 'Meetwaarden ingelezen',
@@ -1543,12 +2269,12 @@ body.is-embed .college-logo {
       syncHeader();
       var detail = 'Volumegewicht = ' + c.pcsCount + ' × ((' + c.L + ' × ' + c.B + ' × ' + c.H + ') ÷ 6000) = ' +
         c.volTotal.toFixed(1).replace('.', ',') + ' kg. Brutogewicht = ' + c.grossTotal.toFixed(1).replace('.', ',') +
-        ' kg. Met de casusregel (' + c.roundingRuleText + ') wordt het vrachtplichtig gewicht ' +
+        ' kg. Met de casusregel (' + c.roundingRuleText + ') wordt dit ' +
         c.expectedCW.toFixed(1).replace('.', ',') + ' kg.';
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
         title: 'Vrachtplichtig gewicht klopt nog niet',
-        text: 'Gevolg: een onjuist vrachtplichtig gewicht leidt tot een verkeerde tariefschijf of margeschade. ' + detail,
+        text: 'Gevolg: een onjuist gewicht leidt tot een verkeerde tariefschijf of margeschade. ' + detail,
         actions: [{
           label: 'Hersteloptie: Vul ' + c.expectedCW.toFixed(1).replace('.', ',') + ' kg in en herbereken de prijs',
           onClick: function() {
@@ -1564,15 +2290,15 @@ body.is-embed .college-logo {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
-      var priceDetail = c.expectedCW.toFixed(1).replace('.', ',') + ' kg valt in het tarief € ' +
+      var priceDetail = c.expectedCW.toFixed(1).replace('.', ',') + ' kg × € ' +
         c.appliedRate.toFixed(2).replace('.', ',') + '/kg = € ' + (c.expectedCW * c.appliedRate).toFixed(2).replace('.', ',') +
         ', plus € ' + c.dossierFee.toFixed(2).replace('.', ',') + ' vaste dossierkosten.';
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
         title: 'Vrachtprijs komt nog niet overeen met de tariefkaart',
-        text: 'Het vrachtplichtig gewicht (' + c.expectedCW.toFixed(1).replace('.', ',') + ' kg) is goed! Controleer de staffel en vergeet de vaste dossierkosten niet: ' + priceDetail,
+        text: 'Het vrachtplichtig gewicht klopt! Controleer de staffel en vergeet de dossierkosten niet: ' + priceDetail,
         actions: [{
-          label: 'Hersteloptie: Toon en vul berekende totaalprijs (€ ' + c.expectedPrice.toFixed(2).replace('.', ',') + ') in',
+          label: 'Hersteloptie: Vul berekende totaalprijs (€ ' + c.expectedPrice.toFixed(2).replace('.', ',') + ') in',
           onClick: function() {
             document.getElementById('ex1-inp-price').value = c.expectedPrice.toFixed(2);
             document.getElementById('ex1-btn-check-calc').focus();
@@ -1587,24 +2313,34 @@ body.is-embed .college-logo {
       kind: 'ok',
       title: 'Stap 1 geslaagd: Vrachtcalculatie klopt',
       text: 'Vrachtplichtig gewicht: ' + c.expectedCW.toFixed(1).replace('.', ',') + ' kg · Totaalprijs: € ' +
-        c.expectedPrice.toFixed(2).replace('.', ',') + '. Voer nu het korte klantgesprek in Stap 2.'
+        c.expectedPrice.toFixed(2).replace('.', ',') + '. Voer nu het klantgesprek in Stap 2.'
     });
-    document.getElementById('ex1-case-badge').textContent = 'Casus ' + (state.caseIdx + 1) + ' · Stap 2 van 3';
+    document.getElementById('ex1-case-badge').textContent = 'Casus ' + (state.caseIdx + 1) + ' · Stap 2/3';
     document.getElementById('ex1-step2-panel').hidden = false;
     state.dialogueStep = 0;
+    state.chatHistory = [{ role: 'client', speaker: c.dialogues[0].speaker, avatar: c.avatar, text: c.dialogues[0].quote }];
     renderDialogueTurn();
     syncHeader();
+  }
+
+  function renderChatBubbles() {
+    var thread = document.getElementById('ex1-chat-thread');
+    thread.innerHTML = state.chatHistory.map(function(msg) {
+      var cls = msg.role === 'student' ? 'chat-row chat-row-student' : 'chat-row';
+      return '<div class="' + cls + '">' +
+        '<span class="chat-avatar" aria-hidden="true">' + msg.avatar + '</span>' +
+        '<div class="chat-bubble"><span class="chat-speaker">' + msg.speaker + '</span>' + msg.text + '</div>' +
+        '</div>';
+    }).join('');
   }
 
   function renderDialogueTurn() {
     var c = CASES[state.caseIdx];
     var d = c.dialogues[state.dialogueStep];
-    var promptEl = document.getElementById('ex1-dialogue-prompt');
     var choicesEl = document.getElementById('ex1-dialogue-choices');
     var fbEl = document.getElementById('ex1-fb-step2');
 
-    promptEl.innerHTML = '<p style="margin:0 0 4px 0; font-size:0.84rem; font-weight:700; color:#1A4473;">Gespreksronde ' +
-      (state.dialogueStep + 1) + ' van 2 — ' + d.speaker + '</p><p style="margin:0; font-weight:600;">' + d.quote + '</p>';
+    renderChatBubbles();
     choicesEl.innerHTML = '';
 
     d.options.forEach(function(opt, idx) {
@@ -1617,6 +2353,10 @@ body.is-embed .college-logo {
         if (opt.correct) {
           btn.classList.add('is-correct');
           window.AirportGameCore.SoundFX.play('ok');
+          state.chatHistory.push({ role: 'student', speaker: 'Jij (Air cargo specialist)', avatar: 'JIJ', text: opt.text });
+          renderChatBubbles();
+          choicesEl.innerHTML = '';
+
           if (state.dialogueStep === 0) {
             window.AirportGameCore.renderFeedback(fbEl, {
               kind: 'ok',
@@ -1627,6 +2367,7 @@ body.is-embed .college-logo {
                 className: 'btn-primary',
                 onClick: function() {
                   state.dialogueStep = 1;
+                  state.chatHistory.push({ role: 'client', speaker: c.dialogues[1].speaker, avatar: c.avatar, text: c.dialogues[1].quote });
                   window.AirportGameCore.renderFeedback(fbEl, null);
                   renderDialogueTurn();
                 }
@@ -1638,7 +2379,7 @@ body.is-embed .college-logo {
               title: 'Klantgesprek afgerond (B1-K4-W1 & B1-K4-W3)',
               text: opt.okFeedback + ' Kies nu in Stap 3 het bijpassende contractvoorstel.'
             });
-            document.getElementById('ex1-case-badge').textContent = 'Casus ' + (state.caseIdx + 1) + ' · Stap 3 van 3';
+            document.getElementById('ex1-case-badge').textContent = 'Casus ' + (state.caseIdx + 1) + ' · Stap 3/3';
             document.getElementById('ex1-step3-panel').hidden = false;
             renderContractChoices();
             syncHeader();
@@ -1677,9 +2418,9 @@ body.is-embed .college-logo {
       card.type = 'button';
       card.className = 'choice-card';
       card.id = 'ex1-contract-' + ct.id;
-      var ul = '<ul style="margin:4px 0 0 18px; padding:0; font-size:0.87rem;">' +
+      var ul = '<ul style="margin:4px 0 0 18px; padding:0; font-size:0.85rem;">' +
         ct.lines.map(function(l) { return '<li>' + l + '</li>'; }).join('') + '</ul>';
-      card.innerHTML = '<strong style="font-size:0.96rem;">' + ct.title + '</strong>' + ul;
+      card.innerHTML = '<strong style="font-size:0.94rem;">' + ct.title + '</strong>' + ul;
 
       card.addEventListener('click', function() {
         if (ct.correct) {
@@ -1687,6 +2428,7 @@ body.is-embed .college-logo {
           state.completedCases[c.id] = true;
           document.getElementById('ex1-case-badge').textContent = 'Casus ' + (state.caseIdx + 1) + ' voltooid ✓';
           var bothDone = state.completedCases.c0 && state.completedCases.c1;
+          if (bothDone) window.AirportGameCore.notifyExerciseDone(1);
           window.AirportGameCore.SoundFX.play(bothDone ? 'done' : 'ok');
           syncHeader();
 
@@ -1702,7 +2444,7 @@ body.is-embed .college-logo {
           window.AirportGameCore.renderFeedback(fbEl, {
             kind: 'ok',
             title: bothDone ? 'Oefening 1 volledig afgerond!' : 'Contractvoorstel goedgekeurd!',
-            text: ct.feedback + (bothDone ? ' Je hebt beide transportcasussen (met verschillende afrondingsregels, klantgesprekken en contractvoorstellen) succesvol afgerond.' : ''),
+            text: ct.feedback + (bothDone ? ' Beide transportcasussen zijn succesvol afgerond.' : ''),
             actions: actions
           });
         } else {
@@ -1715,7 +2457,7 @@ body.is-embed .college-logo {
             title: 'Contractvoorstel sluit niet aan op berekening en klantgesprek',
             text: ct.feedback,
             actions: [{
-              label: 'Hersteloptie: Vergelijk opnieuw met de tariefkaart en geverifieerde klantwensen',
+              label: 'Hersteloptie: Vergelijk opnieuw met tariefkaart en klantwensen',
               onClick: function() {
                 card.classList.remove('is-wrong');
                 window.AirportGameCore.renderFeedback(fbEl, null);
@@ -1740,21 +2482,21 @@ body.is-embed .college-logo {
     document.getElementById('ex1-tab-c1').addEventListener('click', function() { loadCase(1); });
 
     document.getElementById('ex1-svg-btn-l').addEventListener('click', function() {
-      state.measured.L = true; window.AirportGameCore.SoundFX.play('tap'); updateMeasureVisuals();
+      state.measured.L = true; window.AirportGameCore.SoundFX.play('tap'); updateMeasureVisuals(false);
     });
     document.getElementById('ex1-svg-btn-b').addEventListener('click', function() {
-      state.measured.B = true; window.AirportGameCore.SoundFX.play('tap'); updateMeasureVisuals();
+      state.measured.B = true; window.AirportGameCore.SoundFX.play('tap'); updateMeasureVisuals(false);
     });
     document.getElementById('ex1-svg-btn-h').addEventListener('click', function() {
-      state.measured.H = true; window.AirportGameCore.SoundFX.play('tap'); updateMeasureVisuals();
+      state.measured.H = true; window.AirportGameCore.SoundFX.play('tap'); updateMeasureVisuals(false);
     });
     document.getElementById('ex1-svg-btn-w').addEventListener('click', function() {
-      state.measured.W = true; window.AirportGameCore.SoundFX.play('tap'); updateMeasureVisuals();
+      state.measured.W = true; window.AirportGameCore.SoundFX.play('tap'); updateMeasureVisuals(true);
     });
     document.getElementById('ex1-btn-measure-all').addEventListener('click', function() {
       state.measured = { L: true, B: true, H: true, W: true };
       window.AirportGameCore.SoundFX.play('tap');
-      updateMeasureVisuals();
+      updateMeasureVisuals(true);
     });
     document.getElementById('ex1-btn-check-calc').addEventListener('click', checkStep1);
 
