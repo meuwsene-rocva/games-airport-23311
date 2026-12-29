@@ -7,7 +7,7 @@
   <meta name="description" content="Interactieve HTML-oefengame voor MBO College Airport, opleiding Air cargo specialist (25778, niveau 4), KD 23311 Luchtvracht: Vloerregie, Afwijkingen & Verbeteractie.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ED1A3B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='16' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
   <style>
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+
 
 :root {
   --font-sans: 'Figtree', Helvetica, Arial, sans-serif;
@@ -1426,31 +1426,32 @@ body.is-embed .college-logo {
     </div>
 
     <div class="brief-strip">
-      <p><strong>Werksituatie:</strong> Op de transfervloer van <em>SkyBridge Air Cargo</em> handel je twee vloerafwijkingen af en los je een terugkerend knelpunt op Rollerbaan B op.</p>
+      <p><strong>Werksituatie:</strong> Op de transfervloer van <em>SkyBridge Air Cargo</em> handel je drie verschillende vloerafwijkingen af en los je een terugkerend knelpunt op Rollerbaan B op.</p>
       <ol class="brief-steps">
-        <li><span class="step-dot">1</span> Signaleren &amp; direct stoppen naar Wachtvak</li>
-        <li><span class="step-dot">2</span> Melden aan bevoegde specialist, registreren &amp; opvolgen</li>
-        <li><span class="step-dot">3</span> Verbetermaatregelen op vloerplan plaatsen &amp; onderbouwen</li>
+        <li><span class="step-dot">1</span> Signaleer &amp; stop de baan richting Wachtvak</li>
+        <li><span class="step-dot">2</span> Kies de passende specialistmelding &amp; leg zending en afwijking zelf vast</li>
+        <li><span class="step-dot">3</span> Geef opvolging &amp; voer de vloerplanverbetering uit</li>
       </ol>
     </div>
 
     <div class="subtab-bar">
       <div class="subtab-group" role="group" aria-label="Onderdelen Oefening 4">
-        <button type="button" class="btn-secondary" id="ex4-tab-inc0">Afwijking 1: Doos K-14</button>
-        <button type="button" class="btn-ghost" id="ex4-tab-inc1">Afwijking 2: Kooi T-09</button>
+        <button type="button" class="btn-secondary" id="ex4-tab-inc0">Geval 1: Doos K-14</button>
+        <button type="button" class="btn-ghost" id="ex4-tab-inc1">Geval 2: Kooi T-09</button>
+        <button type="button" class="btn-ghost" id="ex4-tab-inc2">Geval 3 (nieuw): Pallet P-22</button>
         <button type="button" class="btn-ghost" id="ex4-tab-imp">Deel 2: Verbeteractie Vloerplan</button>
       </div>
-      <span id="ex4-phase-badge" class="kd-tag">Afwijking 1 actief</span>
+      <span id="ex4-phase-badge" class="kd-tag">Geval 1 actief</span>
     </div>
 
-    <!-- DEEL 1: Afwijking afhandelen met zichtbare schade/verbroken zegel op het SVG-collo -->
+    <!-- DEEL 1: Afwijking afhandelen met zichtbare schade/zegel/label, aannemelijke meldingen & zelf registreren -->
     <div id="ex4-incident-view">
       <div class="work-grid-2">
         <div>
           <div class="svg-stage" aria-label="Interactieve SVG transfervloer en rollerbaan">
             <svg viewBox="0 0 600 356" role="img" aria-labelledby="ex4-svg-title ex4-svg-desc">
               <title id="ex4-svg-title">Transfervloer Rollerbaan B en Wachtvak Controle</title>
-              <desc id="ex4-svg-desc">Klik op het afwijkende collo met zichtbare schade of verbroken controlezegel om te signaleren en druk op STOP OVERDRACHT.</desc>
+              <desc id="ex4-svg-desc">Klik op het afwijkende collo op de bewegende rollerbaan om te signaleren en druk op STOP OVERDRACHT om het naar het Wachtvak Controle te brengen.</desc>
               <defs>
                 <filter id="ex4-sh" x="-8%" y="-8%" width="118%" height="122%">
                   <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#36404D" flood-opacity="0.14"/>
@@ -1490,31 +1491,38 @@ body.is-embed .college-logo {
                 <text x="78" y="151" text-anchor="middle" fill="#13532D" font-size="9.8" font-weight="700">Intact ✓</text>
               </g>
 
-              <!-- Klikbaar Afwijkend Collo met ECHTE visuele schade (scheur) of verbroken zegel! -->
+              <!-- Klikbaar Afwijkend Collo met visuele indicatie per geval -->
               <g id="ex4-svg-anomaly" class="svg-slide-unit" role="button" tabindex="0" aria-label="Klik om afwijking op dit collo te signaleren" style="cursor:pointer;" filter="url(#ex4-sh)">
                 <rect id="ex4-anom-rect" x="206" y="101" width="160" height="72" rx="6" fill="#FCECE8" stroke="#B84227" stroke-width="2.5"/>
 
-                <!-- Visuele kartonscheur rechtsboven (alleen bij Afwijking 1: Doos K-14) -->
+                <!-- Geval 1: Visuele kartonscheur rechtsboven (Doos K-14) -->
                 <g id="ex4-dmg-tear">
                   <polygon points="340,101 366,101 366,127 355,119 349,125 344,113" fill="#785832" stroke="#6B1D0B" stroke-width="1.4"/>
                   <polyline points="334,104 342,113 338,119 348,125" fill="none" stroke="#B84227" stroke-width="2" stroke-linecap="round"/>
                   <line x1="354" y1="106" x2="362" y2="112" stroke="#F8FAFC" stroke-width="1.4"/>
                 </g>
 
-                <!-- Visueel kooiraster + verbroken/loshangend controlezegel (alleen bij Afwijking 2: Kooi T-09) -->
+                <!-- Geval 2: Visueel kooiraster + verbroken controlezegel (Kooi T-09) -->
                 <g id="ex4-dmg-seal" style="display:none;">
                   <line x1="224" y1="102" x2="224" y2="172" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.5"/>
                   <line x1="348" y1="102" x2="348" y2="172" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.5"/>
-                  <!-- Gebroken sluitstrip & loshangend oranje zegellabel -->
                   <path d="M352,112 L366,108 L374,122" fill="none" stroke="#B84227" stroke-width="2.6" stroke-linecap="round"/>
                   <path d="M368,126 L378,136" fill="none" stroke="#B84227" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 3"/>
                   <rect x="357" y="135" width="18" height="24" rx="3" fill="#F2B705" stroke="#6B1D0B" stroke-width="1.5" transform="rotate(14 366 147)"/>
                   <line x1="362" y1="145" x2="371" y2="147" stroke="#6B1D0B" stroke-width="1.5"/>
                 </g>
 
-                <text id="ex4-anom-t1" x="282" y="125" text-anchor="middle" fill="#6B1D0B" font-size="11.1" font-weight="800">Doos K-14 (Onderdelen)</text>
-                <text id="ex4-anom-t2" x="282" y="143" text-anchor="middle" fill="#6B1D0B" font-size="10.1" font-weight="700">Hoek opengescheurd!</text>
-                <text id="ex4-anom-t3" x="282" y="161" text-anchor="middle" fill="#1D5FA7" font-size="9.7" font-weight="800">[Klik: 1. Signaleer]</text>
+                <!-- Geval 3 (nieuw): Losgescheurd onleesbaar etiket + stuksverschil (Pallet P-22) -->
+                <g id="ex4-dmg-label" style="display:none;">
+                  <rect x="336" y="106" width="26" height="22" rx="3" fill="#FFF2D6" stroke="#C77700" stroke-width="1.6" transform="rotate(-11 349 117)"/>
+                  <line x1="341" y1="113" x2="357" y2="111" stroke="#7D4900" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <line x1="341" y1="119" x2="354" y2="118" stroke="#7D4900" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <text x="352" y="159" text-anchor="middle" fill="#6B1D0B" font-size="11" font-weight="800">5≠6</text>
+                </g>
+
+                <text id="ex4-anom-t1" x="278" y="125" text-anchor="middle" fill="#6B1D0B" font-size="11.1" font-weight="800">Doos K-14 (Onderdelen)</text>
+                <text id="ex4-anom-t2" x="278" y="143" text-anchor="middle" fill="#6B1D0B" font-size="10.1" font-weight="700">Hoek opengescheurd!</text>
+                <text id="ex4-anom-t3" x="278" y="161" text-anchor="middle" fill="#1D5FA7" font-size="9.7" font-weight="800">[Klik: 1. Signaleer]</text>
               </g>
 
               <!-- Industriële STOP-knop -->
@@ -1531,28 +1539,49 @@ body.is-embed .college-logo {
           <div id="ex4-fb-svg" class="feedback-box" hidden></div>
         </div>
 
-        <!-- Rechts: Situatiecontext + Gevarieerde radiokaarten -->
+        <!-- Rechts: Situatiecontext + 2 aannemelijke meldingen + zelf registreren + aannemelijke opvolging -->
         <div>
           <div id="ex4-scenario-box" class="instruction-box" style="background:#FFF9EB; border-color:#E0B567;"></div>
 
-          <div style="margin-bottom:10px; display:flex; flex-wrap:wrap; gap:6px;">
+          <div style="margin-bottom:8px; display:flex; flex-wrap:wrap; gap:6px;">
             <span id="ex4-chk-1" class="kd-tag">1. Signaleren: open</span>
             <span id="ex4-chk-2" class="kd-tag">2. Stoppen: open</span>
-            <span id="ex4-chk-345" class="kd-tag">3–5. Melden &amp; opvolgen: open</span>
+            <span id="ex4-chk-345" class="kd-tag">3–5. Melden &amp; registreren: open</span>
+          </div>
+
+          <details class="helper-drawer" id="ex4-hint-drawer">
+            <summary><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Optionele hint: Welke melding past bij welke afwijking?</summary>
+            <ul style="margin:6px 0 2px 18px; padding:0; display:flex; flex-direction:column; gap:3px;">
+              <li><strong>Fysieke schade aan omdoos/verpakking:</strong> meld bij de <em>kwaliteitsspecialist schade &amp; teamleider loods</em>.</li>
+              <li><strong>Verbroken controlezegel of ontbrekende overdrachtsbon:</strong> meld bij de <em>controlefunctionaris zegel- en ketenintegriteit</em>.</li>
+              <li><strong>Onleesbaar zendinglabel of verschil in colli-aantal:</strong> meld bij <em>Cargo-administratie / dossierbeheer</em>.</li>
+              <li><strong>Registratie:</strong> neem de exacte eenheidscode uit het collo over, kies de passende categorie en noteer kort de feitelijke afwijking en wachtvakstatus.</li>
+            </ul>
+          </details>
+
+          <div class="radio-group-block">
+            <p class="field-legend" style="margin-bottom:5px;">Stap 3: Kies de passende melding voor dit geval (2 aannemelijke opties):</p>
+            <div id="ex4-rg-spec" class="choice-list" role="radiogroup" aria-label="Stap 3: Passende specialistmelding kiezen"></div>
           </div>
 
           <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:5px;">Stap 3: Aan wie meld je deze afwijking?</p>
-            <div id="ex4-rg-spec" class="choice-list" role="radiogroup" aria-label="Stap 3: Bevoegde functionaris kiezen"></div>
+            <p class="field-legend" style="margin-bottom:6px;">Stap 4: Leg zending en afwijking zelf vast in het afwijkingsregister:</p>
+            <div class="form-row" style="margin-bottom:8px;">
+              <div class="field-group">
+                <label for="ex4-inp-unit">Zending- / eenheidscode</label>
+                <input type="text" id="ex4-inp-unit" maxlength="20" autocomplete="off" placeholder="Code van het collo (bijv. A-00)">
+              </div>
+              <div class="field-group">
+                <label for="ex4-inp-note">Feitelijke waarneming &amp; status</label>
+                <input type="text" id="ex4-inp-note" maxlength="120" autocomplete="off" placeholder="Kort: wat is afwijkend + wachtvak">
+              </div>
+            </div>
+            <p class="field-legend" style="margin-bottom:4px; font-size:0.83rem;">Categorie afwijking in het register:</p>
+            <div id="ex4-rg-cat" class="pill-selector" role="radiogroup" aria-label="Categorie afwijking kiezen"></div>
           </div>
 
           <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:5px;">Stap 4: Wat registreer je in het afwijkingsregister?</p>
-            <div id="ex4-rg-reg" class="choice-list" role="radiogroup" aria-label="Stap 4: Registratie kiezen"></div>
-          </div>
-
-          <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:5px;">Stap 5: Welke opvolging geef je aan vloer &amp; planning? (B1-K1-W2)</p>
+            <p class="field-legend" style="margin-bottom:5px;">Stap 5: Opvolging richting laadploeg &amp; transportplanning (B1-K1-W2):</p>
             <div id="ex4-rg-follow" class="choice-list" role="radiogroup" aria-label="Stap 5: Opvolging kiezen"></div>
           </div>
 
@@ -1629,10 +1658,10 @@ body.is-embed .college-logo {
     <details class="glossary-panel">
       <summary>Vaktermen &amp; werkafspraken bij Oefening 4 (klik om te openen)</summary>
       <div class="glossary-grid">
-        <div class="glossary-item"><strong>Vijfstap bij afwijkingen (B1-K2-W1)</strong>1. Signaleren → 2. Stoppen/isoleren → 3. Melden aan bevoegde specialist → 4. Feitelijk registreren → 5. Opvolging.</div>
+        <div class="glossary-item"><strong>Vijfstap bij afwijkingen (B1-K2-W1)</strong>1. Signaleren → 2. Stoppen/isoleren → 3. Melden aan de juiste specialist → 4. Feitelijk registreren → 5. Opvolging.</div>
         <div class="glossary-item"><strong>Wachtvak Controle</strong>Gemarkeerde zone buiten de doorgaande stroom waar een afwijkend collo wacht op beoordeling door een specialist.</div>
         <div class="glossary-item"><strong>Ketengevolgen overzien (KD p. 6 &amp; 10)</strong>Direct stoppen en melden voorkomt schade, uitval of vertraging bij vervolgschakels.</div>
-        <div class="glossary-item"><strong>Verbetervoorstel (B1-K2-W2)</strong>Haalbare werkplek- of procesaanpassing gebaseerd op gesignaleerde knelpunten en keteneffect.</div>
+        <div class="glossary-item"><strong>Verbetervoorstel (B1-K2-W2)</strong>Haalbare werkplek- of procesaanpassing gericht op de bronoorzaak van gesignaleerde knelpunten.</div>
       </div>
     </details>
   </div>
@@ -1908,62 +1937,92 @@ body.is-embed .college-logo {
 (function() {
   'use strict';
 
-  /* Gevarieerde optieposities (goede optie staat op index 1!) */
-  var IMP_OPTIONS = [
-    { val: 'WRONG-BLAME', text: 'Medewerkers strenger aanspreken zonder de rollerbaan of het overdrachtsmoment aan te passen' },
-    { val: 'OK-PROPOSAL', text: 'Geleiderail met stootdemper in bocht B + vaste 5-minutencheck op het ploegwisselbord verminderen transportschade en voorkomen vertraagde herstelrondes in de keten' },
-    { val: 'WRONG-SPEED', text: 'Snelheid van Rollerbaan B verdubbelen zodat beschadigde dozen sneller naar de uitrijsluis gaan' }
+  var REG_CATEGORIES = [
+    { val: 'CAT-DMG', text: 'Verpakkingsschade' },
+    { val: 'CAT-SEAL', text: 'Zegel / overdrachtsbon' },
+    { val: 'CAT-LBL', text: 'Label / tellingverschil' }
   ];
 
-  var INCIDENTS = [
-    {
+  /* Drie even serieuze, realistische voorstellen (geen flauwe afleiders) */
+  var IMP_OPTIONS = [
+    { val: 'WRONG-SYMPTOM', text: 'Een extra controleur plaatsen bij de uitrijsluis om beschadigde dozen en losse zegels vlak vóór vertrek alsnog uit de stroom te halen.' },
+    { val: 'OK-PROPOSAL', text: 'De geleiderail in bocht B voorkomt verpakkingsschade bij de bron, terwijl het vaste ploegwisselbord de 5-minutenoverdracht borgt en herstelvertraging voorkomt.' },
+    { val: 'WRONG-MANUAL', text: 'Rollerbaan B buiten gebruik stellen en alle gewone vracht voortaan handmatig per steekwagen langs de overdrachtszone vervoeren.' }
+  ];
+
+  var INCIDENTS = {
+    inc0: {
       id: 'inc0',
+      label: 'Geval 1',
+      dmgLayer: 'tear',
       boxT1: 'Doos K-14 (Onderdelen)',
       boxT2: 'Hoek opengescheurd!',
-      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Situatie 1 – Beschadigde omdoos op Rollerbaan B:</strong></p>' +
-        '<p style="margin:0; font-size:0.87rem;"><code>Doos K-14</code> (gewone machineonderdelen) heeft een zichtbare scheur rechtsboven in de bocht van Rollerbaan B. Een collega vraagt: <em>“Zal ik er snel tape omheen doen en hem meesturen?”</em></p>',
+      expectedCode: 'K-14',
+      expectedCat: 'CAT-DMG',
+      noteKeywords: ['scheur', 'schade', 'beschad', 'hoek', 'deuk', 'omdoos', 'open', 'wachtvak', 'bocht', 'k-14', 'k14'],
+      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Geval 1 – Verpakkingsschade op Rollerbaan B (Doos K-14):</strong></p>' +
+        '<p style="margin:0; font-size:0.87rem;"><code>Doos K-14</code> (gewone machineonderdelen) heeft een opengescheurde bovenhoek in de bocht van Rollerbaan B. Het controlezegel is niet van toepassing; het gaat om fysieke omdoosschade.</p>',
       specialists: [
-        { val: 'WRONG-SELF', text: 'Niemand melden; zelf dichtplakken en doorladen om tijd te winnen' },
-        { val: 'OK-SPEC', text: 'Bevoegde kwaliteitsspecialist / dienstdoend teamleider loods inschakelen' },
-        { val: 'WRONG-BILLING', text: 'Alleen achteraf volgende maand aan de facturatie doorgeven' }
+        { val: 'WRONG-SEAL', text: 'Melding aan de controlefunctionaris zegel- en ketenintegriteit voor onderzoek naar een verbroken sluitstrip en ontbrekende overdrachtsbon.' },
+        { val: 'OK-SPEC', text: 'Melding aan de kwaliteitsspecialist schade & teamleider loods voor beoordeling van de verpakkingsschade en een herverpakkingsbesluit.' }
       ],
-      registers: [
-        { val: 'OK-REG', text: 'Zendingnummer K-14, tijdstip, locatie (bocht Rollerbaan B), aard schade en status Wachtvak' },
-        { val: 'WRONG-NONE', text: 'Niets registreren zolang de klant nog niet heeft geklaagd' }
-      ],
+      specWrongHint: 'Let op de aard van de afwijking: bij Doos K-14 gaat het om fysieke verpakkingsschade aan een omdoos, niet om een verbroken controlezegel.',
       followups: [
-        { val: 'WRONG-LOAD', text: 'Collega opdracht geven de beschadigde doos toch op de uitgaande pallet te zetten' },
-        { val: 'OK-FOLLOW', text: 'Collega uitleggen dat beschadigde colli niet door mogen + transportplanning direct informeren' }
+        { val: 'WRONG-BATCH', text: 'De eenheid in het Wachtvak laten staan, eerst alle overige vluchtcolli uitrijden en pas aan het eind van de dienst gebundeld aan de planning melden.' },
+        { val: 'OK-FOLLOW', text: 'Laadploeg direct instrueren dat Doos K-14 in het Wachtvak geblokkeerd blijft tot vrijgave door de specialist, en de transportplanning direct bijwerken.' }
       ]
     },
-    {
+    inc1: {
       id: 'inc1',
+      label: 'Geval 2',
+      dmgLayer: 'seal',
       boxT1: 'Transportkooi T-09',
       boxT2: 'Controlezegel verbroken!',
-      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Situatie 2 – Verbroken sluitstrip &amp; ontbrekende bon (Kooi T-09):</strong></p>' +
-        '<p style="margin:0; font-size:0.87rem;">Bij het overdrachtsvlak staat <code>Transportkooi T-09</code> (fictieve oefenzending textiel) met een zichtbaar gebroken, loshangend controlezegel en zonder overdrachtsbon.</p>',
+      expectedCode: 'T-09',
+      expectedCat: 'CAT-SEAL',
+      noteKeywords: ['zegel', 'strip', 'sluit', 'verbroken', 'los', 'bon', 'overdracht', 'wachtvak', 'kooi', 't-09', 't09'],
+      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Geval 2 – Verbroken sluitstrip &amp; ontbrekende bon (Kooi T-09):</strong></p>' +
+        '<p style="margin:0; font-size:0.87rem;">Bij het overdrachtsvlak staat <code>Transportkooi T-09</code> (fictieve oefenzending textiel) met een zichtbaar gebroken controlezegel en zonder overdrachtsbon. De kooi zelf is onbeschadigd.</p>',
       specialists: [
-        { val: 'WRONG-OPEN', text: 'Zelf de kooi openmaken en zonder melding een nieuwe sluitstrip plaatsen' },
-        { val: 'WRONG-IGNORE', text: 'Zonder zegel en zonder bon vrijgeven aan de chauffeur' },
-        { val: 'OK-SPEC', text: 'Kooi gesloten laten en direct melden aan bevoegde controlespecialist en teamleider' }
+        { val: 'OK-SPEC', text: 'Melding aan de controlefunctionaris zegel- en ketenintegriteit met kopie aan de teamleider vanwege het verbroken controlezegel en de ontbrekende bon.' },
+        { val: 'WRONG-DMG', text: 'Melding aan de kwaliteitsspecialist schade & teamleider loods voor inspectie van fysieke verpakkingsschade en herverpakking van de inhoud.' }
       ],
-      registers: [
-        { val: 'WRONG-GUESS', text: 'Zelf een verzonnen zegelnummer op de vrachtbrief invullen' },
-        { val: 'OK-REG', text: 'Kooinummer T-09, tijdstip, verbroken zegel + ontbrekende bon en blokkadestatus vastleggen' }
-      ],
+      specWrongHint: 'In dit tweede geval is de kooi niet beschadigd, maar is het controlezegel verbroken en ontbreekt de bon — daarvoor is een andere functionaris bevoegd.',
       followups: [
-        { val: 'OK-FOLLOW', text: 'Laadploeg instrueren dat Kooi T-09 geblokkeerd blijft tot vrijgave door specialist + planning bijwerken' },
-        { val: 'WRONG-QUIET', text: 'Geen informatie doorgeven aan de volgende ploeg bij de dienstoverdracht' }
+        { val: 'OK-FOLLOW', text: 'Laadploeg direct instrueren dat Kooi T-09 gesloten en geblokkeerd blijft tot vrijgave door de controlefunctionaris, en de planning direct bijwerken.' },
+        { val: 'WRONG-BATCH', text: 'Kooi T-09 parkeren in het Wachtvak en de transportplanning pas na vertrek van de huidige vlucht informeren om de doorstroom niet op te houden.' }
+      ]
+    },
+    inc2: {
+      id: 'inc2',
+      label: 'Geval 3',
+      dmgLayer: 'label',
+      boxT1: 'Pallet P-22 (6→5 st.)',
+      boxT2: 'Label onleesbaar / verschil!',
+      expectedCode: 'P-22',
+      expectedCat: 'CAT-LBL',
+      noteKeywords: ['label', 'etiket', 'onleesbaar', 'telling', 'stuks', 'aantal', 'verschil', '5', '6', 'wachtvak', 'p-22', 'p22'],
+      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Geval 3 (nieuwe casus) – Onleesbaar label &amp; stuksverschil (Pallet P-22):</strong></p>' +
+        '<p style="margin:0; font-size:0.87rem;">Op <code>Pallet P-22</code> (gewone kantoorartikelen) is het verzendetiket gedeeltelijk weggescheurd en staan 5 in plaats van 6 dozen volgens de laadlijst. Zegel en dozen zijn intact.</p>',
+      specialists: [
+        { val: 'WRONG-SEAL', text: 'Melding aan de controlefunctionaris zegel- en ketenintegriteit voor onderzoek naar een verbroken sluitstrip op een afgesloten transportkooi.' },
+        { val: 'OK-SPEC', text: 'Melding aan de afdeling Cargo-administratie / dossierbeheer met kopie aan de teamleider voor verificatie van het stuksaantal en een nieuw geverifieerd label.' }
+      ],
+      specWrongHint: 'Bij Pallet P-22 zijn zegel en verpakking intact, maar ontbreken een leesbaar label en 1 doos ten opzichte van de laadlijst — dit hoort bij dossierbeheer/administratie.',
+      followups: [
+        { val: 'WRONG-BATCH', text: 'Pallet P-22 met een handgeschreven briefje alvast richting de laadvloer sturen en de administratie na afloop van de shift om bevestiging vragen.' },
+        { val: 'OK-FOLLOW', text: 'Laadploeg instrueren dat Pallet P-22 in het Wachtvak blijft wachten op het geverifieerde label en stukstelling, en de planning direct bijwerken.' }
       ]
     }
-  ];
+  };
 
   var state = {
     mode: 'inc0',
     errors: 0,
     incProgress: {
-      inc0: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' },
-      inc1: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' }
+      inc0: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' },
+      inc1: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' },
+      inc2: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' }
     },
     impInstalled: { rail: false, board: false },
     impProposal: '',
@@ -1979,26 +2038,33 @@ body.is-embed .college-logo {
     if (!isActiveModule()) return;
     var doneParts = (state.incProgress.inc0.done ? 1 : 0) +
                     (state.incProgress.inc1.done ? 1 : 0) +
+                    (state.incProgress.inc2.done ? 1 : 0) +
                     (state.impDone ? 1 : 0);
     window.AirportGameCore.updateHeaderStats({
-      progressPct: Math.round((doneParts / 3) * 100),
-      progressLabel: doneParts === 3 ? '3/3 ✓' : (doneParts + '/3 delen'),
+      progressPct: Math.round((doneParts / 4) * 100),
+      progressLabel: doneParts === 4 ? '4/4 ✓' : (doneParts + '/4 delen'),
       errors: state.errors
     });
   }
 
-  function renderIncidentRadios() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+  function getActiveInc() {
+    return INCIDENTS[state.mode] || INCIDENTS.inc0;
+  }
+
+  function renderIncidentControls() {
+    var inc = getActiveInc();
     var prog = state.incProgress[inc.id];
     window.AirportGameCore.renderRadioGroup('ex4-rg-spec', inc.specialists, prog.spec, function(v) {
-      prog.spec = v; renderIncidentRadios();
+      prog.spec = v; renderIncidentControls();
     });
-    window.AirportGameCore.renderRadioGroup('ex4-rg-reg', inc.registers, prog.reg, function(v) {
-      prog.reg = v; renderIncidentRadios();
+    window.AirportGameCore.renderPillSelector('ex4-rg-cat', REG_CATEGORIES, prog.cat, function(v) {
+      prog.cat = v; renderIncidentControls();
     });
     window.AirportGameCore.renderRadioGroup('ex4-rg-follow', inc.followups, prog.follow, function(v) {
-      prog.follow = v; renderIncidentRadios();
+      prog.follow = v; renderIncidentControls();
     });
+    document.getElementById('ex4-inp-unit').value = prog.unit;
+    document.getElementById('ex4-inp-note').value = prog.note;
   }
 
   function renderImpRadios() {
@@ -2008,14 +2074,14 @@ body.is-embed .college-logo {
   }
 
   function updateIncidentVisuals() {
-    var isInc1 = (state.mode === 'inc1');
-    var inc = INCIDENTS[isInc1 ? 1 : 0];
+    var inc = getActiveInc();
     var prog = state.incProgress[inc.id];
 
     document.getElementById('ex4-anom-t1').textContent = inc.boxT1;
     document.getElementById('ex4-anom-t2').textContent = inc.boxT2;
-    document.getElementById('ex4-dmg-tear').style.display = isInc1 ? 'none' : '';
-    document.getElementById('ex4-dmg-seal').style.display = isInc1 ? '' : 'none';
+    document.getElementById('ex4-dmg-tear').style.display = inc.dmgLayer === 'tear' ? '' : 'none';
+    document.getElementById('ex4-dmg-seal').style.display = inc.dmgLayer === 'seal' ? '' : 'none';
+    document.getElementById('ex4-dmg-label').style.display = inc.dmgLayer === 'label' ? '' : 'none';
 
     var anomG = document.getElementById('ex4-svg-anomaly');
     var anomRect = document.getElementById('ex4-anom-rect');
@@ -2054,14 +2120,15 @@ body.is-embed .college-logo {
 
     document.getElementById('ex4-chk-1').textContent = '1. Signaleren: ' + (prog.signaled ? '✓' : 'open');
     document.getElementById('ex4-chk-2').textContent = '2. Stoppen: ' + (prog.stopped ? '✓' : 'open');
-    document.getElementById('ex4-chk-345').textContent = '3–5. Melden & opvolgen: ' + (prog.done ? '✓' : 'open');
+    document.getElementById('ex4-chk-345').textContent = '3–5. Melden & registreren: ' + (prog.done ? '✓' : 'open');
   }
 
   function switchTab(mode) {
     state.mode = mode;
-    document.getElementById('ex4-tab-inc0').className = mode === 'inc0' ? 'btn-secondary' : 'btn-ghost';
-    document.getElementById('ex4-tab-inc1').className = mode === 'inc1' ? 'btn-secondary' : 'btn-ghost';
-    document.getElementById('ex4-tab-imp').className = mode === 'imp' ? 'btn-secondary' : 'btn-ghost';
+    ['inc0', 'inc1', 'inc2', 'imp'].forEach(function(k) {
+      var btn = document.getElementById('ex4-tab-' + k);
+      if (btn) btn.className = (mode === k) ? 'btn-secondary' : 'btn-ghost';
+    });
 
     if (mode === 'imp') {
       document.getElementById('ex4-incident-view').hidden = true;
@@ -2072,32 +2139,32 @@ body.is-embed .college-logo {
     } else {
       document.getElementById('ex4-incident-view').hidden = false;
       document.getElementById('ex4-improve-view').hidden = true;
-      var inc = INCIDENTS[mode === 'inc1' ? 1 : 0];
+      var inc = getActiveInc();
       document.getElementById('ex4-phase-badge').textContent =
-        (mode === 'inc0' ? 'Afwijking 1' : 'Afwijking 2') + (state.incProgress[inc.id].done ? ' (Voltooid ✓)' : ' actief');
+        inc.label + (state.incProgress[inc.id].done ? ' (Voltooid ✓)' : ' actief');
       document.getElementById('ex4-scenario-box').innerHTML = inc.contextHtml;
       window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), null);
       window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-inc'), null);
-      renderIncidentRadios();
+      renderIncidentControls();
       updateIncidentVisuals();
     }
     syncHeader();
   }
 
   function onSignalClick() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+    var inc = getActiveInc();
     state.incProgress[inc.id].signaled = true;
     window.AirportGameCore.SoundFX.play('ok');
     updateIncidentVisuals();
     window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), {
       kind: 'info',
       title: 'Stap 1 uitgevoerd: Afwijking gesignaleerd',
-      text: 'Druk nu in de SVG-werkplek op “STOP OVERDRACHT” zodat de rollerbaan stilvalt en het collo naar het Wachtvak Controle glijdt.'
+      text: 'Druk nu in de SVG-werkplek op “STOP OVERDRACHT” zodat de rollerbaan stilvalt en de eenheid naar het Wachtvak Controle glijdt.'
     });
   }
 
   function onStopClick() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+    var inc = getActiveInc();
     var prog = state.incProgress[inc.id];
     prog.signaled = true;
     prog.stopped = true;
@@ -2105,77 +2172,127 @@ body.is-embed .college-logo {
     updateIncidentVisuals();
     window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), {
       kind: 'ok',
-      title: 'Stap 1 & 2 uitgevoerd: Rollerbaan gestopt en collo geïsoleerd',
-      text: inc.boxT1 + ' staat veilig in het Wachtvak Controle. Rond nu rechts Stap 3 (melden), Stap 4 (registreren) en Stap 5 (opvolging) af.'
+      title: 'Stap 1 & 2 uitgevoerd: Rollerbaan gestopt en eenheid geïsoleerd',
+      text: inc.boxT1 + ' staat veilig in het Wachtvak Controle. Kies nu rechts de juiste specialistmelding, leg zending en afwijking zelf vast en bepaal de opvolging.'
     });
   }
 
+  function normCode(str) {
+    return String(str || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+
+  function noteIsValid(noteStr, keywords) {
+    var clean = String(noteStr || '').trim().toLowerCase();
+    if (clean.length < 8) return false;
+    return keywords.some(function(kw) { return clean.indexOf(kw) !== -1; });
+  }
+
   function submitIncident() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+    var inc = getActiveInc();
     var prog = state.incProgress[inc.id];
+    prog.unit = document.getElementById('ex4-inp-unit').value;
+    prog.note = document.getElementById('ex4-inp-note').value;
     var fbEl = document.getElementById('ex4-fb-inc');
 
+    /* 1 & 2: Zichtbaar gevolg als papierwerk wordt ingevuld zonder de baan te stoppen */
     if (!prog.signaled || !prog.stopped) {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Zending rolt nog op de actieve baan!',
-        text: 'Gevolg: als je eerst papierwerk kiest zonder het proces te stoppen, rolt de afwijkende zending door naar de uitrijsluis.',
+        title: 'Zending rolt nog op de actieve rollerbaan!',
+        text: 'Gevolg: zolang de baan blijft draaien rolt ' + inc.boxT1 + ' tijdens jouw administratie door naar de uitrijsluis. Signaleer het collo en druk eerst op STOP OVERDRACHT.',
         actions: [{
-          label: 'Hersteloptie: Signaleer en STOP de rollerbaan nu direct',
+          label: 'Hersteloptie: Focus op STOP OVERDRACHT op de vloer',
           onClick: function() {
-            onStopClick();
-            window.AirportGameCore.renderFeedback(fbEl, null);
+            var sbtn = document.getElementById('ex4-svg-stopbtn');
+            if (sbtn) sbtn.focus();
           }
         }]
       });
       return;
     }
 
+    /* 3: Passende specialistmelding uit twee aannemelijke opties */
     if (prog.spec !== 'OK-SPEC') {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Onjuiste keuze bij Stap 3 (Melden aan bevoegde specialist)',
-        text: 'Gevolg: zelf sleutelen aan een beschadigde verpakking of verbroken zegel (of niet melden) brengt de keten in gevaar. Schakel altijd de bevoegde specialist en teamleider in.',
+        title: 'Andere specialistmelding nodig voor dit geval (Stap 3)',
+        text: 'Gevolg: de melding belandt bij de verkeerde functionaris waardoor de beoordeling vertraging oploopt. ' + inc.specWrongHint,
         actions: [{
-          label: 'Hersteloptie: Bekijk opties bij Stap 3 opnieuw',
+          label: 'Hersteloptie: Herzie je melding bij Stap 3',
           onClick: function() { var el = document.getElementById('ex4-rg-spec-opt-0'); if (el) el.focus(); }
         }]
       });
       return;
     }
 
-    if (prog.reg !== 'OK-REG') {
+    /* 4A: Zelf de zending-/eenheidscode vastleggen */
+    if (normCode(prog.unit) !== normCode(inc.expectedCode)) {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Onvolledige registratie bij Stap 4',
-        text: 'Gevolg: zonder feitelijke registratie van nummer, tijdstip, aard van de afwijking en wachtvakstatus ontbreekt dossiervorming.',
+        title: 'Zending- / eenheidscode ontbreekt of wijkt af (Stap 4)',
+        text: 'Gevolg: zonder de exacte eenheidscode uit de loods kan de specialist het juiste collo in het Wachtvak niet terugvinden. Lees de code af van de eenheid op de werkplek.',
         actions: [{
-          label: 'Hersteloptie: Bekijk opties bij Stap 4 opnieuw',
-          onClick: function() { var el = document.getElementById('ex4-rg-reg-opt-0'); if (el) el.focus(); }
+          label: 'Hersteloptie: Corrigeer de eenheidscode',
+          onClick: function() { document.getElementById('ex4-inp-unit').focus(); }
         }]
       });
       return;
     }
 
+    /* 4B: Categorie afwijking */
+    if (prog.cat !== inc.expectedCat) {
+      state.errors += 1;
+      window.AirportGameCore.SoundFX.play('err');
+      syncHeader();
+      window.AirportGameCore.renderFeedback(fbEl, {
+        kind: 'err',
+        title: 'Gekozen afwijkingscategorie past niet bij deze waarneming (Stap 4)',
+        text: 'Gevolg: door een verkeerde categorie in het register wordt de afwijking verkeerd gerouteerd en vertekent de knelpuntanalyse.',
+        actions: [{
+          label: 'Hersteloptie: Kies de juiste categorie in Stap 4',
+          onClick: function() { var el = document.getElementById('ex4-rg-cat-pill-0'); if (el) el.focus(); }
+        }]
+      });
+      return;
+    }
+
+    /* 4C: Zelf feitelijke waarneming noteren */
+    if (!noteIsValid(prog.note, inc.noteKeywords)) {
+      state.errors += 1;
+      window.AirportGameCore.SoundFX.play('err');
+      syncHeader();
+      window.AirportGameCore.renderFeedback(fbEl, {
+        kind: 'err',
+        title: 'Feitelijke notitie in het register is nog te summier (Stap 4)',
+        text: 'Gevolg: de specialist en volgende ploeg kunnen niet opmaken wat er precies aan de hand is. Noteer kort de geconstateerde afwijking en dat de eenheid in het Wachtvak staat.',
+        actions: [{
+          label: 'Hersteloptie: Vul de feitelijke notitie aan',
+          onClick: function() { document.getElementById('ex4-inp-note').focus(); }
+        }]
+      });
+      return;
+    }
+
+    /* 5: Opvolging richting vloer & planning */
     if (prog.follow !== 'OK-FOLLOW') {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Opvolging richting vloer en planning (B1-K1-W2) ontbreekt',
-        text: 'Gevolg: laadploeg en planning weten niet dat de zending geblokkeerd staat. Geef heldere instructie aan het team en informeer de planning.',
+        title: 'Uitgestelde opvolging verstoort de keten (Stap 5 · B1-K1-W2)',
+        text: 'Gevolg: als je pas aan het eind van de dienst meldt of de eenheid zonder vrijgave laat doorlopen, raakt de vluchtplanning ontregeld en weet de laadploeg niet dat het collo geblokkeerd is.',
         actions: [{
-          label: 'Hersteloptie: Bekijk opties bij Stap 5 opnieuw',
+          label: 'Hersteloptie: Herzie je opvolging bij Stap 5',
           onClick: function() { var el = document.getElementById('ex4-rg-follow-opt-0'); if (el) el.focus(); }
         }]
       });
@@ -2184,30 +2301,24 @@ body.is-embed .college-logo {
 
     prog.done = true;
     updateIncidentVisuals();
-    var allThree = state.incProgress.inc0.done && state.incProgress.inc1.done && state.impDone;
-    if (allThree) window.AirportGameCore.notifyExerciseDone(4);
-    window.AirportGameCore.SoundFX.play(allThree ? 'done' : 'ok');
+    var allDone = state.incProgress.inc0.done && state.incProgress.inc1.done && state.incProgress.inc2.done && state.impDone;
+    if (allDone) window.AirportGameCore.notifyExerciseDone(4);
+    window.AirportGameCore.SoundFX.play(allDone ? 'done' : 'ok');
     syncHeader();
 
     var nextActions = [];
     if (!state.incProgress.inc1.done && state.mode === 'inc0') {
-      nextActions.push({
-        label: 'Ga door naar Afwijking 2 →',
-        className: 'btn-primary',
-        onClick: function() { switchTab('inc1'); }
-      });
+      nextActions.push({ label: 'Ga door naar Geval 2 (Kooi T-09) →', className: 'btn-primary', onClick: function() { switchTab('inc1'); } });
+    } else if (!state.incProgress.inc2.done && state.mode !== 'inc2') {
+      nextActions.push({ label: 'Ga door naar Geval 3 (Pallet P-22) →', className: 'btn-primary', onClick: function() { switchTab('inc2'); } });
     } else if (!state.impDone) {
-      nextActions.push({
-        label: 'Ga naar Deel 2: Verbeteractie op Vloerplan →',
-        className: 'btn-primary',
-        onClick: function() { switchTab('imp'); }
-      });
+      nextActions.push({ label: 'Ga naar Deel 2: Verbeteractie op Vloerplan →', className: 'btn-primary', onClick: function() { switchTab('imp'); } });
     }
 
     window.AirportGameCore.renderFeedback(fbEl, {
       kind: 'ok',
-      title: 'Afwijking professioneel afgehandeld (B1-K1-W2 & B1-K2-W1)',
-      text: 'Je hebt gesignaleerd, de rollerbaan veilig gestopt, de bevoegde specialist ingeschakeld, feitelijk geregistreerd en het team helder aangestuurd.',
+      title: inc.label + ' professioneel afgehandeld (B1-K1-W2 & B1-K2-W1)',
+      text: 'Je hebt de baan op tijd gestopt, de juiste specialistmelding gekozen, eenheid ' + inc.expectedCode + ' en de afwijking feitelijk geregistreerd en direct opgevolgd richting ploeg en planning.',
       actions: nextActions
     });
   }
@@ -2252,12 +2363,10 @@ body.is-embed .college-logo {
         title: 'Plaats eerst beide verbetermaatregelen op het SVG-vloerplan',
         text: 'Klik links op zowel Knelpunt 1 (haakse bocht) als Knelpunt 2 (overdrachtszone) zodat je voorstel concreet zichtbaar is.',
         actions: [{
-          label: 'Hersteloptie: Plaats beide maatregelen op het vloerplan',
+          label: 'Hersteloptie: Focus op het SVG-vloerplan',
           onClick: function() {
-            state.impInstalled.rail = true;
-            state.impInstalled.board = true;
-            updateImproveVisuals();
-            window.AirportGameCore.renderFeedback(fbEl, null);
+            var hs = !state.impInstalled.rail ? document.getElementById('ex4-hotspot-rail') : document.getElementById('ex4-hotspot-board');
+            if (hs) hs.focus();
           }
         }]
       });
@@ -2268,10 +2377,13 @@ body.is-embed .college-logo {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
+      var reason = state.impProposal === 'WRONG-SYMPTOM'
+        ? 'Een extra controleur aan het einde van de keten pakt de oorzaak in bocht B en de ploegwissel niet aan (symptoombestrijding).'
+        : 'De rollerbaan volledig stilleggen en handmatig dragen is bedrijfseconomisch en arbo-technisch niet haalbaar bij luchtvracht.';
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Onderbouwing sluit nog niet aan bij een realistisch verbetervoorstel (B1-K2-W2)',
-        text: 'Gevolg: zonder concrete koppeling tussen oorzaak, fysieke maatregel en keteneffect overtuigt het voorstel niet in het teamoverleg.',
+        title: 'Onderbouwing pakt de bronoorzaak nog niet haalbaar aan (B1-K2-W2)',
+        text: reason + ' Koppel je geplaatste vloeraanpassingen concreet aan schadevoorkoming en ketendoorlooptijd.',
         actions: [{
           label: 'Hersteloptie: Bekijk de onderbouwingsopties opnieuw',
           onClick: function() { var el = document.getElementById('ex4-rg-imp-opt-0'); if (el) el.focus(); }
@@ -2281,22 +2393,20 @@ body.is-embed .college-logo {
     }
 
     state.impDone = true;
-    var allThree = state.incProgress.inc0.done && state.incProgress.inc1.done && state.impDone;
-    if (allThree) window.AirportGameCore.notifyExerciseDone(4);
-    window.AirportGameCore.SoundFX.play(allThree ? 'done' : 'ok');
+    var allDone = state.incProgress.inc0.done && state.incProgress.inc1.done && state.incProgress.inc2.done && state.impDone;
+    if (allDone) window.AirportGameCore.notifyExerciseDone(4);
+    window.AirportGameCore.SoundFX.play(allDone ? 'done' : 'ok');
     document.getElementById('ex4-phase-badge').textContent = 'Deel 2 voltooid ✓';
     syncHeader();
 
     var acts = [];
-    if (!state.incProgress.inc0.done) {
-      acts.push({ label: 'Rond ook Afwijking 1 nog af →', className: 'btn-primary', onClick: function() { switchTab('inc0'); } });
-    } else if (!state.incProgress.inc1.done) {
-      acts.push({ label: 'Rond ook Afwijking 2 nog af →', className: 'btn-primary', onClick: function() { switchTab('inc1'); } });
-    }
+    if (!state.incProgress.inc0.done) acts.push({ label: 'Rond ook Geval 1 (K-14) af →', className: 'btn-primary', onClick: function() { switchTab('inc0'); } });
+    else if (!state.incProgress.inc1.done) acts.push({ label: 'Rond ook Geval 2 (T-09) af →', className: 'btn-primary', onClick: function() { switchTab('inc1'); } });
+    else if (!state.incProgress.inc2.done) acts.push({ label: 'Rond ook Geval 3 (P-22) af →', className: 'btn-primary', onClick: function() { switchTab('inc2'); } });
 
     window.AirportGameCore.renderFeedback(fbEl, {
       kind: 'ok',
-      title: allThree ? 'Oefening 4 volledig afgerond!' : 'Verbetervoorstel goedgekeurd door teamleider (B1-K2-W2)!',
+      title: allDone ? 'Oefening 4 volledig afgerond!' : 'Verbetervoorstel goedgekeurd door teamleider (B1-K2-W2)!',
       text: 'Je hebt op basis van de knelpuntanalyse concrete aanpassingen op het vloerplan ingericht én het keteneffect helder onderbouwd.',
       actions: acts
     });
@@ -2305,12 +2415,15 @@ body.is-embed .college-logo {
   function resetEx4() {
     state.errors = 0;
     state.incProgress = {
-      inc0: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' },
-      inc1: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' }
+      inc0: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' },
+      inc1: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' },
+      inc2: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' }
     };
     state.impInstalled = { rail: false, board: false };
     state.impProposal = '';
     state.impDone = false;
+    var hd = document.getElementById('ex4-hint-drawer');
+    if (hd) hd.open = false;
     window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-imp'), null);
     switchTab('inc0');
   }
@@ -2319,7 +2432,15 @@ body.is-embed .college-logo {
     if (!document.getElementById('module-ex4')) return;
     document.getElementById('ex4-tab-inc0').addEventListener('click', function() { switchTab('inc0'); });
     document.getElementById('ex4-tab-inc1').addEventListener('click', function() { switchTab('inc1'); });
+    document.getElementById('ex4-tab-inc2').addEventListener('click', function() { switchTab('inc2'); });
     document.getElementById('ex4-tab-imp').addEventListener('click', function() { switchTab('imp'); });
+
+    document.getElementById('ex4-inp-unit').addEventListener('input', function(ev) {
+      state.incProgress[getActiveInc().id].unit = ev.target.value;
+    });
+    document.getElementById('ex4-inp-note').addEventListener('input', function(ev) {
+      state.incProgress[getActiveInc().id].note = ev.target.value;
+    });
 
     document.getElementById('ex4-svg-anomaly').addEventListener('click', onSignalClick);
     document.getElementById('ex4-svg-stopbtn').addEventListener('click', onStopClick);

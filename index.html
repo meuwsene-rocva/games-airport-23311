@@ -7,7 +7,7 @@
   <meta name="description" content="Keuzemenu en serie van vijf interactieve HTML-onderwijsgames voor MBO College Airport: Air cargo specialist (Crebo 25778, mbo-niveau 4, KD 23311 Luchtvracht).">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ED1A3B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='16' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
   <style>
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+
 
 :root {
   --font-sans: 'Figtree', Helvetica, Arial, sans-serif;
@@ -1503,7 +1503,7 @@ body.is-embed .college-logo {
                 <p style="margin:0; font-size:0.78rem; font-weight:700; color:var(--text-muted);">B1-K1-W2 (KD p. 8) · B1-K2-W1 & W2 (KD p. 10)</p>
               </div>
             </div>
-            <p style="margin:10px 0 0 0; font-size:0.89rem; color:var(--text-main);">Oefen bij twee vloerafwijkingen het signaleren, stoppen op de rollerbaan, melden aan een bevoegde specialist, registreren en opvolgen. Plaats daarna twee concrete verbeteringen op het vloerplan.</p>
+            <p style="margin:10px 0 0 0; font-size:0.89rem; color:var(--text-main);">Oefen bij drie vloerafwijkingen het signaleren, stoppen op de rollerbaan, kiezen van de juiste specialistmelding, zelf registreren en opvolgen. Plaats daarna twee concrete verbeteringen op het vloerplan.</p>
           </div>
           <div class="menu-card-footer">
             <button type="button" class="btn-primary" id="menu-open-ex4" data-open-ex="4">Start oefening 4</button>
@@ -2162,31 +2162,32 @@ body.is-embed .college-logo {
     </div>
 
     <div class="brief-strip">
-      <p><strong>Werksituatie:</strong> Op de transfervloer van <em>SkyBridge Air Cargo</em> handel je twee vloerafwijkingen af en los je een terugkerend knelpunt op Rollerbaan B op.</p>
+      <p><strong>Werksituatie:</strong> Op de transfervloer van <em>SkyBridge Air Cargo</em> handel je drie verschillende vloerafwijkingen af en los je een terugkerend knelpunt op Rollerbaan B op.</p>
       <ol class="brief-steps">
-        <li><span class="step-dot">1</span> Signaleren &amp; direct stoppen naar Wachtvak</li>
-        <li><span class="step-dot">2</span> Melden aan bevoegde specialist, registreren &amp; opvolgen</li>
-        <li><span class="step-dot">3</span> Verbetermaatregelen op vloerplan plaatsen &amp; onderbouwen</li>
+        <li><span class="step-dot">1</span> Signaleer &amp; stop de baan richting Wachtvak</li>
+        <li><span class="step-dot">2</span> Kies de passende specialistmelding &amp; leg zending en afwijking zelf vast</li>
+        <li><span class="step-dot">3</span> Geef opvolging &amp; voer de vloerplanverbetering uit</li>
       </ol>
     </div>
 
     <div class="subtab-bar">
       <div class="subtab-group" role="group" aria-label="Onderdelen Oefening 4">
-        <button type="button" class="btn-secondary" id="ex4-tab-inc0">Afwijking 1: Doos K-14</button>
-        <button type="button" class="btn-ghost" id="ex4-tab-inc1">Afwijking 2: Kooi T-09</button>
+        <button type="button" class="btn-secondary" id="ex4-tab-inc0">Geval 1: Doos K-14</button>
+        <button type="button" class="btn-ghost" id="ex4-tab-inc1">Geval 2: Kooi T-09</button>
+        <button type="button" class="btn-ghost" id="ex4-tab-inc2">Geval 3 (nieuw): Pallet P-22</button>
         <button type="button" class="btn-ghost" id="ex4-tab-imp">Deel 2: Verbeteractie Vloerplan</button>
       </div>
-      <span id="ex4-phase-badge" class="kd-tag">Afwijking 1 actief</span>
+      <span id="ex4-phase-badge" class="kd-tag">Geval 1 actief</span>
     </div>
 
-    <!-- DEEL 1: Afwijking afhandelen met zichtbare schade/verbroken zegel op het SVG-collo -->
+    <!-- DEEL 1: Afwijking afhandelen met zichtbare schade/zegel/label, aannemelijke meldingen & zelf registreren -->
     <div id="ex4-incident-view">
       <div class="work-grid-2">
         <div>
           <div class="svg-stage" aria-label="Interactieve SVG transfervloer en rollerbaan">
             <svg viewBox="0 0 600 356" role="img" aria-labelledby="ex4-svg-title ex4-svg-desc">
               <title id="ex4-svg-title">Transfervloer Rollerbaan B en Wachtvak Controle</title>
-              <desc id="ex4-svg-desc">Klik op het afwijkende collo met zichtbare schade of verbroken controlezegel om te signaleren en druk op STOP OVERDRACHT.</desc>
+              <desc id="ex4-svg-desc">Klik op het afwijkende collo op de bewegende rollerbaan om te signaleren en druk op STOP OVERDRACHT om het naar het Wachtvak Controle te brengen.</desc>
               <defs>
                 <filter id="ex4-sh" x="-8%" y="-8%" width="118%" height="122%">
                   <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#36404D" flood-opacity="0.14"/>
@@ -2226,31 +2227,38 @@ body.is-embed .college-logo {
                 <text x="78" y="151" text-anchor="middle" fill="#13532D" font-size="9.8" font-weight="700">Intact ✓</text>
               </g>
 
-              <!-- Klikbaar Afwijkend Collo met ECHTE visuele schade (scheur) of verbroken zegel! -->
+              <!-- Klikbaar Afwijkend Collo met visuele indicatie per geval -->
               <g id="ex4-svg-anomaly" class="svg-slide-unit" role="button" tabindex="0" aria-label="Klik om afwijking op dit collo te signaleren" style="cursor:pointer;" filter="url(#ex4-sh)">
                 <rect id="ex4-anom-rect" x="206" y="101" width="160" height="72" rx="6" fill="#FCECE8" stroke="#B84227" stroke-width="2.5"/>
 
-                <!-- Visuele kartonscheur rechtsboven (alleen bij Afwijking 1: Doos K-14) -->
+                <!-- Geval 1: Visuele kartonscheur rechtsboven (Doos K-14) -->
                 <g id="ex4-dmg-tear">
                   <polygon points="340,101 366,101 366,127 355,119 349,125 344,113" fill="#785832" stroke="#6B1D0B" stroke-width="1.4"/>
                   <polyline points="334,104 342,113 338,119 348,125" fill="none" stroke="#B84227" stroke-width="2" stroke-linecap="round"/>
                   <line x1="354" y1="106" x2="362" y2="112" stroke="#F8FAFC" stroke-width="1.4"/>
                 </g>
 
-                <!-- Visueel kooiraster + verbroken/loshangend controlezegel (alleen bij Afwijking 2: Kooi T-09) -->
+                <!-- Geval 2: Visueel kooiraster + verbroken controlezegel (Kooi T-09) -->
                 <g id="ex4-dmg-seal" style="display:none;">
                   <line x1="224" y1="102" x2="224" y2="172" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.5"/>
                   <line x1="348" y1="102" x2="348" y2="172" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.5"/>
-                  <!-- Gebroken sluitstrip & loshangend oranje zegellabel -->
                   <path d="M352,112 L366,108 L374,122" fill="none" stroke="#B84227" stroke-width="2.6" stroke-linecap="round"/>
                   <path d="M368,126 L378,136" fill="none" stroke="#B84227" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 3"/>
                   <rect x="357" y="135" width="18" height="24" rx="3" fill="#F2B705" stroke="#6B1D0B" stroke-width="1.5" transform="rotate(14 366 147)"/>
                   <line x1="362" y1="145" x2="371" y2="147" stroke="#6B1D0B" stroke-width="1.5"/>
                 </g>
 
-                <text id="ex4-anom-t1" x="282" y="125" text-anchor="middle" fill="#6B1D0B" font-size="11.1" font-weight="800">Doos K-14 (Onderdelen)</text>
-                <text id="ex4-anom-t2" x="282" y="143" text-anchor="middle" fill="#6B1D0B" font-size="10.1" font-weight="700">Hoek opengescheurd!</text>
-                <text id="ex4-anom-t3" x="282" y="161" text-anchor="middle" fill="#1D5FA7" font-size="9.7" font-weight="800">[Klik: 1. Signaleer]</text>
+                <!-- Geval 3 (nieuw): Losgescheurd onleesbaar etiket + stuksverschil (Pallet P-22) -->
+                <g id="ex4-dmg-label" style="display:none;">
+                  <rect x="336" y="106" width="26" height="22" rx="3" fill="#FFF2D6" stroke="#C77700" stroke-width="1.6" transform="rotate(-11 349 117)"/>
+                  <line x1="341" y1="113" x2="357" y2="111" stroke="#7D4900" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <line x1="341" y1="119" x2="354" y2="118" stroke="#7D4900" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <text x="352" y="159" text-anchor="middle" fill="#6B1D0B" font-size="11" font-weight="800">5≠6</text>
+                </g>
+
+                <text id="ex4-anom-t1" x="278" y="125" text-anchor="middle" fill="#6B1D0B" font-size="11.1" font-weight="800">Doos K-14 (Onderdelen)</text>
+                <text id="ex4-anom-t2" x="278" y="143" text-anchor="middle" fill="#6B1D0B" font-size="10.1" font-weight="700">Hoek opengescheurd!</text>
+                <text id="ex4-anom-t3" x="278" y="161" text-anchor="middle" fill="#1D5FA7" font-size="9.7" font-weight="800">[Klik: 1. Signaleer]</text>
               </g>
 
               <!-- Industriële STOP-knop -->
@@ -2267,28 +2275,49 @@ body.is-embed .college-logo {
           <div id="ex4-fb-svg" class="feedback-box" hidden></div>
         </div>
 
-        <!-- Rechts: Situatiecontext + Gevarieerde radiokaarten -->
+        <!-- Rechts: Situatiecontext + 2 aannemelijke meldingen + zelf registreren + aannemelijke opvolging -->
         <div>
           <div id="ex4-scenario-box" class="instruction-box" style="background:#FFF9EB; border-color:#E0B567;"></div>
 
-          <div style="margin-bottom:10px; display:flex; flex-wrap:wrap; gap:6px;">
+          <div style="margin-bottom:8px; display:flex; flex-wrap:wrap; gap:6px;">
             <span id="ex4-chk-1" class="kd-tag">1. Signaleren: open</span>
             <span id="ex4-chk-2" class="kd-tag">2. Stoppen: open</span>
-            <span id="ex4-chk-345" class="kd-tag">3–5. Melden &amp; opvolgen: open</span>
+            <span id="ex4-chk-345" class="kd-tag">3–5. Melden &amp; registreren: open</span>
+          </div>
+
+          <details class="helper-drawer" id="ex4-hint-drawer">
+            <summary><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Optionele hint: Welke melding past bij welke afwijking?</summary>
+            <ul style="margin:6px 0 2px 18px; padding:0; display:flex; flex-direction:column; gap:3px;">
+              <li><strong>Fysieke schade aan omdoos/verpakking:</strong> meld bij de <em>kwaliteitsspecialist schade &amp; teamleider loods</em>.</li>
+              <li><strong>Verbroken controlezegel of ontbrekende overdrachtsbon:</strong> meld bij de <em>controlefunctionaris zegel- en ketenintegriteit</em>.</li>
+              <li><strong>Onleesbaar zendinglabel of verschil in colli-aantal:</strong> meld bij <em>Cargo-administratie / dossierbeheer</em>.</li>
+              <li><strong>Registratie:</strong> neem de exacte eenheidscode uit het collo over, kies de passende categorie en noteer kort de feitelijke afwijking en wachtvakstatus.</li>
+            </ul>
+          </details>
+
+          <div class="radio-group-block">
+            <p class="field-legend" style="margin-bottom:5px;">Stap 3: Kies de passende melding voor dit geval (2 aannemelijke opties):</p>
+            <div id="ex4-rg-spec" class="choice-list" role="radiogroup" aria-label="Stap 3: Passende specialistmelding kiezen"></div>
           </div>
 
           <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:5px;">Stap 3: Aan wie meld je deze afwijking?</p>
-            <div id="ex4-rg-spec" class="choice-list" role="radiogroup" aria-label="Stap 3: Bevoegde functionaris kiezen"></div>
+            <p class="field-legend" style="margin-bottom:6px;">Stap 4: Leg zending en afwijking zelf vast in het afwijkingsregister:</p>
+            <div class="form-row" style="margin-bottom:8px;">
+              <div class="field-group">
+                <label for="ex4-inp-unit">Zending- / eenheidscode</label>
+                <input type="text" id="ex4-inp-unit" maxlength="20" autocomplete="off" placeholder="Code van het collo (bijv. A-00)">
+              </div>
+              <div class="field-group">
+                <label for="ex4-inp-note">Feitelijke waarneming &amp; status</label>
+                <input type="text" id="ex4-inp-note" maxlength="120" autocomplete="off" placeholder="Kort: wat is afwijkend + wachtvak">
+              </div>
+            </div>
+            <p class="field-legend" style="margin-bottom:4px; font-size:0.83rem;">Categorie afwijking in het register:</p>
+            <div id="ex4-rg-cat" class="pill-selector" role="radiogroup" aria-label="Categorie afwijking kiezen"></div>
           </div>
 
           <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:5px;">Stap 4: Wat registreer je in het afwijkingsregister?</p>
-            <div id="ex4-rg-reg" class="choice-list" role="radiogroup" aria-label="Stap 4: Registratie kiezen"></div>
-          </div>
-
-          <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:5px;">Stap 5: Welke opvolging geef je aan vloer &amp; planning? (B1-K1-W2)</p>
+            <p class="field-legend" style="margin-bottom:5px;">Stap 5: Opvolging richting laadploeg &amp; transportplanning (B1-K1-W2):</p>
             <div id="ex4-rg-follow" class="choice-list" role="radiogroup" aria-label="Stap 5: Opvolging kiezen"></div>
           </div>
 
@@ -2365,10 +2394,10 @@ body.is-embed .college-logo {
     <details class="glossary-panel">
       <summary>Vaktermen &amp; werkafspraken bij Oefening 4 (klik om te openen)</summary>
       <div class="glossary-grid">
-        <div class="glossary-item"><strong>Vijfstap bij afwijkingen (B1-K2-W1)</strong>1. Signaleren → 2. Stoppen/isoleren → 3. Melden aan bevoegde specialist → 4. Feitelijk registreren → 5. Opvolging.</div>
+        <div class="glossary-item"><strong>Vijfstap bij afwijkingen (B1-K2-W1)</strong>1. Signaleren → 2. Stoppen/isoleren → 3. Melden aan de juiste specialist → 4. Feitelijk registreren → 5. Opvolging.</div>
         <div class="glossary-item"><strong>Wachtvak Controle</strong>Gemarkeerde zone buiten de doorgaande stroom waar een afwijkend collo wacht op beoordeling door een specialist.</div>
         <div class="glossary-item"><strong>Ketengevolgen overzien (KD p. 6 &amp; 10)</strong>Direct stoppen en melden voorkomt schade, uitval of vertraging bij vervolgschakels.</div>
-        <div class="glossary-item"><strong>Verbetervoorstel (B1-K2-W2)</strong>Haalbare werkplek- of procesaanpassing gebaseerd op gesignaleerde knelpunten en keteneffect.</div>
+        <div class="glossary-item"><strong>Verbetervoorstel (B1-K2-W2)</strong>Haalbare werkplek- of procesaanpassing gericht op de bronoorzaak van gesignaleerde knelpunten.</div>
       </div>
     </details>
   </div>
@@ -2380,15 +2409,24 @@ body.is-embed .college-logo {
       <h2 class="section-heading" id="ex5-title">Afsluitende Praktijkproef – Dienstdoend Air cargo specialist</h2>
       <div class="kd-subline">
         <span>Oefening 5/5 · B1-K1 t/m B1-K4 (4 × 25 pt · Certificaat ≥ 80%)</span>
-        <span class="sim-pill"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Fictieve avondshift AFX-710</span>
+        <span class="sim-pill" id="ex5-shift-pill"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> <span id="ex5-shift-pill-txt">Fictieve avondshift AFX-710</span></span>
       </div>
     </div>
 
     <div class="brief-strip">
-      <p><strong>Eindopdracht:</strong> Handel zelfstandig een volledige vrachtshift met gewone handelsgoederen af voor <em>KlimaKamer Onderdelen B.V.</em> op hub <code>NLA</code>. Elke fase telt voor <strong>25 punten</strong> op zelfstandige deelcriteria (geen dubbele aftrek bij doorwerkende fouten).</p>
+      <p id="ex5-brief-text"><strong>Eindopdracht:</strong> Handel zelfstandig een volledige vrachtshift met gewone handelsgoederen af op hub <code>NLA</code>. Elke fase telt voor <strong>25 punten</strong> op zelfstandige deelcriteria (geen dubbele aftrek bij doorwerkende fouten; herhaald gokken kost de volledige criteriumpunten).</p>
     </div>
 
-    <!-- Eerlijke 4-fasenbalk (toont 'Open · max. 25' voor toekomstige fasen!) -->
+    <!-- Casus- / Shiftkeuze (twee volwaardige zendingsvolumes met verschillende uitkomsten) -->
+    <div class="subtab-bar">
+      <div class="subtab-group" role="group" aria-label="Kies praktijkproef-casus">
+        <button type="button" class="btn-secondary" id="ex5-tab-s0">Shift A: AFX-710 (KlimaKamer · NLA → NTH)</button>
+        <button type="button" class="btn-ghost" id="ex5-tab-s1">Shift B (nieuw): AFX-824 (VeldWerk · NLA → MDP)</button>
+      </div>
+      <span class="kd-tag" id="ex5-shift-badge">Shift A actief</span>
+    </div>
+
+    <!-- Eerlijke 4-fasenbalk -->
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:8px; margin-bottom:12px;" aria-label="Fasen van de praktijkproef">
       <div id="ex5-pill-1" class="stat-chip" style="justify-content:space-between;"><span>1. Offerte &amp; Contract</span><strong id="ex5-pts-1">Actief · 25/25</strong></div>
       <div id="ex5-pill-2" class="stat-chip" style="justify-content:space-between; opacity:0.65;"><span>2. Ladingsdossier</span><strong id="ex5-pts-2">Open · max. 25</strong></div>
@@ -2403,26 +2441,24 @@ body.is-embed .college-logo {
     <div id="ex5-phase-1">
       <h2 style="margin:0 0 4px 0; font-size:1.08rem;">Fase 1 (25 pt): Vrachtaanname, Offerte &amp; Contractvoorstel (B1-K4-W1, W3, W4)</h2>
       <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 10px 0;">
-        Deelcriteria: <strong>1A</strong> Meetbrug uitlezen (5 pt) · <strong>1B</strong> Vrachtplichtig gewicht &amp; prijs (10 pt) · <strong>1C</strong> Klantverificatie &amp; contractkeuze (10 pt).
+        Deelcriteria: <strong>1A</strong> Meetbrug uitlezen (5 pt) · <strong>1B</strong> Zelf gewichtsbasis, vrachtplichtig gewicht &amp; totaalprijs berekenen (10 pt) · <strong>1C</strong> Daarna contractvoorstel kiezen (10 pt).
       </p>
       <div class="work-grid-2">
         <div>
           <div class="svg-stage">
             <svg viewBox="0 0 560 250" role="img" aria-labelledby="ex5-p1-svg-t">
-              <title id="ex5-p1-svg-t">Meetbrug Praktijkproef – 5 dozen KlimaKamer Luchtroosters</title>
+              <title id="ex5-p1-svg-t">Meetbrug Praktijkproef</title>
               <rect x="0" y="0" width="560" height="250" fill="#F8FAFC"/>
               <g id="ex5-p1-plat" class="svg-slide-unit">
                 <polygon points="36,196 346,196 368,228 18,228" fill="#526273" stroke="#36404D" stroke-width="2"/>
                 <line x1="22" y1="226" x2="364" y2="226" stroke="#F2B705" stroke-width="3" stroke-dasharray="10 7"/>
-                <!-- Achterste stapel voor 5-colli indicatie -->
                 <rect x="128" y="84" width="166" height="24" rx="3" fill="#C79F6E" stroke="#785832" stroke-width="1.4"/>
-                <rect x="242" y="76" width="58" height="20" rx="10" fill="#1F4368"/>
-                <text x="271" y="90" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">5× collo</text>
-                <!-- Voorste doos -->
+                <rect x="236" y="76" width="64" height="20" rx="10" fill="#1F4368"/>
+                <text id="ex5-p1-badge-pcs" x="268" y="90" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">5× collo</text>
                 <rect x="92" y="96" width="198" height="100" rx="5" fill="#D5B084" stroke="#785832" stroke-width="2"/>
                 <rect x="106" y="114" width="170" height="64" rx="4" fill="#FFFFFF" stroke="#785832" stroke-width="1.2"/>
-                <text x="191" y="136" text-anchor="middle" fill="#36404D" font-size="11.5" font-weight="800">5 identieke dozen</text>
-                <text x="191" y="153" text-anchor="middle" fill="#516072" font-size="10.4" font-weight="600">Luchtroosters · NLA → NTH</text>
+                <text id="ex5-p1-lbl-pcs" x="191" y="136" text-anchor="middle" fill="#36404D" font-size="11.5" font-weight="800">5 identieke dozen</text>
+                <text id="ex5-p1-lbl-goods" x="191" y="153" text-anchor="middle" fill="#516072" font-size="10.4" font-weight="600">Luchtroosters · NLA → NTH</text>
                 <text x="191" y="169" text-anchor="middle" fill="#1F4368" font-size="9.5" font-weight="800">GEWONE HANDELSGOEDEREN</text>
               </g>
               <text id="ex5-p1-dims" x="191" y="56" text-anchor="middle" fill="#1D5FA7" font-size="11.6" font-weight="800">Maten per doos: [Klik rechts op Meetbrug uitlezen]</text>
@@ -2440,35 +2476,50 @@ body.is-embed .college-logo {
               </g>
             </svg>
           </div>
-          <div class="instruction-box" style="margin-top:10px; margin-bottom:0; font-size:0.86rem;">
-            <strong>Fictieve Tariefkaart AFX-710 (NLA → NTH, 5 identieke dozen):</strong>
-            <ul style="margin:4px 0 0 18px; padding:0;">
-              <li><strong>Rekenfactor volumegewicht:</strong> <code>(L × B × H in cm) ÷ 6000</code> per doos × 5 dozen.</li>
-              <li><strong>Afrondingsregel casus:</strong> Vrachtplichtig gewicht naar boven afronden op <code>0,5 kg</code>.</li>
-              <li><strong>Staffel:</strong> <code>&lt; 100 kg: € 2,30/kg</code> · <code>100–299,5 kg: € 1,90/kg</code> · <code>≥ 300 kg: € 1,50/kg</code> + <strong>€ 45,00</strong> vaste dossierkosten.</li>
-            </ul>
-          </div>
+          <div class="instruction-box" id="ex5-p1-ratecard" style="margin-top:10px; margin-bottom:0; font-size:0.86rem;"></div>
         </div>
 
         <div>
-          <div class="form-row">
-            <div class="field-group">
-              <label for="ex5-p1-cw">Vrachtplichtig gewicht (kg)</label>
-              <input type="number" id="ex5-p1-cw" step="0.5" min="0" placeholder="Gewicht in kg">
+          <!-- STAP 1B: Eerst zelf de gewichtsbasis, het vrachtplichtig gewicht en de prijs berekenen -->
+          <div id="ex5-p1-step1b">
+            <div class="radio-group-block" style="margin-bottom:10px;">
+              <p class="field-legend" style="margin-bottom:6px;">1B. Welke gewichtsbasis is bepalend voor deze zending?</p>
+              <div id="ex5-p1-pills-basis" class="pill-selector" role="radiogroup" aria-label="Kies gewichtsbasis"></div>
             </div>
-            <div class="field-group">
-              <label for="ex5-p1-price">Totaalprijs incl. dossierkosten (€)</label>
-              <input type="number" id="ex5-p1-price" step="0.01" min="0" placeholder="Bedrag in €">
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="ex5-p1-cw">Vrachtplichtig gewicht (kg)</label>
+                <input type="number" id="ex5-p1-cw" step="0.5" min="0" placeholder="Gewicht in kg">
+              </div>
+              <div class="field-group">
+                <label for="ex5-p1-price">Totaalprijs incl. dossierkosten (€)</label>
+                <input type="number" id="ex5-p1-price" step="0.01" min="0" placeholder="Bedrag in €">
+              </div>
             </div>
+
+            <details class="helper-drawer" id="ex5-p1-hint-drawer">
+              <summary><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2"/><rect x="6.5" y="5" width="7" height="3" rx="0.6"/><circle cx="7.5" cy="11.5" r="0.7" fill="currentColor"/><circle cx="10" cy="11.5" r="0.7" fill="currentColor"/><circle cx="12.5" cy="11.5" r="0.7" fill="currentColor"/><circle cx="7.5" cy="14.5" r="0.7" fill="currentColor"/><circle cx="10" cy="14.5" r="0.7" fill="currentColor"/><circle cx="12.5" cy="14.5" r="0.7" fill="currentColor"/></svg> Optionele hint: Stappen voor gewichtsbasis &amp; tarief</summary>
+              <ol style="margin:6px 0 2px 18px; padding:0; display:flex; flex-direction:column; gap:3px;">
+                <li>Bereken eerst het <strong>volumegewicht per doos</strong> met <code>(L × B × H) ÷ 6000</code> en vermenigvuldig met het aantal dozen.</li>
+                <li>Vergelijk het <strong>totale volumegewicht</strong> met het <strong>brutogewicht</strong> van de weegbrug; de hoogste waarde bepaalt de gewichtsbasis.</li>
+                <li>Rond die waarde naar boven af op <code>0,5 kg</code>, zoek het bijbehorende schijftarief op en tel de vaste dossierkosten erbij op.</li>
+              </ol>
+            </details>
+
+            <button type="button" class="btn-primary" id="ex5-btn-p1-calc">Berekening controleren (1B)</button>
+            <div id="ex5-fb-p1-calc" class="feedback-box" hidden></div>
           </div>
 
-          <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:5px;">Klantvraag KlimaKamer B.V.: <em>“Onze monteurs verwachten de 5 dozen vrijdag vóór 12:00 uur op NTH en willen updates onderweg. Wat legt u vast?”</em></p>
-            <div id="ex5-p1-rg-dlg" class="choice-list" role="radiogroup" aria-label="Kies gespreksreactie en contractvoorstel"></div>
+          <!-- STAP 1C: Offertebedragen & contractvoorstellen worden PAS na geslaagde eigen berekening (1B) getoond! -->
+          <div id="ex5-p1-step1c" hidden style="margin-top:14px; padding-top:14px; border-top:1.5px solid var(--border-subtle);">
+            <div class="radio-group-block">
+              <p class="field-legend" id="ex5-p1-client-q" style="margin-bottom:6px;"></p>
+              <div id="ex5-p1-rg-dlg" class="choice-list" role="radiogroup" aria-label="Kies gespreksreactie en contractvoorstel"></div>
+            </div>
+            <button type="button" class="btn-primary" id="ex5-btn-p1-next">Contractvoorstel bevestigen &amp; door naar Fase 2</button>
+            <div id="ex5-fb-p1-dlg" class="feedback-box" hidden></div>
           </div>
-
-          <button type="button" class="btn-primary" id="ex5-btn-p1">Fase 1 controleren &amp; door naar Fase 2</button>
-          <div id="ex5-fb-p1" class="feedback-box" hidden></div>
         </div>
       </div>
     </div>
@@ -2476,39 +2527,37 @@ body.is-embed .college-logo {
     <!-- ================= FASE 2 (25 pt: 2A=5, 2B=10, 2C=10) ================= -->
     <div id="ex5-phase-2" hidden>
       <h2 style="margin:0 0 4px 0; font-size:1.08rem;">Fase 2 (25 pt): Ladingsdossier &amp; Vervoersdocumenten (B1-K3-W1, W2)</h2>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 10px 0;">
-        Deelcriteria: <strong>2A</strong> Discrepantie op conceptblad aanwijzen (5 pt) · <strong>2B</strong> Fictieve LVB invullen (10 pt) · <strong>2C</strong> Douane-opdracht, waarde &amp; ketenmelding (10 pt). <em>(Genormaliseerd dossier: 5 dozen, 142,2 kg bruto.)</em>
-      </p>
+      <p id="ex5-p2-sub" style="font-size:0.84rem; color:var(--text-muted); margin:0 0 10px 0;"></p>
       <div class="work-grid-2">
         <div>
           <div class="svg-stage">
             <svg viewBox="0 0 580 278" role="img" aria-labelledby="ex5-p2-svg-t">
-              <title id="ex5-p2-svg-t">Dossiervergelijking Order KK-710</title>
+              <title id="ex5-p2-svg-t">Dossiervergelijking Praktijkproef</title>
               <rect x="0" y="0" width="580" height="278" fill="#E9EEF4"/>
               <rect x="14" y="12" width="552" height="96" rx="7" fill="#FFFFFF" stroke="#1F4368" stroke-width="1.5"/>
-              <text x="26" y="33" fill="#1F4368" font-size="11.5" font-weight="800">GECONTROLEERDE BRON: PAKLIJST &amp; FACTUUR HF-710 ✓</text>
-              <text x="26" y="54" fill="#36404D" font-size="11.2">Traject: NLA → NTH (buiten oefengebied · fictieve uitvoeraangifte vereist)</text>
-              <text x="26" y="74" fill="#36404D" font-size="11.2">Telling loods &amp; paklijst: 5 dozen luchtroosters · Brutogewicht: 142,2 kg</text>
-              <text x="26" y="94" fill="#36404D" font-size="11.2" font-weight="800">Goederenwaarde Handelsfactuur HF-710: € 6.200,- (hele €)</text>
+              <text id="ex5-p2-src-head" x="26" y="33" fill="#1F4368" font-size="11.5" font-weight="800"></text>
+              <text id="ex5-p2-src-l1" x="26" y="54" fill="#36404D" font-size="11.2"></text>
+              <text id="ex5-p2-src-l2" x="26" y="74" fill="#36404D" font-size="11.2"></text>
+              <text id="ex5-p2-src-l3" x="26" y="94" fill="#36404D" font-size="11.2" font-weight="800"></text>
 
               <text x="16" y="130" fill="#36404D" font-size="11.4" font-weight="800">CONCEPTBLAD IN SYSTEEM — Klik of druk Enter op het foutieve veld (2A):</text>
 
-              <g id="ex5-p2-f0" role="button" tabindex="0" aria-label="Conceptveld 1: Traject NLA naar NTH" style="cursor:pointer;">
+              <g id="ex5-p2-f0" role="button" tabindex="0" style="cursor:pointer;">
                 <rect id="ex5-p2-r0" x="14" y="140" width="268" height="54" rx="6" fill="#FFFFFF" stroke="#9AA8B8" stroke-width="1.8"/>
                 <text x="26" y="160" fill="#516072" font-size="10.4" font-weight="700">1. Traject op conceptblad</text>
-                <text x="26" y="181" fill="#36404D" font-size="12" font-weight="800">NLA → NTH (Northgate)</text>
+                <text id="ex5-p2-v0" x="26" y="181" fill="#36404D" font-size="12" font-weight="800"></text>
               </g>
 
-              <g id="ex5-p2-f1" role="button" tabindex="0" aria-label="Conceptveld 2: Aantal colli 3 dozen" style="cursor:pointer;">
+              <g id="ex5-p2-f1" role="button" tabindex="0" style="cursor:pointer;">
                 <rect id="ex5-p2-r1" x="298" y="140" width="268" height="54" rx="6" fill="#FFFFFF" stroke="#9AA8B8" stroke-width="1.8"/>
                 <text x="310" y="160" fill="#516072" font-size="10.4" font-weight="700">2. Aantal colli op conceptblad</text>
-                <text x="310" y="181" fill="#36404D" font-size="12" font-weight="800">3 dozen luchtroosters</text>
+                <text id="ex5-p2-v1" x="310" y="181" fill="#36404D" font-size="12" font-weight="800"></text>
               </g>
 
-              <g id="ex5-p2-f2" role="button" tabindex="0" aria-label="Conceptveld 3: Brutogewicht 142,2 kg" style="cursor:pointer;">
+              <g id="ex5-p2-f2" role="button" tabindex="0" style="cursor:pointer;">
                 <rect id="ex5-p2-r2" x="14" y="206" width="552" height="54" rx="6" fill="#FFFFFF" stroke="#9AA8B8" stroke-width="1.8"/>
                 <text x="26" y="226" fill="#516072" font-size="10.4" font-weight="700">3. Brutogewicht op conceptblad</text>
-                <text x="26" y="247" fill="#36404D" font-size="12" font-weight="800">142,2 kg bruto (overeengekomen met weegbrug)</text>
+                <text id="ex5-p2-v2" x="26" y="247" fill="#36404D" font-size="12" font-weight="800"></text>
               </g>
             </svg>
           </div>
@@ -2516,8 +2565,8 @@ body.is-embed .college-logo {
 
         <div>
           <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:6px;">Traject op LVB-710 (2B):</p>
-            <div id="ex5-p2-pills-route" class="pill-selector" role="radiogroup" aria-label="Traject op LVB-710"></div>
+            <p class="field-legend" style="margin-bottom:6px;">Traject op LVB (2B):</p>
+            <div id="ex5-p2-pills-route" class="pill-selector" role="radiogroup" aria-label="Traject op LVB"></div>
           </div>
 
           <div class="form-row">
@@ -2549,11 +2598,9 @@ body.is-embed .college-logo {
     <!-- ================= FASE 3 (25 pt: 3A=5, 3B=10, 3C=10) ================= -->
     <div id="ex5-phase-3" hidden>
       <h2 style="margin:0 0 4px 0; font-size:1.08rem;">Fase 3 (25 pt): Laadplanning &amp; Opbouw Gewone Goederen (B1-K1-W1)</h2>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 8px 0;">
-        Deelcriteria: <strong>3A</strong> Passende laadeenheid voor 770 kg / 4,9 m³ (5 pt) · <strong>3B</strong> Veilige stapelvolgorde zwaar/breekbaar (10 pt) · <strong>3C</strong> Contourmal middenzone &amp; balans ±150 kg (10 pt).
-      </p>
+      <p id="ex5-p3-sub" style="font-size:0.84rem; color:var(--text-muted); margin:0 0 8px 0;"></p>
 
-      <p class="field-legend" style="margin-bottom:4px;">3A. Kies beschikbare laadeenheid voor de 4 zendingen van vlucht AFX-710 (770 kg · 4,9 m³):</p>
+      <p class="field-legend" id="ex5-p3-uld-label" style="margin-bottom:4px;"></p>
       <div class="uld-grid-3" id="ex5-p3-uld-group" role="radiogroup" aria-label="Kies laadeenheid Fase 3" style="margin-bottom:12px;">
         <button type="button" class="uld-card" id="ex5-p3-uld-LC-S" role="radio" aria-checked="false" data-uld="LC-S">
           <svg class="uld-mini-svg" viewBox="0 0 88 46" aria-hidden="true"><polygon points="18,38 18,12 64,12 72,22 72,38" fill="#DCE8F5" stroke="#1F4368" stroke-width="2"/><line x1="18" y1="26" x2="72" y2="26" stroke="#1F4368" stroke-width="1.2" stroke-dasharray="3 2"/><rect x="14" y="38" width="62" height="4" rx="1.5" fill="#475569"/></svg>
@@ -2634,7 +2681,7 @@ body.is-embed .college-logo {
     <div id="ex5-phase-4" hidden>
       <h2 style="margin:0 0 4px 0; font-size:1.08rem;">Fase 4 (25 pt): Kritisch Incident Herstellen &amp; Verbeteractie (B1-K1-W2, B1-K2-W1/W2)</h2>
       <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 10px 0;">
-        Deelcriteria: <strong>4A</strong> Kritisch incident signaleren &amp; stoppen (10 pt) · <strong>4B</strong> Melden aan specialist, registreren &amp; opvolgen (10 pt) · <strong>4C</strong> Vloeraanpassing &amp; verbetervoorstel (5 pt).
+        Deelcriteria: <strong>4A</strong> Kritisch incident signaleren &amp; stoppen (10 pt) · <strong>4B</strong> Passende specialistmelding, zelf eenheidscode registreren &amp; opvolgen (10 pt) · <strong>4C</strong> Vloeraanpassing &amp; verbetervoorstel (5 pt).
         <strong>Herstelverplichting:</strong> een onopgelost kritisch incident blokkeert afronding.
       </p>
 
@@ -2642,11 +2689,11 @@ body.is-embed .college-logo {
         <div>
           <div class="svg-stage">
             <svg viewBox="0 0 580 318" role="img" aria-labelledby="ex5-p4-svg-t">
-              <title id="ex5-p4-svg-t">Uitrijbaan met Kritisch Incident Kooi K-88 en Verbeterpunt</title>
+              <title id="ex5-p4-svg-t">Uitrijbaan met Kritisch Incident en Verbeterpunt</title>
               <rect x="0" y="0" width="580" height="318" fill="#F2F5F9"/>
               <rect x="18" y="44" width="364" height="78" rx="7" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
               <line id="ex5-p4-flow" class="conveyor-flow" x1="28" y1="83" x2="372" y2="83" stroke="#1F4368" stroke-width="2.6" stroke-opacity="0.45"/>
-              <text x="24" y="34" fill="#36404D" font-size="11" font-weight="800">UITRIJBAAN AFX-710 — KRITISCHE AFWIJKING KOOI K-88</text>
+              <text id="ex5-p4-belt-title" x="24" y="34" fill="#36404D" font-size="11" font-weight="800"></text>
 
               <rect id="ex5-p4-statebox" x="398" y="44" width="164" height="44" rx="7" fill="#FCECE8" stroke="#B84227" stroke-width="2"/>
               <text id="ex5-p4-statetxt" x="480" y="71" text-anchor="middle" fill="#6B1D0B" font-size="11.4" font-weight="800">ROLT DOOR!</text>
@@ -2654,27 +2701,36 @@ body.is-embed .college-logo {
               <rect x="18" y="142" width="234" height="86" rx="8" fill="#FFFDF5" stroke="#F2B705" stroke-width="3.5" stroke-dasharray="10 6"/>
               <text x="135" y="162" text-anchor="middle" fill="#6E3F00" font-size="10.5" font-weight="800">WACHTVAK CONTROLE</text>
 
-              <!-- Kritisch afwijkend collo K-88 met zichtbaar getekend kooiraster + verbroken controlezegel! -->
-              <g id="ex5-p4-anom" class="svg-slide-unit" role="button" tabindex="0" aria-label="Kritisch incident: Kooi K-88 met verbroken controlezegel. Klik om te signaleren" style="cursor:pointer;">
+              <!-- Kritisch afwijkend collo (schakelt tussen gebroken zegel Shift A en gescheurde doos Shift B) -->
+              <g id="ex5-p4-anom" class="svg-slide-unit" role="button" tabindex="0" aria-label="Kritisch incident op de uitrijbaan. Klik om te signaleren" style="cursor:pointer;">
                 <rect id="ex5-p4-arect" x="194" y="53" width="156" height="60" rx="6" fill="#FCECE8" stroke="#B84227" stroke-width="2.5"/>
-                <line x1="210" y1="54" x2="210" y2="112" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.55"/>
-                <line x1="334" y1="54" x2="334" y2="112" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.55"/>
-                <!-- Gebroken controlezegel & loshangend oranje label rechts -->
-                <path d="M338,63 L351,60 L358,72" fill="none" stroke="#B84227" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M353,77 L362,86" fill="none" stroke="#B84227" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
-                <rect x="342" y="84" width="17" height="22" rx="3" fill="#F2B705" stroke="#6B1D0B" stroke-width="1.4" transform="rotate(14 350 95)"/>
 
-                <text id="ex5-p4-at1" x="272" y="77" text-anchor="middle" fill="#6B1D0B" font-size="11.2" font-weight="800">Kooi K-88 (Zegel los!)</text>
+                <!-- Shift A visual: kooiraster + gebroken zegel -->
+                <g id="ex5-p4-dmg-seal">
+                  <line x1="210" y1="54" x2="210" y2="112" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.55"/>
+                  <line x1="334" y1="54" x2="334" y2="112" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.55"/>
+                  <path d="M338,63 L351,60 L358,72" fill="none" stroke="#B84227" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M353,77 L362,86" fill="none" stroke="#B84227" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+                  <rect x="342" y="84" width="17" height="22" rx="3" fill="#F2B705" stroke="#6B1D0B" stroke-width="1.4" transform="rotate(14 350 95)"/>
+                </g>
+
+                <!-- Shift B visual: opengescheurde bovenhoek -->
+                <g id="ex5-p4-dmg-tear" style="display:none;">
+                  <polygon points="326,53 350,53 350,76 340,69 334,74 330,64" fill="#785832" stroke="#6B1D0B" stroke-width="1.3"/>
+                  <polyline points="322,56 329,65 326,70 335,75" fill="none" stroke="#B84227" stroke-width="1.9" stroke-linecap="round"/>
+                </g>
+
+                <text id="ex5-p4-at1" x="272" y="77" text-anchor="middle" fill="#6B1D0B" font-size="11.2" font-weight="800"></text>
                 <text id="ex5-p4-at2" x="272" y="96" text-anchor="middle" fill="#1D5FA7" font-size="10" font-weight="800">[1. Klik: Signaleer]</text>
               </g>
 
-              <g id="ex5-p4-stop" role="button" tabindex="0" aria-label="Stop uitrijbaan direct en isoleer Kooi K-88 in het wachtvak" style="cursor:pointer;">
+              <g id="ex5-p4-stop" role="button" tabindex="0" aria-label="Stop uitrijbaan direct en isoleer de eenheid in het wachtvak" style="cursor:pointer;">
                 <rect x="272" y="148" width="290" height="72" rx="9" fill="#25303B" stroke="#36404D" stroke-width="2"/>
                 <rect x="288" y="166" width="36" height="36" rx="18" fill="#F2B705"/>
                 <rect x="299" y="176" width="5" height="16" rx="1" fill="#25303B"/>
                 <rect x="308" y="176" width="5" height="16" rx="1" fill="#25303B"/>
                 <text x="440" y="180" text-anchor="middle" fill="#F2B705" font-size="12.5" font-weight="800">2. STOP UITRIJBAAN &amp; ISOLEER</text>
-                <text x="440" y="200" text-anchor="middle" fill="#FFFFFF" font-size="10.6">Verplaats K-88 veilig naar Wachtvak</text>
+                <text x="440" y="200" text-anchor="middle" fill="#FFFFFF" font-size="10.6">Verplaats eenheid veilig naar Wachtvak</text>
               </g>
 
               <g id="ex5-p4-imphotspot" role="button" tabindex="0" aria-label="Verbeteractie 4C: Klik om een vast Eindcontrole- en Zegelcheckpunt voor de uitrijsluis te plaatsen" style="cursor:pointer;">
@@ -2694,8 +2750,12 @@ body.is-embed .college-logo {
           </div>
 
           <div class="radio-group-block">
-            <p class="field-legend" style="margin-bottom:5px;">4B. Melden aan bevoegde specialist &amp; registreren (B1-K2-W1):</p>
-            <div id="ex5-p4-rg-spec" class="choice-list" role="radiogroup" aria-label="Melden aan specialist en registreren"></div>
+            <p class="field-legend" style="margin-bottom:5px;">4B. Kies de passende specialistmelding (2 aannemelijke opties) &amp; leg de eenheidscode vast:</p>
+            <div id="ex5-p4-rg-spec" class="choice-list" role="radiogroup" aria-label="Melden aan specialist"></div>
+            <div class="field-group" style="margin-top:8px;">
+              <label for="ex5-p4-unit">Eenheidscode voor het afwijkingsregister</label>
+              <input type="text" id="ex5-p4-unit" maxlength="20" autocomplete="off" placeholder="Code van de eenheid (bijv. A-00)">
+            </div>
           </div>
 
           <div class="radio-group-block">
@@ -2775,7 +2835,7 @@ body.is-embed .college-logo {
       </h2>
       <p style="margin:0 0 14px 0; font-size:0.98rem;">
         Hiermee wordt bevestigd dat <strong id="ex5-cert-name-display" style="text-decoration:underline;">[Vul hierboven je naam in]</strong>
-        de afsluitende praktijkproef <em>Dienstdoend Air cargo specialist (fictieve ketensimulatie KD 23311 – Luchtvracht)</em> met goed gevolg heeft afgerond.
+        de afsluitende praktijkproef <em id="ex5-cert-shift-label">Dienstdoend Air cargo specialist – Shift AFX-710 (fictieve ketensimulatie KD 23311 – Luchtvracht)</em> met goed gevolg heeft afgerond.
       </p>
 
       <div class="cert-grid">
@@ -4539,62 +4599,92 @@ body.is-embed .college-logo {
 (function() {
   'use strict';
 
-  /* Gevarieerde optieposities (goede optie staat op index 1!) */
-  var IMP_OPTIONS = [
-    { val: 'WRONG-BLAME', text: 'Medewerkers strenger aanspreken zonder de rollerbaan of het overdrachtsmoment aan te passen' },
-    { val: 'OK-PROPOSAL', text: 'Geleiderail met stootdemper in bocht B + vaste 5-minutencheck op het ploegwisselbord verminderen transportschade en voorkomen vertraagde herstelrondes in de keten' },
-    { val: 'WRONG-SPEED', text: 'Snelheid van Rollerbaan B verdubbelen zodat beschadigde dozen sneller naar de uitrijsluis gaan' }
+  var REG_CATEGORIES = [
+    { val: 'CAT-DMG', text: 'Verpakkingsschade' },
+    { val: 'CAT-SEAL', text: 'Zegel / overdrachtsbon' },
+    { val: 'CAT-LBL', text: 'Label / tellingverschil' }
   ];
 
-  var INCIDENTS = [
-    {
+  /* Drie even serieuze, realistische voorstellen (geen flauwe afleiders) */
+  var IMP_OPTIONS = [
+    { val: 'WRONG-SYMPTOM', text: 'Een extra controleur plaatsen bij de uitrijsluis om beschadigde dozen en losse zegels vlak vóór vertrek alsnog uit de stroom te halen.' },
+    { val: 'OK-PROPOSAL', text: 'De geleiderail in bocht B voorkomt verpakkingsschade bij de bron, terwijl het vaste ploegwisselbord de 5-minutenoverdracht borgt en herstelvertraging voorkomt.' },
+    { val: 'WRONG-MANUAL', text: 'Rollerbaan B buiten gebruik stellen en alle gewone vracht voortaan handmatig per steekwagen langs de overdrachtszone vervoeren.' }
+  ];
+
+  var INCIDENTS = {
+    inc0: {
       id: 'inc0',
+      label: 'Geval 1',
+      dmgLayer: 'tear',
       boxT1: 'Doos K-14 (Onderdelen)',
       boxT2: 'Hoek opengescheurd!',
-      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Situatie 1 – Beschadigde omdoos op Rollerbaan B:</strong></p>' +
-        '<p style="margin:0; font-size:0.87rem;"><code>Doos K-14</code> (gewone machineonderdelen) heeft een zichtbare scheur rechtsboven in de bocht van Rollerbaan B. Een collega vraagt: <em>“Zal ik er snel tape omheen doen en hem meesturen?”</em></p>',
+      expectedCode: 'K-14',
+      expectedCat: 'CAT-DMG',
+      noteKeywords: ['scheur', 'schade', 'beschad', 'hoek', 'deuk', 'omdoos', 'open', 'wachtvak', 'bocht', 'k-14', 'k14'],
+      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Geval 1 – Verpakkingsschade op Rollerbaan B (Doos K-14):</strong></p>' +
+        '<p style="margin:0; font-size:0.87rem;"><code>Doos K-14</code> (gewone machineonderdelen) heeft een opengescheurde bovenhoek in de bocht van Rollerbaan B. Het controlezegel is niet van toepassing; het gaat om fysieke omdoosschade.</p>',
       specialists: [
-        { val: 'WRONG-SELF', text: 'Niemand melden; zelf dichtplakken en doorladen om tijd te winnen' },
-        { val: 'OK-SPEC', text: 'Bevoegde kwaliteitsspecialist / dienstdoend teamleider loods inschakelen' },
-        { val: 'WRONG-BILLING', text: 'Alleen achteraf volgende maand aan de facturatie doorgeven' }
+        { val: 'WRONG-SEAL', text: 'Melding aan de controlefunctionaris zegel- en ketenintegriteit voor onderzoek naar een verbroken sluitstrip en ontbrekende overdrachtsbon.' },
+        { val: 'OK-SPEC', text: 'Melding aan de kwaliteitsspecialist schade & teamleider loods voor beoordeling van de verpakkingsschade en een herverpakkingsbesluit.' }
       ],
-      registers: [
-        { val: 'OK-REG', text: 'Zendingnummer K-14, tijdstip, locatie (bocht Rollerbaan B), aard schade en status Wachtvak' },
-        { val: 'WRONG-NONE', text: 'Niets registreren zolang de klant nog niet heeft geklaagd' }
-      ],
+      specWrongHint: 'Let op de aard van de afwijking: bij Doos K-14 gaat het om fysieke verpakkingsschade aan een omdoos, niet om een verbroken controlezegel.',
       followups: [
-        { val: 'WRONG-LOAD', text: 'Collega opdracht geven de beschadigde doos toch op de uitgaande pallet te zetten' },
-        { val: 'OK-FOLLOW', text: 'Collega uitleggen dat beschadigde colli niet door mogen + transportplanning direct informeren' }
+        { val: 'WRONG-BATCH', text: 'De eenheid in het Wachtvak laten staan, eerst alle overige vluchtcolli uitrijden en pas aan het eind van de dienst gebundeld aan de planning melden.' },
+        { val: 'OK-FOLLOW', text: 'Laadploeg direct instrueren dat Doos K-14 in het Wachtvak geblokkeerd blijft tot vrijgave door de specialist, en de transportplanning direct bijwerken.' }
       ]
     },
-    {
+    inc1: {
       id: 'inc1',
+      label: 'Geval 2',
+      dmgLayer: 'seal',
       boxT1: 'Transportkooi T-09',
       boxT2: 'Controlezegel verbroken!',
-      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Situatie 2 – Verbroken sluitstrip &amp; ontbrekende bon (Kooi T-09):</strong></p>' +
-        '<p style="margin:0; font-size:0.87rem;">Bij het overdrachtsvlak staat <code>Transportkooi T-09</code> (fictieve oefenzending textiel) met een zichtbaar gebroken, loshangend controlezegel en zonder overdrachtsbon.</p>',
+      expectedCode: 'T-09',
+      expectedCat: 'CAT-SEAL',
+      noteKeywords: ['zegel', 'strip', 'sluit', 'verbroken', 'los', 'bon', 'overdracht', 'wachtvak', 'kooi', 't-09', 't09'],
+      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Geval 2 – Verbroken sluitstrip &amp; ontbrekende bon (Kooi T-09):</strong></p>' +
+        '<p style="margin:0; font-size:0.87rem;">Bij het overdrachtsvlak staat <code>Transportkooi T-09</code> (fictieve oefenzending textiel) met een zichtbaar gebroken controlezegel en zonder overdrachtsbon. De kooi zelf is onbeschadigd.</p>',
       specialists: [
-        { val: 'WRONG-OPEN', text: 'Zelf de kooi openmaken en zonder melding een nieuwe sluitstrip plaatsen' },
-        { val: 'WRONG-IGNORE', text: 'Zonder zegel en zonder bon vrijgeven aan de chauffeur' },
-        { val: 'OK-SPEC', text: 'Kooi gesloten laten en direct melden aan bevoegde controlespecialist en teamleider' }
+        { val: 'OK-SPEC', text: 'Melding aan de controlefunctionaris zegel- en ketenintegriteit met kopie aan de teamleider vanwege het verbroken controlezegel en de ontbrekende bon.' },
+        { val: 'WRONG-DMG', text: 'Melding aan de kwaliteitsspecialist schade & teamleider loods voor inspectie van fysieke verpakkingsschade en herverpakking van de inhoud.' }
       ],
-      registers: [
-        { val: 'WRONG-GUESS', text: 'Zelf een verzonnen zegelnummer op de vrachtbrief invullen' },
-        { val: 'OK-REG', text: 'Kooinummer T-09, tijdstip, verbroken zegel + ontbrekende bon en blokkadestatus vastleggen' }
-      ],
+      specWrongHint: 'In dit tweede geval is de kooi niet beschadigd, maar is het controlezegel verbroken en ontbreekt de bon — daarvoor is een andere functionaris bevoegd.',
       followups: [
-        { val: 'OK-FOLLOW', text: 'Laadploeg instrueren dat Kooi T-09 geblokkeerd blijft tot vrijgave door specialist + planning bijwerken' },
-        { val: 'WRONG-QUIET', text: 'Geen informatie doorgeven aan de volgende ploeg bij de dienstoverdracht' }
+        { val: 'OK-FOLLOW', text: 'Laadploeg direct instrueren dat Kooi T-09 gesloten en geblokkeerd blijft tot vrijgave door de controlefunctionaris, en de planning direct bijwerken.' },
+        { val: 'WRONG-BATCH', text: 'Kooi T-09 parkeren in het Wachtvak en de transportplanning pas na vertrek van de huidige vlucht informeren om de doorstroom niet op te houden.' }
+      ]
+    },
+    inc2: {
+      id: 'inc2',
+      label: 'Geval 3',
+      dmgLayer: 'label',
+      boxT1: 'Pallet P-22 (6→5 st.)',
+      boxT2: 'Label onleesbaar / verschil!',
+      expectedCode: 'P-22',
+      expectedCat: 'CAT-LBL',
+      noteKeywords: ['label', 'etiket', 'onleesbaar', 'telling', 'stuks', 'aantal', 'verschil', '5', '6', 'wachtvak', 'p-22', 'p22'],
+      contextHtml: '<p style="margin:0 0 3px 0;"><strong>Geval 3 (nieuwe casus) – Onleesbaar label &amp; stuksverschil (Pallet P-22):</strong></p>' +
+        '<p style="margin:0; font-size:0.87rem;">Op <code>Pallet P-22</code> (gewone kantoorartikelen) is het verzendetiket gedeeltelijk weggescheurd en staan 5 in plaats van 6 dozen volgens de laadlijst. Zegel en dozen zijn intact.</p>',
+      specialists: [
+        { val: 'WRONG-SEAL', text: 'Melding aan de controlefunctionaris zegel- en ketenintegriteit voor onderzoek naar een verbroken sluitstrip op een afgesloten transportkooi.' },
+        { val: 'OK-SPEC', text: 'Melding aan de afdeling Cargo-administratie / dossierbeheer met kopie aan de teamleider voor verificatie van het stuksaantal en een nieuw geverifieerd label.' }
+      ],
+      specWrongHint: 'Bij Pallet P-22 zijn zegel en verpakking intact, maar ontbreken een leesbaar label en 1 doos ten opzichte van de laadlijst — dit hoort bij dossierbeheer/administratie.',
+      followups: [
+        { val: 'WRONG-BATCH', text: 'Pallet P-22 met een handgeschreven briefje alvast richting de laadvloer sturen en de administratie na afloop van de shift om bevestiging vragen.' },
+        { val: 'OK-FOLLOW', text: 'Laadploeg instrueren dat Pallet P-22 in het Wachtvak blijft wachten op het geverifieerde label en stukstelling, en de planning direct bijwerken.' }
       ]
     }
-  ];
+  };
 
   var state = {
     mode: 'inc0',
     errors: 0,
     incProgress: {
-      inc0: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' },
-      inc1: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' }
+      inc0: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' },
+      inc1: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' },
+      inc2: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' }
     },
     impInstalled: { rail: false, board: false },
     impProposal: '',
@@ -4610,26 +4700,33 @@ body.is-embed .college-logo {
     if (!isActiveModule()) return;
     var doneParts = (state.incProgress.inc0.done ? 1 : 0) +
                     (state.incProgress.inc1.done ? 1 : 0) +
+                    (state.incProgress.inc2.done ? 1 : 0) +
                     (state.impDone ? 1 : 0);
     window.AirportGameCore.updateHeaderStats({
-      progressPct: Math.round((doneParts / 3) * 100),
-      progressLabel: doneParts === 3 ? '3/3 ✓' : (doneParts + '/3 delen'),
+      progressPct: Math.round((doneParts / 4) * 100),
+      progressLabel: doneParts === 4 ? '4/4 ✓' : (doneParts + '/4 delen'),
       errors: state.errors
     });
   }
 
-  function renderIncidentRadios() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+  function getActiveInc() {
+    return INCIDENTS[state.mode] || INCIDENTS.inc0;
+  }
+
+  function renderIncidentControls() {
+    var inc = getActiveInc();
     var prog = state.incProgress[inc.id];
     window.AirportGameCore.renderRadioGroup('ex4-rg-spec', inc.specialists, prog.spec, function(v) {
-      prog.spec = v; renderIncidentRadios();
+      prog.spec = v; renderIncidentControls();
     });
-    window.AirportGameCore.renderRadioGroup('ex4-rg-reg', inc.registers, prog.reg, function(v) {
-      prog.reg = v; renderIncidentRadios();
+    window.AirportGameCore.renderPillSelector('ex4-rg-cat', REG_CATEGORIES, prog.cat, function(v) {
+      prog.cat = v; renderIncidentControls();
     });
     window.AirportGameCore.renderRadioGroup('ex4-rg-follow', inc.followups, prog.follow, function(v) {
-      prog.follow = v; renderIncidentRadios();
+      prog.follow = v; renderIncidentControls();
     });
+    document.getElementById('ex4-inp-unit').value = prog.unit;
+    document.getElementById('ex4-inp-note').value = prog.note;
   }
 
   function renderImpRadios() {
@@ -4639,14 +4736,14 @@ body.is-embed .college-logo {
   }
 
   function updateIncidentVisuals() {
-    var isInc1 = (state.mode === 'inc1');
-    var inc = INCIDENTS[isInc1 ? 1 : 0];
+    var inc = getActiveInc();
     var prog = state.incProgress[inc.id];
 
     document.getElementById('ex4-anom-t1').textContent = inc.boxT1;
     document.getElementById('ex4-anom-t2').textContent = inc.boxT2;
-    document.getElementById('ex4-dmg-tear').style.display = isInc1 ? 'none' : '';
-    document.getElementById('ex4-dmg-seal').style.display = isInc1 ? '' : 'none';
+    document.getElementById('ex4-dmg-tear').style.display = inc.dmgLayer === 'tear' ? '' : 'none';
+    document.getElementById('ex4-dmg-seal').style.display = inc.dmgLayer === 'seal' ? '' : 'none';
+    document.getElementById('ex4-dmg-label').style.display = inc.dmgLayer === 'label' ? '' : 'none';
 
     var anomG = document.getElementById('ex4-svg-anomaly');
     var anomRect = document.getElementById('ex4-anom-rect');
@@ -4685,14 +4782,15 @@ body.is-embed .college-logo {
 
     document.getElementById('ex4-chk-1').textContent = '1. Signaleren: ' + (prog.signaled ? '✓' : 'open');
     document.getElementById('ex4-chk-2').textContent = '2. Stoppen: ' + (prog.stopped ? '✓' : 'open');
-    document.getElementById('ex4-chk-345').textContent = '3–5. Melden & opvolgen: ' + (prog.done ? '✓' : 'open');
+    document.getElementById('ex4-chk-345').textContent = '3–5. Melden & registreren: ' + (prog.done ? '✓' : 'open');
   }
 
   function switchTab(mode) {
     state.mode = mode;
-    document.getElementById('ex4-tab-inc0').className = mode === 'inc0' ? 'btn-secondary' : 'btn-ghost';
-    document.getElementById('ex4-tab-inc1').className = mode === 'inc1' ? 'btn-secondary' : 'btn-ghost';
-    document.getElementById('ex4-tab-imp').className = mode === 'imp' ? 'btn-secondary' : 'btn-ghost';
+    ['inc0', 'inc1', 'inc2', 'imp'].forEach(function(k) {
+      var btn = document.getElementById('ex4-tab-' + k);
+      if (btn) btn.className = (mode === k) ? 'btn-secondary' : 'btn-ghost';
+    });
 
     if (mode === 'imp') {
       document.getElementById('ex4-incident-view').hidden = true;
@@ -4703,32 +4801,32 @@ body.is-embed .college-logo {
     } else {
       document.getElementById('ex4-incident-view').hidden = false;
       document.getElementById('ex4-improve-view').hidden = true;
-      var inc = INCIDENTS[mode === 'inc1' ? 1 : 0];
+      var inc = getActiveInc();
       document.getElementById('ex4-phase-badge').textContent =
-        (mode === 'inc0' ? 'Afwijking 1' : 'Afwijking 2') + (state.incProgress[inc.id].done ? ' (Voltooid ✓)' : ' actief');
+        inc.label + (state.incProgress[inc.id].done ? ' (Voltooid ✓)' : ' actief');
       document.getElementById('ex4-scenario-box').innerHTML = inc.contextHtml;
       window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), null);
       window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-inc'), null);
-      renderIncidentRadios();
+      renderIncidentControls();
       updateIncidentVisuals();
     }
     syncHeader();
   }
 
   function onSignalClick() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+    var inc = getActiveInc();
     state.incProgress[inc.id].signaled = true;
     window.AirportGameCore.SoundFX.play('ok');
     updateIncidentVisuals();
     window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), {
       kind: 'info',
       title: 'Stap 1 uitgevoerd: Afwijking gesignaleerd',
-      text: 'Druk nu in de SVG-werkplek op “STOP OVERDRACHT” zodat de rollerbaan stilvalt en het collo naar het Wachtvak Controle glijdt.'
+      text: 'Druk nu in de SVG-werkplek op “STOP OVERDRACHT” zodat de rollerbaan stilvalt en de eenheid naar het Wachtvak Controle glijdt.'
     });
   }
 
   function onStopClick() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+    var inc = getActiveInc();
     var prog = state.incProgress[inc.id];
     prog.signaled = true;
     prog.stopped = true;
@@ -4736,77 +4834,127 @@ body.is-embed .college-logo {
     updateIncidentVisuals();
     window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-svg'), {
       kind: 'ok',
-      title: 'Stap 1 & 2 uitgevoerd: Rollerbaan gestopt en collo geïsoleerd',
-      text: inc.boxT1 + ' staat veilig in het Wachtvak Controle. Rond nu rechts Stap 3 (melden), Stap 4 (registreren) en Stap 5 (opvolging) af.'
+      title: 'Stap 1 & 2 uitgevoerd: Rollerbaan gestopt en eenheid geïsoleerd',
+      text: inc.boxT1 + ' staat veilig in het Wachtvak Controle. Kies nu rechts de juiste specialistmelding, leg zending en afwijking zelf vast en bepaal de opvolging.'
     });
   }
 
+  function normCode(str) {
+    return String(str || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+
+  function noteIsValid(noteStr, keywords) {
+    var clean = String(noteStr || '').trim().toLowerCase();
+    if (clean.length < 8) return false;
+    return keywords.some(function(kw) { return clean.indexOf(kw) !== -1; });
+  }
+
   function submitIncident() {
-    var inc = INCIDENTS[state.mode === 'inc1' ? 1 : 0];
+    var inc = getActiveInc();
     var prog = state.incProgress[inc.id];
+    prog.unit = document.getElementById('ex4-inp-unit').value;
+    prog.note = document.getElementById('ex4-inp-note').value;
     var fbEl = document.getElementById('ex4-fb-inc');
 
+    /* 1 & 2: Zichtbaar gevolg als papierwerk wordt ingevuld zonder de baan te stoppen */
     if (!prog.signaled || !prog.stopped) {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Zending rolt nog op de actieve baan!',
-        text: 'Gevolg: als je eerst papierwerk kiest zonder het proces te stoppen, rolt de afwijkende zending door naar de uitrijsluis.',
+        title: 'Zending rolt nog op de actieve rollerbaan!',
+        text: 'Gevolg: zolang de baan blijft draaien rolt ' + inc.boxT1 + ' tijdens jouw administratie door naar de uitrijsluis. Signaleer het collo en druk eerst op STOP OVERDRACHT.',
         actions: [{
-          label: 'Hersteloptie: Signaleer en STOP de rollerbaan nu direct',
+          label: 'Hersteloptie: Focus op STOP OVERDRACHT op de vloer',
           onClick: function() {
-            onStopClick();
-            window.AirportGameCore.renderFeedback(fbEl, null);
+            var sbtn = document.getElementById('ex4-svg-stopbtn');
+            if (sbtn) sbtn.focus();
           }
         }]
       });
       return;
     }
 
+    /* 3: Passende specialistmelding uit twee aannemelijke opties */
     if (prog.spec !== 'OK-SPEC') {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Onjuiste keuze bij Stap 3 (Melden aan bevoegde specialist)',
-        text: 'Gevolg: zelf sleutelen aan een beschadigde verpakking of verbroken zegel (of niet melden) brengt de keten in gevaar. Schakel altijd de bevoegde specialist en teamleider in.',
+        title: 'Andere specialistmelding nodig voor dit geval (Stap 3)',
+        text: 'Gevolg: de melding belandt bij de verkeerde functionaris waardoor de beoordeling vertraging oploopt. ' + inc.specWrongHint,
         actions: [{
-          label: 'Hersteloptie: Bekijk opties bij Stap 3 opnieuw',
+          label: 'Hersteloptie: Herzie je melding bij Stap 3',
           onClick: function() { var el = document.getElementById('ex4-rg-spec-opt-0'); if (el) el.focus(); }
         }]
       });
       return;
     }
 
-    if (prog.reg !== 'OK-REG') {
+    /* 4A: Zelf de zending-/eenheidscode vastleggen */
+    if (normCode(prog.unit) !== normCode(inc.expectedCode)) {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Onvolledige registratie bij Stap 4',
-        text: 'Gevolg: zonder feitelijke registratie van nummer, tijdstip, aard van de afwijking en wachtvakstatus ontbreekt dossiervorming.',
+        title: 'Zending- / eenheidscode ontbreekt of wijkt af (Stap 4)',
+        text: 'Gevolg: zonder de exacte eenheidscode uit de loods kan de specialist het juiste collo in het Wachtvak niet terugvinden. Lees de code af van de eenheid op de werkplek.',
         actions: [{
-          label: 'Hersteloptie: Bekijk opties bij Stap 4 opnieuw',
-          onClick: function() { var el = document.getElementById('ex4-rg-reg-opt-0'); if (el) el.focus(); }
+          label: 'Hersteloptie: Corrigeer de eenheidscode',
+          onClick: function() { document.getElementById('ex4-inp-unit').focus(); }
         }]
       });
       return;
     }
 
+    /* 4B: Categorie afwijking */
+    if (prog.cat !== inc.expectedCat) {
+      state.errors += 1;
+      window.AirportGameCore.SoundFX.play('err');
+      syncHeader();
+      window.AirportGameCore.renderFeedback(fbEl, {
+        kind: 'err',
+        title: 'Gekozen afwijkingscategorie past niet bij deze waarneming (Stap 4)',
+        text: 'Gevolg: door een verkeerde categorie in het register wordt de afwijking verkeerd gerouteerd en vertekent de knelpuntanalyse.',
+        actions: [{
+          label: 'Hersteloptie: Kies de juiste categorie in Stap 4',
+          onClick: function() { var el = document.getElementById('ex4-rg-cat-pill-0'); if (el) el.focus(); }
+        }]
+      });
+      return;
+    }
+
+    /* 4C: Zelf feitelijke waarneming noteren */
+    if (!noteIsValid(prog.note, inc.noteKeywords)) {
+      state.errors += 1;
+      window.AirportGameCore.SoundFX.play('err');
+      syncHeader();
+      window.AirportGameCore.renderFeedback(fbEl, {
+        kind: 'err',
+        title: 'Feitelijke notitie in het register is nog te summier (Stap 4)',
+        text: 'Gevolg: de specialist en volgende ploeg kunnen niet opmaken wat er precies aan de hand is. Noteer kort de geconstateerde afwijking en dat de eenheid in het Wachtvak staat.',
+        actions: [{
+          label: 'Hersteloptie: Vul de feitelijke notitie aan',
+          onClick: function() { document.getElementById('ex4-inp-note').focus(); }
+        }]
+      });
+      return;
+    }
+
+    /* 5: Opvolging richting vloer & planning */
     if (prog.follow !== 'OK-FOLLOW') {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Opvolging richting vloer en planning (B1-K1-W2) ontbreekt',
-        text: 'Gevolg: laadploeg en planning weten niet dat de zending geblokkeerd staat. Geef heldere instructie aan het team en informeer de planning.',
+        title: 'Uitgestelde opvolging verstoort de keten (Stap 5 · B1-K1-W2)',
+        text: 'Gevolg: als je pas aan het eind van de dienst meldt of de eenheid zonder vrijgave laat doorlopen, raakt de vluchtplanning ontregeld en weet de laadploeg niet dat het collo geblokkeerd is.',
         actions: [{
-          label: 'Hersteloptie: Bekijk opties bij Stap 5 opnieuw',
+          label: 'Hersteloptie: Herzie je opvolging bij Stap 5',
           onClick: function() { var el = document.getElementById('ex4-rg-follow-opt-0'); if (el) el.focus(); }
         }]
       });
@@ -4815,30 +4963,24 @@ body.is-embed .college-logo {
 
     prog.done = true;
     updateIncidentVisuals();
-    var allThree = state.incProgress.inc0.done && state.incProgress.inc1.done && state.impDone;
-    if (allThree) window.AirportGameCore.notifyExerciseDone(4);
-    window.AirportGameCore.SoundFX.play(allThree ? 'done' : 'ok');
+    var allDone = state.incProgress.inc0.done && state.incProgress.inc1.done && state.incProgress.inc2.done && state.impDone;
+    if (allDone) window.AirportGameCore.notifyExerciseDone(4);
+    window.AirportGameCore.SoundFX.play(allDone ? 'done' : 'ok');
     syncHeader();
 
     var nextActions = [];
     if (!state.incProgress.inc1.done && state.mode === 'inc0') {
-      nextActions.push({
-        label: 'Ga door naar Afwijking 2 →',
-        className: 'btn-primary',
-        onClick: function() { switchTab('inc1'); }
-      });
+      nextActions.push({ label: 'Ga door naar Geval 2 (Kooi T-09) →', className: 'btn-primary', onClick: function() { switchTab('inc1'); } });
+    } else if (!state.incProgress.inc2.done && state.mode !== 'inc2') {
+      nextActions.push({ label: 'Ga door naar Geval 3 (Pallet P-22) →', className: 'btn-primary', onClick: function() { switchTab('inc2'); } });
     } else if (!state.impDone) {
-      nextActions.push({
-        label: 'Ga naar Deel 2: Verbeteractie op Vloerplan →',
-        className: 'btn-primary',
-        onClick: function() { switchTab('imp'); }
-      });
+      nextActions.push({ label: 'Ga naar Deel 2: Verbeteractie op Vloerplan →', className: 'btn-primary', onClick: function() { switchTab('imp'); } });
     }
 
     window.AirportGameCore.renderFeedback(fbEl, {
       kind: 'ok',
-      title: 'Afwijking professioneel afgehandeld (B1-K1-W2 & B1-K2-W1)',
-      text: 'Je hebt gesignaleerd, de rollerbaan veilig gestopt, de bevoegde specialist ingeschakeld, feitelijk geregistreerd en het team helder aangestuurd.',
+      title: inc.label + ' professioneel afgehandeld (B1-K1-W2 & B1-K2-W1)',
+      text: 'Je hebt de baan op tijd gestopt, de juiste specialistmelding gekozen, eenheid ' + inc.expectedCode + ' en de afwijking feitelijk geregistreerd en direct opgevolgd richting ploeg en planning.',
       actions: nextActions
     });
   }
@@ -4883,12 +5025,10 @@ body.is-embed .college-logo {
         title: 'Plaats eerst beide verbetermaatregelen op het SVG-vloerplan',
         text: 'Klik links op zowel Knelpunt 1 (haakse bocht) als Knelpunt 2 (overdrachtszone) zodat je voorstel concreet zichtbaar is.',
         actions: [{
-          label: 'Hersteloptie: Plaats beide maatregelen op het vloerplan',
+          label: 'Hersteloptie: Focus op het SVG-vloerplan',
           onClick: function() {
-            state.impInstalled.rail = true;
-            state.impInstalled.board = true;
-            updateImproveVisuals();
-            window.AirportGameCore.renderFeedback(fbEl, null);
+            var hs = !state.impInstalled.rail ? document.getElementById('ex4-hotspot-rail') : document.getElementById('ex4-hotspot-board');
+            if (hs) hs.focus();
           }
         }]
       });
@@ -4899,10 +5039,13 @@ body.is-embed .college-logo {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
+      var reason = state.impProposal === 'WRONG-SYMPTOM'
+        ? 'Een extra controleur aan het einde van de keten pakt de oorzaak in bocht B en de ploegwissel niet aan (symptoombestrijding).'
+        : 'De rollerbaan volledig stilleggen en handmatig dragen is bedrijfseconomisch en arbo-technisch niet haalbaar bij luchtvracht.';
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Onderbouwing sluit nog niet aan bij een realistisch verbetervoorstel (B1-K2-W2)',
-        text: 'Gevolg: zonder concrete koppeling tussen oorzaak, fysieke maatregel en keteneffect overtuigt het voorstel niet in het teamoverleg.',
+        title: 'Onderbouwing pakt de bronoorzaak nog niet haalbaar aan (B1-K2-W2)',
+        text: reason + ' Koppel je geplaatste vloeraanpassingen concreet aan schadevoorkoming en ketendoorlooptijd.',
         actions: [{
           label: 'Hersteloptie: Bekijk de onderbouwingsopties opnieuw',
           onClick: function() { var el = document.getElementById('ex4-rg-imp-opt-0'); if (el) el.focus(); }
@@ -4912,22 +5055,20 @@ body.is-embed .college-logo {
     }
 
     state.impDone = true;
-    var allThree = state.incProgress.inc0.done && state.incProgress.inc1.done && state.impDone;
-    if (allThree) window.AirportGameCore.notifyExerciseDone(4);
-    window.AirportGameCore.SoundFX.play(allThree ? 'done' : 'ok');
+    var allDone = state.incProgress.inc0.done && state.incProgress.inc1.done && state.incProgress.inc2.done && state.impDone;
+    if (allDone) window.AirportGameCore.notifyExerciseDone(4);
+    window.AirportGameCore.SoundFX.play(allDone ? 'done' : 'ok');
     document.getElementById('ex4-phase-badge').textContent = 'Deel 2 voltooid ✓';
     syncHeader();
 
     var acts = [];
-    if (!state.incProgress.inc0.done) {
-      acts.push({ label: 'Rond ook Afwijking 1 nog af →', className: 'btn-primary', onClick: function() { switchTab('inc0'); } });
-    } else if (!state.incProgress.inc1.done) {
-      acts.push({ label: 'Rond ook Afwijking 2 nog af →', className: 'btn-primary', onClick: function() { switchTab('inc1'); } });
-    }
+    if (!state.incProgress.inc0.done) acts.push({ label: 'Rond ook Geval 1 (K-14) af →', className: 'btn-primary', onClick: function() { switchTab('inc0'); } });
+    else if (!state.incProgress.inc1.done) acts.push({ label: 'Rond ook Geval 2 (T-09) af →', className: 'btn-primary', onClick: function() { switchTab('inc1'); } });
+    else if (!state.incProgress.inc2.done) acts.push({ label: 'Rond ook Geval 3 (P-22) af →', className: 'btn-primary', onClick: function() { switchTab('inc2'); } });
 
     window.AirportGameCore.renderFeedback(fbEl, {
       kind: 'ok',
-      title: allThree ? 'Oefening 4 volledig afgerond!' : 'Verbetervoorstel goedgekeurd door teamleider (B1-K2-W2)!',
+      title: allDone ? 'Oefening 4 volledig afgerond!' : 'Verbetervoorstel goedgekeurd door teamleider (B1-K2-W2)!',
       text: 'Je hebt op basis van de knelpuntanalyse concrete aanpassingen op het vloerplan ingericht én het keteneffect helder onderbouwd.',
       actions: acts
     });
@@ -4936,12 +5077,15 @@ body.is-embed .college-logo {
   function resetEx4() {
     state.errors = 0;
     state.incProgress = {
-      inc0: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' },
-      inc1: { signaled: false, stopped: false, done: false, spec: '', reg: '', follow: '' }
+      inc0: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' },
+      inc1: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' },
+      inc2: { signaled: false, stopped: false, done: false, spec: '', unit: '', cat: '', note: '', follow: '' }
     };
     state.impInstalled = { rail: false, board: false };
     state.impProposal = '';
     state.impDone = false;
+    var hd = document.getElementById('ex4-hint-drawer');
+    if (hd) hd.open = false;
     window.AirportGameCore.renderFeedback(document.getElementById('ex4-fb-imp'), null);
     switchTab('inc0');
   }
@@ -4950,7 +5094,15 @@ body.is-embed .college-logo {
     if (!document.getElementById('module-ex4')) return;
     document.getElementById('ex4-tab-inc0').addEventListener('click', function() { switchTab('inc0'); });
     document.getElementById('ex4-tab-inc1').addEventListener('click', function() { switchTab('inc1'); });
+    document.getElementById('ex4-tab-inc2').addEventListener('click', function() { switchTab('inc2'); });
     document.getElementById('ex4-tab-imp').addEventListener('click', function() { switchTab('imp'); });
+
+    document.getElementById('ex4-inp-unit').addEventListener('input', function(ev) {
+      state.incProgress[getActiveInc().id].unit = ev.target.value;
+    });
+    document.getElementById('ex4-inp-note').addEventListener('input', function(ev) {
+      state.incProgress[getActiveInc().id].note = ev.target.value;
+    });
 
     document.getElementById('ex4-svg-anomaly').addEventListener('click', onSignalClick);
     document.getElementById('ex4-svg-stopbtn').addEventListener('click', onStopClick);
@@ -4978,43 +5130,186 @@ body.is-embed .college-logo {
 (function() {
   'use strict';
 
-  var P2_ROUTE_PILLS = [
-    { val: 'NLA-ALP', text: 'NLA → ALP' },
-    { val: 'NLA-NTH', text: 'NLA → NTH' }
+  var BASIS_PILLS = [
+    { val: 'GROSS', text: 'Brutogewicht (weegbrug)' },
+    { val: 'VOLUME', text: 'Volumegewicht (L×B×H ÷ 6000)' }
   ];
 
-  /* Gevarieerde optieposities (geen enkel juist antwoord staat voorspelbaar op index 0!) */
-  var P1_DLG_OPTS = [
-    { val: 'WRONG-A', text: 'Voorstel A: Factureren op 142,2 kg bruto (€ 315,18), vrijblijvende levertijd zonder tussentijdse statusmeldingen' },
-    { val: 'OK-B', text: 'Voorstel B: Samenvatten & verifiëren — 300,0 kg volumegewicht (€ 495,00 totaal), gereed op NTH vrijdag vóór 12:00 uur + proactieve trajectmeldingen' },
-    { val: 'WRONG-C', text: 'Voorstel C: Factureren op 300,0 kg tegen het duurste <100 kg-tarief (€ 735,00) zonder tijdsafspraak' }
-  ];
-
-  var P2_CUST_OPTS = [
-    { val: 'WRONG-INVOER', text: 'Fictieve invoeraangifte opmaken zonder bericht aan afzender' },
-    { val: 'WRONG-NONE', text: 'Geen douaneformulier koppelen en conceptblad met 3 dozen vrijgeven' },
-    { val: 'OK-UITVOER', text: 'Fictieve uitvoeraangifte koppelen én gecorrigeerd LVB-710 bevestigen aan afzender en vervoerder' }
-  ];
-
-  var P4_SPEC_OPTS = [
-    { val: 'WRONG-SELF', text: 'Zelf kooi openen, nieuw bandje omdoen en zonder melding meesturen' },
-    { val: 'OK-SPEC', text: 'Kooi gesloten in wachtvak laten, direct melden bij bevoegde controlespecialist/teamleider en nummer K-88 + afwijking vastleggen in afwijkingsregister' },
-    { val: 'WRONG-LATER', text: 'Pas na vertrek van de vlucht noteren zonder iemand in te schakelen' }
-  ];
-
-  var P4_FOL_OPTS = [
-    { val: 'WRONG-FOL', text: 'Geen instructie geven zodat de volgende collega K-88 alsnog oplaadt' },
-    { val: 'OK-FOL', text: 'Laadploeg informeren dat K-88 geblokkeerd blijft tot vrijgave door specialist en transportplanning direct bijwerken' }
-  ];
-
-  var P4_PROP_OPTS = [
-    { val: 'WRONG-PROP', text: 'Alle controles overslaan zodat de uitrijbaan nooit meer hoeft te stoppen' },
-    { val: 'OK-PROP', text: 'Vast eindcontrole- en zegelcheckpunt vóór de uitrijsluis voorkomt dat beschadigde of onverzegelde eenheden pas bij vertrek tot ketenvertraging leiden' }
+  var SHIFTS = [
+    {
+      id: 's0',
+      shortLabel: 'Shift A actief',
+      code: 'AFX-710',
+      client: 'KlimaKamer Onderdelen B.V.',
+      routeCode: 'NLA-NTH',
+      routeLabel: 'NLA → NTH',
+      pcsCount: 5,
+      pcsBadge: '5× collo',
+      pcsLabel: '5 identieke dozen',
+      goodsShort: 'Luchtroosters · NLA → NTH',
+      dimsText: 'Uitgelezen: 100 × 60 × 60 cm per doos (5 dozen)',
+      L: 100, B: 60, H: 60,
+      grossTotal: 142.2,
+      volPerBox: 60.0,
+      rawVolTotal: 300.0,
+      expectedBasis: 'VOLUME',
+      expectedCW: 300.0,
+      expectedRate: 1.50,
+      dossierFee: 45.00,
+      expectedPrice: 495.00,
+      rateCardHtml: '<strong>Fictieve Tariefkaart AFX-710 (NLA → NTH, 5 identieke dozen):</strong>' +
+        '<ul style="margin:4px 0 0 18px; padding:0;">' +
+        '<li><strong>Rekenfactor volumegewicht:</strong> <code>(L × B × H in cm) ÷ 6000</code> per doos × 5 dozen.</li>' +
+        '<li><strong>Afrondingsregel casus:</strong> Vrachtplichtig gewicht naar boven afronden op <code>0,5 kg</code>.</li>' +
+        '<li><strong>Staffel:</strong> <code>&lt; 100 kg: € 2,30/kg</code> · <code>100–299,5 kg: € 1,90/kg</code> · <code>≥ 300 kg: € 1,50/kg</code> + <strong>€ 45,00</strong> vaste dossierkosten.</li>' +
+        '</ul>',
+      clientQuestion: '1C. Klantvraag KlimaKamer B.V.: <em>“Onze monteurs verwachten de 5 dozen vrijdag vóór 12:00 uur op NTH en willen updates onderweg. Welk contractvoorstel legt u vast?”</em>',
+      /* Offertevoorstellen worden PAS na 1B in de DOM geplaatst; alle 3 even lang & professioneel! */
+      dlgOptions: [
+        { val: 'WRONG-A', text: 'Voorstel A: Contract op 300,0 kg (€ 495,00 totaal) voor NLA → NTH met standaard doorlooptijd binnen 3 werkdagen en afleverbericht achteraf.' },
+        { val: 'OK-B', text: 'Voorstel B: Contract op 300,0 kg (€ 495,00 totaal) voor NLA → NTH, beschikbaar vrijdag vóór 12:00 uur en met proactieve trajectmeldingen onderweg.' },
+        { val: 'WRONG-C', text: 'Voorstel C: Contract op 142,2 kg brutogewicht (€ 315,18 totaal) voor NLA → NTH, beschikbaar vrijdag vóór 12:00 uur en met proactieve trajectmeldingen.' }
+      ],
+      p2: {
+        sub: 'Deelcriteria: 2A Discrepantie op conceptblad aanwijzen (5 pt) · 2B Fictieve LVB invullen (10 pt) · 2C Douane-opdracht, waarde & ketenmelding (10 pt). (Genormaliseerd dossier: 5 dozen, 142,2 kg bruto.)',
+        srcHead: 'GECONTROLEERDE BRON: PAKLIJST & FACTUUR HF-710 ✓',
+        srcL1: 'Traject: NLA → NTH (buiten oefengebied · fictieve uitvoeraangifte vereist)',
+        srcL2: 'Telling loods & paklijst: 5 dozen luchtroosters · Brutogewicht: 142,2 kg',
+        srcL3: 'Goederenwaarde Handelsfactuur HF-710: € 6.200,- (hele €)',
+        fields: ['NLA → NTH (Northgate)', '3 dozen luchtroosters', '142,2 kg bruto (overeengekomen met weegbrug)'],
+        bugIdx: 1,
+        bugHint: 'Vergelijk het aantal dozen op het conceptblad met de gecontroleerde paklijst.',
+        routePills: [{ val: 'NLA-ALP', text: 'NLA → ALP' }, { val: 'NLA-NTH', text: 'NLA → NTH' }],
+        expectedRoute: 'NLA-NTH',
+        expectedPcs: 5,
+        expectedGross: 142.2,
+        expectedVal: 6200,
+        customsOpts: [
+          { val: 'WRONG-INVOER', text: 'Fictieve invoeraangifte koppelen en het gecorrigeerde LVB-710 bevestigen aan afzender en vervoerder.' },
+          { val: 'WRONG-DOORVOER', text: 'Fictieve doorvoerregistratie koppelen en het gecorrigeerde LVB-710 pas na vluchtvertrek bevestigen.' },
+          { val: 'OK-UITVOER', text: 'Fictieve uitvoeraangifte koppelen en het gecorrigeerde LVB-710 direct bevestigen aan afzender en vervoerder.' }
+        ]
+      },
+      p3: {
+        sub: 'Deelcriteria: 3A Passende laadeenheid voor 770 kg / 4,9 m³ (5 pt) · 3B Veilige stapelvolgorde zwaar/breekbaar (10 pt) · 3C Contourmal middenzone & balans ±150 kg (10 pt).',
+        uldLabel: '3A. Kies beschikbare laadeenheid voor de 4 zendingen van vlucht AFX-710 (770 kg · 4,9 m³):',
+        items: [
+          { id: 'Z1', name: 'Kist Z1 – Compressorblokken', weight: 300, kind: 'heavy', badge: 'ZWAAR · Onderlaag', cls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
+          { id: 'Z2', name: 'Kist Z2 – Gietijzeren kleppen', weight: 260, kind: 'heavy', badge: 'ZWAAR · Onderlaag', cls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
+          { id: 'Z3', name: 'Dozen Z3 – Luchtroosters 145 cm', weight: 142, kind: 'tall', badge: 'HOOG · Middenzone', cls: 'tech-badge tech-tall', fill: '#FFF2D6', stroke: '#7D4900' },
+          { id: 'Z4', name: 'Kist Z4 – Kalibratiespiegels', weight: 68, kind: 'fragile', badge: 'BREEKBAAR · Bovenop', cls: 'tech-badge tech-fragile', fill: '#E0F4F7', stroke: '#0D5964' }
+        ]
+      },
+      p4: {
+        beltTitle: 'UITRIJBAAN AFX-710 — KRITISCHE AFWIJKING KOOI K-88',
+        dmgLayer: 'seal',
+        unitTitle: 'Kooi K-88 (Zegel los!)',
+        expectedCode: 'K-88',
+        specOpts: [
+          { val: 'WRONG-DMG', text: 'Melding aan de kwaliteitsspecialist schade & teamleider loods voor beoordeling van fysieke verpakkingsschade aan een omdoos.' },
+          { val: 'OK-SPEC', text: 'Melding aan de controlefunctionaris zegel- en ketenintegriteit met kopie aan de teamleider vanwege het verbroken controlezegel.' }
+        ],
+        followOpts: [
+          { val: 'WRONG-FOL', text: 'Kooi K-88 in het Wachtvak parkeren en de transportplanning pas aan het eind van de avondshift gebundeld op de hoogte brengen.' },
+          { val: 'OK-FOL', text: 'Laadploeg direct instrueren dat Kooi K-88 gesloten en geblokkeerd blijft tot vrijgave door de specialist, en de planning direct bijwerken.' }
+        ],
+        propOpts: [
+          { val: 'WRONG-PROP', text: 'Een extra medewerker bij het vliegtuigplatform inzetten om losse zegels vlak vóór het beladen van het toestel alsnog op te sporen.' },
+          { val: 'OK-PROP', text: 'Een vast eindcontrole- en zegelcheckpunt vóór de uitrijsluis onderschept afwijkingen vroegtijdig en voorkomt ketenvertraging bij vertrek.' }
+        ],
+        impIdle: '4C. Klik hier op vloerplan: Plaats Vast Eindcontrole- & Zegelcheckpunt vóór uitrijsluis',
+        impDone: '✓ Vast Eindcontrole- & Zegelcheckpunt geplaatst op vloerplan'
+      }
+    },
+    {
+      id: 's1',
+      shortLabel: 'Shift B (nieuw) actief',
+      code: 'AFX-824',
+      client: 'VeldWerk Pomptechniek B.V.',
+      routeCode: 'NLA-MDP',
+      routeLabel: 'NLA → MDP',
+      pcsCount: 3,
+      pcsBadge: '3× collo',
+      pcsLabel: '3 identieke dozen',
+      goodsShort: 'Pompkleppen · NLA → MDP',
+      dimsText: 'Uitgelezen: 105 × 65 × 60 cm per doos (3 dozen)',
+      L: 105, B: 65, H: 60,
+      grossTotal: 124.4,
+      volPerBox: 68.25,
+      rawVolTotal: 204.75,
+      expectedBasis: 'VOLUME',
+      expectedCW: 205.0,
+      expectedRate: 1.90,
+      dossierFee: 45.00,
+      expectedPrice: 434.50,
+      rateCardHtml: '<strong>Fictieve Tariefkaart AFX-824 (NLA → MDP, 3 identieke dozen):</strong>' +
+        '<ul style="margin:4px 0 0 18px; padding:0;">' +
+        '<li><strong>Rekenfactor volumegewicht:</strong> <code>(L × B × H in cm) ÷ 6000</code> per doos × 3 dozen.</li>' +
+        '<li><strong>Afrondingsregel casus:</strong> Vrachtplichtig gewicht naar boven afronden op <code>0,5 kg</code>.</li>' +
+        '<li><strong>Staffel:</strong> <code>&lt; 100 kg: € 2,30/kg</code> · <code>100–299,5 kg: € 1,90/kg</code> · <code>≥ 300 kg: € 1,50/kg</code> + <strong>€ 45,00</strong> vaste dossierkosten.</li>' +
+        '</ul>',
+      clientQuestion: '1C. Klantvraag VeldWerk Pomptechniek B.V.: <em>“De 3 dozen moeten donderdag vóór 16:00 uur op MDP klaarstaan met actieve aankomstmelding. Welk contractvoorstel legt u vast?”</em>',
+      dlgOptions: [
+        { val: 'WRONG-A', text: 'Voorstel A: Contract op 124,5 kg brutogewicht (€ 281,55 totaal) voor NLA → MDP, gereed donderdag vóór 16:00 uur met actieve aankomstmelding.' },
+        { val: 'WRONG-C', text: 'Voorstel B: Contract op 205,0 kg (€ 434,50 totaal) voor NLA → MDP met vrijblijvende levertijd binnen 4 werkdagen en melding achteraf.' },
+        { val: 'OK-B', text: 'Voorstel C: Contract op 205,0 kg (€ 434,50 totaal) voor NLA → MDP, gereed donderdag vóór 16:00 uur en met actieve aankomstmelding.' }
+      ],
+      p2: {
+        sub: 'Deelcriteria: 2A Discrepantie op conceptblad aanwijzen (5 pt) · 2B Fictieve LVB invullen (10 pt) · 2C Douane-opdracht, waarde & ketenmelding (10 pt). (Genormaliseerd dossier: 3 dozen, 124,4 kg bruto.)',
+        srcHead: 'GECONTROLEERDE BRON: PAKLIJST & FACTUUR HF-824 ✓',
+        srcL1: 'Traject: NLA → MDP (buiten oefengebied · fictieve uitvoeraangifte vereist)',
+        srcL2: 'Telling loods & paklijst: 3 dozen pompkleppen · Brutogewicht: 124,4 kg',
+        srcL3: 'Goederenwaarde Handelsfactuur HF-824: € 5.400,- (hele €)',
+        fields: ['NLA → MDP (MedPort)', '3 dozen pompkleppen', '142,4 kg bruto (cijferverwisseling t.o.v. weegbrug)'],
+        bugIdx: 2,
+        bugHint: 'Vergelijk het brutogewicht op het conceptblad nauwkeurig met de gecontroleerde paklijst.',
+        routePills: [{ val: 'NLA-MDP', text: 'NLA → MDP' }, { val: 'NLA-NTH', text: 'NLA → NTH' }],
+        expectedRoute: 'NLA-MDP',
+        expectedPcs: 3,
+        expectedGross: 124.4,
+        expectedVal: 5400,
+        customsOpts: [
+          { val: 'WRONG-DOORVOER', text: 'Fictieve doorvoerregistratie koppelen en het gecorrigeerde LVB-824 pas na vluchtvertrek bevestigen.' },
+          { val: 'OK-UITVOER', text: 'Fictieve uitvoeraangifte koppelen en het gecorrigeerde LVB-824 direct bevestigen aan afzender en vervoerder.' },
+          { val: 'WRONG-INVOER', text: 'Fictieve invoeraangifte koppelen en het gecorrigeerde LVB-824 bevestigen aan afzender en vervoerder.' }
+        ]
+      },
+      p3: {
+        sub: 'Deelcriteria: 3A Passende laadeenheid voor 770 kg / 4,8 m³ (5 pt) · 3B Veilige stapelvolgorde zwaar/breekbaar (10 pt) · 3C Contourmal middenzone & balans ±150 kg (10 pt).',
+        uldLabel: '3A. Kies beschikbare laadeenheid voor de 4 zendingen van vlucht AFX-824 (770 kg · 4,8 m³):',
+        items: [
+          { id: 'Z1', name: 'Kist Z1 – Gietstalen pomphuis', weight: 310, kind: 'heavy', badge: 'ZWAAR · Onderlaag', cls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
+          { id: 'Z2', name: 'Kist Z2 – Flenskoppelingen', weight: 270, kind: 'heavy', badge: 'ZWAAR · Onderlaag', cls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
+          { id: 'Z3', name: 'Dozen Z3 – Pompkleppen 145 cm', weight: 124, kind: 'tall', badge: 'HOOG · Middenzone', cls: 'tech-badge tech-tall', fill: '#FFF2D6', stroke: '#7D4900' },
+          { id: 'Z4', name: 'Kist Z4 – Drukmeters (glas)', weight: 66, kind: 'fragile', badge: 'BREEKBAAR · Bovenop', cls: 'tech-badge tech-fragile', fill: '#E0F4F7', stroke: '#0D5964' }
+        ]
+      },
+      p4: {
+        beltTitle: 'UITRIJBAAN AFX-824 — KRITISCHE AFWIJKING DOOS D-41',
+        dmgLayer: 'tear',
+        unitTitle: 'Doos D-41 (Hoek gescheurd!)',
+        expectedCode: 'D-41',
+        specOpts: [
+          { val: 'OK-SPEC', text: 'Melding aan de kwaliteitsspecialist schade & teamleider loods voor beoordeling van de opengescheurde omdoos en herverpakkingsbesluit.' },
+          { val: 'WRONG-SEAL', text: 'Melding aan de controlefunctionaris zegel- en ketenintegriteit voor onderzoek naar een verbroken sluitstrip op een transportkooi.' }
+        ],
+        followOpts: [
+          { val: 'OK-FOL', text: 'Laadploeg direct instrueren dat Doos D-41 in het Wachtvak geblokkeerd blijft tot herverpakkingsbesluit, en de planning direct bijwerken.' },
+          { val: 'WRONG-FOL', text: 'Doos D-41 in het Wachtvak laten staan en de transportplanning pas aan het eind van de avondshift gebundeld op de hoogte brengen.' }
+        ],
+        propOpts: [
+          { val: 'OK-PROP', text: 'Een vast eindcontrole- en schadecheckpunt vóór de uitrijsluis onderschept beschadigde colli vroegtijdig en voorkomt ketenvertraging bij vertrek.' },
+          { val: 'WRONG-PROP', text: 'Een extra medewerker bij het vliegtuigplatform inzetten om beschadigde dozen vlak vóór het beladen van het toestel alsnog te signaleren.' }
+        ],
+        impIdle: '4C. Klik hier op vloerplan: Plaats Vast Eindcontrole- & Schadecheckpunt vóór uitrijsluis',
+        impDone: '✓ Vast Eindcontrole- & Schadecheckpunt geplaatst op vloerplan'
+      }
+    }
   ];
 
   var CRITERIA_DEF = {
     '1A': { phase: 1, max: 5, label: '1A. Meetbrug & weegschaal uitlezen (5 pt)' },
-    '1B': { phase: 1, max: 10, label: '1B. Vrachtplichtig gewicht & vrachtprijs (10 pt)' },
+    '1B': { phase: 1, max: 10, label: '1B. Gewichtsbasis, vrachtplichtig gewicht & vrachtprijs (10 pt)' },
     '1C': { phase: 1, max: 10, label: '1C. Klantverificatie & contractvoorstel (10 pt)' },
     '2A': { phase: 2, max: 5, label: '2A. Discrepantie op conceptblad signaleren (5 pt)' },
     '2B': { phase: 2, max: 10, label: '2B. Fictieve Luchtvrachtbrief invullen (10 pt)' },
@@ -5023,16 +5318,9 @@ body.is-embed .college-logo {
     '3B': { phase: 3, max: 10, label: '3B. Veilige stapelvolgorde zwaar/breekbaar (10 pt)' },
     '3C': { phase: 3, max: 10, label: '3C. Contourmal middenzone & balans (10 pt)' },
     '4A': { phase: 4, max: 10, label: '4A. Kritisch incident signaleren & direct stoppen (10 pt)' },
-    '4B': { phase: 4, max: 10, label: '4B. Melden aan specialist, registreren & opvolgen (10 pt)' },
+    '4B': { phase: 4, max: 10, label: '4B. Specialistmelding, zelf code registreren & opvolgen (10 pt)' },
     '4C': { phase: 4, max: 5, label: '4C. Vloeraanpassing plaatsen & verbetervoorstel (5 pt)' }
   };
-
-  var P3_ITEMS = [
-    { id: 'Z1', name: 'Kist Z1 – Compressorblokken', weight: 300, kind: 'heavy', badge: 'ZWAAR · Onderlaag', cls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
-    { id: 'Z2', name: 'Kist Z2 – Gietijzeren kleppen', weight: 260, kind: 'heavy', badge: 'ZWAAR · Onderlaag', cls: 'tech-badge tech-heavy', fill: '#DCE8F5', stroke: '#1F4368' },
-    { id: 'Z3', name: 'Dozen Z3 – Luchtroosters 145 cm', weight: 142, kind: 'tall', badge: 'HOOG · Middenzone', cls: 'tech-badge tech-tall', fill: '#FFF2D6', stroke: '#7D4900' },
-    { id: 'Z4', name: 'Kist Z4 – Kalibratiespiegels', weight: 68, kind: 'fragile', badge: 'BREEKBAAR · Bovenop', cls: 'tech-badge tech-fragile', fill: '#E0F4F7', stroke: '#0D5964' }
-  ];
 
   function p3Pictogram(kind, cx, y, color) {
     if (kind === 'heavy') {
@@ -5045,10 +5333,13 @@ body.is-embed .college-logo {
   }
 
   var state = {
+    shiftIdx: 0,
     phase: 1,
     errors: 0,
     mistakesByCrit: {},
     p1Measured: false,
+    p1Basis: '',
+    p1CalcPassed: false,
     p1Dlg: '',
     p2BugFound: false,
     p2Route: '',
@@ -5060,10 +5351,15 @@ body.is-embed .college-logo {
     p4Stopped: false,
     p4ImpPlaced: false,
     p4Spec: '',
+    p4Unit: '',
     p4Follow: '',
     p4Prop: '',
     finished: false
   };
+
+  function curShift() {
+    return SHIFTS[state.shiftIdx] || SHIFTS[0];
+  }
 
   function penalize(critId) {
     state.errors += 1;
@@ -5072,12 +5368,19 @@ body.is-embed .college-logo {
     syncHeader();
   }
 
+  /* Gokbestendige puntentelling: 1 fout = hersteld (6/10 of 3/5), 2 fouten = 2/10 (1/5), >=3 fouten (gokken) = 0 pt! */
   function getCritScore(critId) {
     var def = CRITERIA_DEF[critId];
     var m = state.mistakesByCrit[critId] || 0;
     if (m === 0) return def.max;
-    if (def.max === 10) return m === 1 ? 6 : 4;
-    return m === 1 ? 3 : 2;
+    if (def.max === 10) {
+      if (m === 1) return 6;
+      if (m === 2) return 2;
+      return 0;
+    }
+    if (m === 1) return 3;
+    if (m === 2) return 1;
+    return 0;
   }
 
   function getPhaseScore(pNum) {
@@ -5097,7 +5400,6 @@ body.is-embed .college-logo {
     return mod && !mod.hidden;
   }
 
-  /* Eerlijke fase-teller: toekomstige fasen tonen 'Open · max. 25' i.p.v. '25/25 pt'! */
   function updatePhaseScorePills() {
     for (var p = 1; p <= 4; p++) {
       var el = document.getElementById('ex5-pts-' + p);
@@ -5135,22 +5437,39 @@ body.is-embed .college-logo {
   }
 
   function renderAllSelectors() {
-    window.AirportGameCore.renderRadioGroup('ex5-p1-rg-dlg', P1_DLG_OPTS, state.p1Dlg, function(v) {
-      state.p1Dlg = v; renderAllSelectors();
+    var sh = curShift();
+
+    window.AirportGameCore.renderPillSelector('ex5-p1-pills-basis', BASIS_PILLS, state.p1Basis, function(v) {
+      if (state.p1CalcPassed) return;
+      state.p1Basis = v; renderAllSelectors();
     });
-    window.AirportGameCore.renderPillSelector('ex5-p2-pills-route', P2_ROUTE_PILLS, state.p2Route, function(v) {
+
+    /* Offertevoorstellen 1C worden UITSLUITEND gerenderd nadat de student 1B zelf goed heeft berekend! */
+    var dlgWrap = document.getElementById('ex5-p1-rg-dlg');
+    if (state.p1CalcPassed) {
+      document.getElementById('ex5-p1-step1c').hidden = false;
+      document.getElementById('ex5-p1-client-q').innerHTML = sh.clientQuestion;
+      window.AirportGameCore.renderRadioGroup('ex5-p1-rg-dlg', sh.dlgOptions, state.p1Dlg, function(v) {
+        state.p1Dlg = v; renderAllSelectors();
+      });
+    } else {
+      document.getElementById('ex5-p1-step1c').hidden = true;
+      if (dlgWrap) dlgWrap.innerHTML = '';
+    }
+
+    window.AirportGameCore.renderPillSelector('ex5-p2-pills-route', sh.p2.routePills, state.p2Route, function(v) {
       state.p2Route = v; renderAllSelectors();
     });
-    window.AirportGameCore.renderRadioGroup('ex5-p2-rg-customs', P2_CUST_OPTS, state.p2Customs, function(v) {
+    window.AirportGameCore.renderRadioGroup('ex5-p2-rg-customs', sh.p2.customsOpts, state.p2Customs, function(v) {
       state.p2Customs = v; renderAllSelectors();
     });
-    window.AirportGameCore.renderRadioGroup('ex5-p4-rg-spec', P4_SPEC_OPTS, state.p4Spec, function(v) {
+    window.AirportGameCore.renderRadioGroup('ex5-p4-rg-spec', sh.p4.specOpts, state.p4Spec, function(v) {
       state.p4Spec = v; renderAllSelectors(); updateP4Visuals();
     });
-    window.AirportGameCore.renderRadioGroup('ex5-p4-rg-follow', P4_FOL_OPTS, state.p4Follow, function(v) {
+    window.AirportGameCore.renderRadioGroup('ex5-p4-rg-follow', sh.p4.followOpts, state.p4Follow, function(v) {
       state.p4Follow = v; renderAllSelectors(); updateP4Visuals();
     });
-    window.AirportGameCore.renderRadioGroup('ex5-p4-rg-prop', P4_PROP_OPTS, state.p4Prop, function(v) {
+    window.AirportGameCore.renderRadioGroup('ex5-p4-rg-prop', sh.p4.propOpts, state.p4Prop, function(v) {
       state.p4Prop = v; renderAllSelectors();
     });
 
@@ -5161,6 +5480,41 @@ body.is-embed .college-logo {
       btn.classList.toggle('is-selected', sel);
       btn.setAttribute('aria-checked', sel ? 'true' : 'false');
     });
+  }
+
+  function applyShiftContent() {
+    var sh = curShift();
+    document.getElementById('ex5-tab-s0').className = state.shiftIdx === 0 ? 'btn-secondary' : 'btn-ghost';
+    document.getElementById('ex5-tab-s1').className = state.shiftIdx === 1 ? 'btn-secondary' : 'btn-ghost';
+    document.getElementById('ex5-shift-badge').textContent = sh.shortLabel;
+    document.getElementById('ex5-shift-pill-txt').textContent = 'Fictieve avondshift ' + sh.code;
+
+    /* Fase 1 visuals */
+    document.getElementById('ex5-p1-badge-pcs').textContent = sh.pcsBadge;
+    document.getElementById('ex5-p1-lbl-pcs').textContent = sh.pcsLabel;
+    document.getElementById('ex5-p1-lbl-goods').textContent = sh.goodsShort;
+    document.getElementById('ex5-p1-ratecard').innerHTML = sh.rateCardHtml;
+
+    /* Fase 2 visuals */
+    document.getElementById('ex5-p2-sub').textContent = sh.p2.sub;
+    document.getElementById('ex5-p2-src-head').textContent = sh.p2.srcHead;
+    document.getElementById('ex5-p2-src-l1').textContent = sh.p2.srcL1;
+    document.getElementById('ex5-p2-src-l2').textContent = sh.p2.srcL2;
+    document.getElementById('ex5-p2-src-l3').textContent = sh.p2.srcL3;
+    for (var i = 0; i < 3; i++) {
+      document.getElementById('ex5-p2-v' + i).textContent = sh.p2.fields[i];
+      document.getElementById('ex5-p2-f' + i).setAttribute('aria-label', 'Conceptveld ' + (i + 1) + ': ' + sh.p2.fields[i]);
+    }
+
+    /* Fase 3 visuals */
+    document.getElementById('ex5-p3-sub').textContent = sh.p3.sub;
+    document.getElementById('ex5-p3-uld-label').textContent = sh.p3.uldLabel;
+
+    /* Fase 4 visuals */
+    document.getElementById('ex5-p4-belt-title').textContent = sh.p4.beltTitle;
+    document.getElementById('ex5-p4-at1').textContent = sh.p4.unitTitle;
+    document.getElementById('ex5-p4-dmg-seal').style.display = sh.p4.dmgLayer === 'seal' ? '' : 'none';
+    document.getElementById('ex5-p4-dmg-tear').style.display = sh.p4.dmgLayer === 'tear' ? '' : 'none';
   }
 
   function goToPhase(pNum, prevMsg) {
@@ -5186,35 +5540,43 @@ body.is-embed .college-logo {
 
   /* ---- FASE 1 ---- */
   function readP1Scale() {
+    var sh = curShift();
     state.p1Measured = true;
-    document.getElementById('ex5-p1-dims').textContent = 'Uitgelezen: 100 × 60 × 60 cm per doos (5 dozen)';
+    document.getElementById('ex5-p1-dims').textContent = sh.dimsText;
     document.getElementById('ex5-p1-led').setAttribute('fill', '#34D399');
     document.getElementById('ex5-p1-read-rect').setAttribute('fill', '#E9F2FA');
     var plat = document.getElementById('ex5-p1-plat');
     plat.style.transform = 'translateY(3px)';
     setTimeout(function() { plat.style.transform = 'translateY(0px)'; }, 220);
-    window.AirportGameCore.animateNumber(document.getElementById('ex5-p1-weight'), 142.2, ' kg', 1, 360);
+    window.AirportGameCore.animateNumber(document.getElementById('ex5-p1-weight'), sh.grossTotal, ' kg', 1, 360);
     window.AirportGameCore.SoundFX.play('tap');
   }
 
-  function submitP1() {
-    var fb = document.getElementById('ex5-fb-p1');
+  function openP1Hint() {
+    var hd = document.getElementById('ex5-p1-hint-drawer');
+    if (hd) {
+      hd.open = true;
+      hd.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  /* 1B: Zelf berekenen — NOOIT de uitkomst verklappen bij een fout, eerst gerichte hint op gewichtsbasis! */
+  function checkP1Calc() {
+    var sh = curShift();
+    var fb = document.getElementById('ex5-fb-p1-calc');
+
     if (!state.p1Measured) {
       penalize('1A');
       window.AirportGameCore.SoundFX.play('err');
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'warn',
         title: 'Deelcriterium 1A: Meetbrug nog niet uitgelezen',
-        text: 'Gevolg: zonder meting op de weegbrug mag een boeking niet worden aangenomen.',
+        text: 'Gevolg: zonder meting op de weegbrug en maten per doos kun je geen betrouwbare gewichtsbasis bepalen.',
         actions: [{
-          label: 'Hersteloptie: Nu meetbrug en weegschaal uitlezen',
+          label: 'Hersteloptie: Focus op Meetbrug uitlezen',
           onClick: function() {
-            readP1Scale();
-            window.AirportGameCore.renderFeedback(fb, {
-              kind: 'info',
-              title: 'Meetgegevens beschikbaar',
-              text: '5 dozen van 100×60×60 cm, totaal brutogewicht 142,2 kg. Vul nu vrachtplichtig gewicht, prijs en contractkeuze in.'
-            });
+            var btn = document.getElementById('ex5-p1-svg-read');
+            if (btn) btn.focus();
           }
         }]
       });
@@ -5223,35 +5585,105 @@ body.is-embed .college-logo {
 
     var cw = parseFloat(String(document.getElementById('ex5-p1-cw').value).replace(',', '.'));
     var pr = parseFloat(String(document.getElementById('ex5-p1-price').value).replace(',', '.'));
-    if (isNaN(cw) || Math.abs(cw - 300.0) > 0.01 || isNaN(pr) || Math.abs(pr - 495.0) > 0.02) {
+
+    /* Controle 1: Gewichtsbasis nog niet gekozen of verkeerde gewichtsbasis (Brutogewicht) */
+    if (!state.p1Basis) {
       penalize('1B');
       window.AirportGameCore.SoundFX.play('err');
       window.AirportGameCore.renderFeedback(fb, {
-        kind: 'err',
-        title: 'Deelcriterium 1B: Vrachtplichtig gewicht of totaalprijs klopt nog niet',
-        text: 'Controle: Volumegewicht = 5 × ((100×60×60) ÷ 6000) = 300,0 kg (hoger dan 142,2 kg bruto). Bij ≥300 kg geldt € 1,50/kg → 300 × € 1,50 + € 45,00 dossierkosten = € 495,00.',
-        actions: [{
-          label: 'Hersteloptie: Vul gecorrigeerde waarden (300 kg / € 495,00) in',
-          onClick: function() {
-            document.getElementById('ex5-p1-cw').value = '300';
-            document.getElementById('ex5-p1-price').value = '495.00';
-            var r0 = document.getElementById('ex5-p1-rg-dlg-opt-0');
-            if (r0) r0.focus();
-          }
-        }]
+        kind: 'warn',
+        title: 'Deelcriterium 1B: Kies eerst de bepalende gewichtsbasis',
+        text: 'Vergelijk het brutogewicht van de weegbrug met het berekende volumegewicht voor alle colli samen, en kies welke basis geldt.',
+        actions: [{ label: 'Optionele hint tonen', onClick: openP1Hint }]
       });
       return;
     }
 
+    if (state.p1Basis !== sh.expectedBasis) {
+      penalize('1B');
+      window.AirportGameCore.SoundFX.play('err');
+      window.AirportGameCore.renderFeedback(fb, {
+        kind: 'err',
+        title: 'Hint bij gekozen gewichtsbasis (Brutogewicht)',
+        text: 'Je hebt brutogewicht gekozen, maar controleer eerst het totale volumegewicht via (L × B × H) ÷ 6000 × ' + sh.pcsCount + ' colli. Bij luchtvracht is altijd de hoogste waarde bepalend voor het vrachtplichtig gewicht.',
+        actions: [
+          { label: 'Optionele hint tonen', onClick: openP1Hint },
+          { label: 'Gewichtsbasis aanpassen', onClick: function() { var el = document.getElementById('ex5-p1-pills-basis-pill-1'); if (el) el.focus(); } }
+        ]
+      });
+      return;
+    }
+
+    /* Controle 2: Vrachtplichtig gewicht zelf (zonder het goede getal weg te geven!) */
+    if (isNaN(cw) || Math.abs(cw - sh.expectedCW) > 0.01) {
+      penalize('1B');
+      window.AirportGameCore.SoundFX.play('err');
+      var weightDiag = 'Controleer je volumeberekening met (L × B × H) ÷ 6000 per doos, vermenigvuldig met alle ' + sh.pcsCount + ' dozen en rond naar boven af op 0,5 kg.';
+      if (!isNaN(cw) && Math.abs(cw - sh.grossTotal) < 2) {
+        weightDiag = 'Je vulde een waarde rond het brutogewicht in. Gebruik bij de gekozen gewichtsbasis Volumegewicht het berekende totale volumegewicht van alle ' + sh.pcsCount + ' dozen.';
+      } else if (!isNaN(cw) && Math.abs(cw - sh.volPerBox) < 2) {
+        weightDiag = 'Je vulde het volumegewicht van één enkele doos in. Vermenigvuldig deze uitkomst nog met alle ' + sh.pcsCount + ' dozen van de zending.';
+      } else if (!isNaN(cw) && Math.abs(cw - sh.rawVolTotal) < 1 && Math.abs(cw - sh.expectedCW) > 0.01) {
+        weightDiag = 'Je zit op het onafgeronde volumegewicht. Pas de afrondingsregel van de tariefkaart (naar boven afronden op 0,5 kg) nog toe.';
+      }
+      window.AirportGameCore.renderFeedback(fb, {
+        kind: 'err',
+        title: 'Deelcriterium 1B: Vrachtplichtig gewicht klopt nog niet',
+        text: weightDiag,
+        actions: [
+          { label: 'Optionele hint tonen', onClick: openP1Hint },
+          { label: 'Opnieuw berekenen', onClick: function() { document.getElementById('ex5-p1-cw').focus(); } }
+        ]
+      });
+      return;
+    }
+
+    /* Controle 3: Totaalprijs (zonder het juiste bedrag weg te geven!) */
+    if (isNaN(pr) || Math.abs(pr - sh.expectedPrice) > 0.02) {
+      penalize('1B');
+      window.AirportGameCore.SoundFX.play('err');
+      var priceDiag = 'Je gewichtsbasis en vrachtplichtig gewicht kloppen! Kijk nu op de tariefkaart in welke gewichtsschijf jouw berekende gewicht valt, vermenigvuldig met dat tarief per kg en tel de vaste dossierkosten erbij op.';
+      if (!isNaN(pr) && Math.abs(pr - (sh.expectedCW * sh.expectedRate)) < 0.05) {
+        priceDiag = 'Je berekende het kale vrachttarief goed, maar je bent de vaste dossierkosten van de tariefkaart nog vergeten op te tellen.';
+      }
+      window.AirportGameCore.renderFeedback(fb, {
+        kind: 'err',
+        title: 'Deelcriterium 1B: Totaalprijs sluit nog niet aan op de tariefkaart',
+        text: priceDiag,
+        actions: [
+          { label: 'Optionele hint tonen', onClick: openP1Hint },
+          { label: 'Prijs aanpassen', onClick: function() { document.getElementById('ex5-p1-price').focus(); } }
+        ]
+      });
+      return;
+    }
+
+    /* 1B geslaagd -> PAS NU offertebedragen & contractvoorstellen (1C) vrijgeven! */
+    state.p1CalcPassed = true;
+    document.getElementById('ex5-p1-cw').disabled = true;
+    document.getElementById('ex5-p1-price').disabled = true;
+    document.getElementById('ex5-btn-p1-calc').disabled = true;
+    renderAllSelectors();
+    window.AirportGameCore.SoundFX.play('ok');
+    window.AirportGameCore.renderFeedback(fb, {
+      kind: 'ok',
+      title: 'Berekening goedgekeurd (1B ✓)',
+      text: 'Je hebt gewichtsbasis, vrachtplichtig gewicht en totaalprijs zelf juist berekend. Kies nu hieronder in 1C het passende contractvoorstel op basis van de klantvraag.'
+    });
+  }
+
+  function submitP1Contract() {
+    var sh = curShift();
+    var fb = document.getElementById('ex5-fb-p1-dlg');
     if (state.p1Dlg !== 'OK-B') {
       penalize('1C');
       window.AirportGameCore.SoundFX.play('err');
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'err',
-        title: 'Deelcriterium 1C: Contractvoorstel sluit niet aan op klantgesprek (B1-K4-W1 & W3)',
-        text: 'Gevolg: de levertijdwens (vrijdag vóór 12:00 uur), proactieve trajectupdates of geverifieerde vrachtprijs ontbreken.',
+        title: 'Deelcriterium 1C: Contractvoorstel sluit niet volledig aan (B1-K4-W1 & W3)',
+        text: 'Controleer nauwkeurig of zowel het zelf berekende vrachtplichtig gewicht, de gevraagde levertermijn als de proactieve trajectmeldingen in het gekozen voorstel staan.',
         actions: [{
-          label: 'Hersteloptie: Bekijk de contractvoorstellen opnieuw',
+          label: 'Contractvoorstellen opnieuw vergelijken',
           onClick: function() { var r0 = document.getElementById('ex5-p1-rg-dlg-opt-0'); if (r0) r0.focus(); }
         }]
       });
@@ -5261,22 +5693,23 @@ body.is-embed .college-logo {
     window.AirportGameCore.SoundFX.play('ok');
     goToPhase(2, {
       title: 'Fase 1 afgerond (' + getPhaseScore(1) + '/25 pt)',
-      text: 'Het genormaliseerde dossier (5 dozen · 142,2 kg bruto) staat klaar voor controle in Fase 2.'
+      text: 'Het genormaliseerde dossier (' + sh.pcsCount + ' dozen · ' + sh.grossTotal.toFixed(1).replace('.', ',') + ' kg bruto) staat klaar voor controle in Fase 2.'
     });
   }
 
   /* ---- FASE 2 ---- */
   function clickP2Field(idx) {
+    var sh = curShift();
     var fb = document.getElementById('ex5-fb-p2');
-    if (idx === 1) {
+    if (idx === sh.p2.bugIdx) {
       state.p2BugFound = true;
-      document.getElementById('ex5-p2-r1').setAttribute('fill', '#FFF6E5');
-      document.getElementById('ex5-p2-r1').setAttribute('stroke', '#C77700');
+      document.getElementById('ex5-p2-r' + idx).setAttribute('fill', '#FFF6E5');
+      document.getElementById('ex5-p2-r' + idx).setAttribute('stroke', '#C77700');
       window.AirportGameCore.SoundFX.play('ok');
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'info',
         title: 'Discrepantie gesignaleerd (2A ✓)',
-        text: 'Op het conceptblad staan 3 dozen in plaats van 5 dozen op de paklijst. Stel nu rechts de juiste documentgegevens op.'
+        text: 'Je hebt het afwijkende veld op het conceptblad gevonden. Stel nu rechts zelf de juiste LVB- en douanegegevens op.'
       });
     } else {
       penalize('2A');
@@ -5284,12 +5717,13 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'warn',
         title: 'Deelcriterium 2A: Dit veld komt overeen met het brondossier',
-        text: 'Vergelijk het aantal colli op het conceptblad met de gecontroleerde paklijst (5 dozen).'
+        text: sh.p2.bugHint
       });
     }
   }
 
   function submitP2() {
+    var sh = curShift();
     var fb = document.getElementById('ex5-fb-p2');
     if (!state.p2BugFound) {
       penalize('2A');
@@ -5297,10 +5731,10 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'warn',
         title: 'Deelcriterium 2A: Wijs eerst de fout op het conceptblad aan',
-        text: 'Controleer links het conceptblad en klik op het afwijkende veld voordat je het LVB verstuurt.',
+        text: 'Controleer links het conceptblad en klik zelf op het veld dat afwijkt van de paklijst.',
         actions: [{
-          label: 'Hersteloptie: Markeer het afwijkende colli-veld op het conceptblad',
-          onClick: function() { clickP2Field(1); }
+          label: 'Naar het conceptblad',
+          onClick: function() { var el = document.getElementById('ex5-p2-f0'); if (el) el.focus(); }
         }]
       });
       return;
@@ -5309,42 +5743,32 @@ body.is-embed .college-logo {
     var pcs = parseInt(document.getElementById('ex5-p2-pcs').value, 10);
     var gr = parseFloat(String(document.getElementById('ex5-p2-gross').value).replace(',', '.'));
 
-    if (state.p2Route !== 'NLA-NTH' || pcs !== 5 || isNaN(gr) || Math.abs(gr - 142.2) > 0.1) {
+    if (state.p2Route !== sh.p2.expectedRoute || pcs !== sh.p2.expectedPcs || isNaN(gr) || Math.abs(gr - sh.p2.expectedGross) > 0.1) {
       penalize('2B');
       window.AirportGameCore.SoundFX.play('err');
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'err',
-        title: 'Deelcriterium 2B: Gegevens op LVB-710 komen niet overeen met paklijst',
-        text: 'Vereist volgens brondossier: traject NLA → NTH, 5 colli en 142,2 kg brutogewicht.',
+        title: 'Deelcriterium 2B: Gegevens op het LVB komen niet overeen met het brondossier',
+        text: 'Vergelijk het gekozen traject, het aantal colli en het brutogewicht nauwkeurig met de gecontroleerde paklijst in Bron 1 links.',
         actions: [{
-          label: 'Hersteloptie: Vul gecontroleerde paklijstwaarden in op LVB-710',
-          onClick: function() {
-            state.p2Route = 'NLA-NTH';
-            renderAllSelectors();
-            document.getElementById('ex5-p2-pcs').value = '5';
-            document.getElementById('ex5-p2-gross').value = '142.2';
-            document.getElementById('ex5-p2-val').focus();
-          }
+          label: 'LVB-gegevens corrigeren',
+          onClick: function() { document.getElementById('ex5-p2-pcs').focus(); }
         }]
       });
       return;
     }
 
     var val = parseInt(document.getElementById('ex5-p2-val').value, 10);
-    if (val !== 6200 || state.p2Customs !== 'OK-UITVOER') {
+    if (val !== sh.p2.expectedVal || state.p2Customs !== 'OK-UITVOER') {
       penalize('2C');
       window.AirportGameCore.SoundFX.play('err');
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'err',
-        title: 'Deelcriterium 2C: Factuurwaarde of douane-/ketenafhandeling onjuist',
-        text: 'Neem de factuurwaarde (€ 6200) over en kies de fictieve uitvoeraangifte inclusief bevestiging aan afzender en vervoerder.',
+        title: 'Deelcriterium 2C: Factuurwaarde of douane-/ketenafhandeling klopt nog niet',
+        text: 'Controleer de factuurwaarde in hele euro’s op de handelsfactuur en kies de juiste douane-opdracht inclusief tijdige bevestiging aan ketenpartners.',
         actions: [{
-          label: 'Hersteloptie: Vul € 6200 in en bekijk de douaneroute opnieuw',
-          onClick: function() {
-            document.getElementById('ex5-p2-val').value = '6200';
-            var r0 = document.getElementById('ex5-p2-rg-customs-opt-0');
-            if (r0) r0.focus();
-          }
+          label: 'Waarde & douaneroute aanpassen',
+          onClick: function() { document.getElementById('ex5-p2-val').focus(); }
         }]
       });
       return;
@@ -5354,19 +5778,21 @@ body.is-embed .college-logo {
     renderP3();
     goToPhase(3, {
       title: 'Fase 2 afgerond (' + getPhaseScore(2) + '/25 pt)',
-      text: 'LVB-710 is vrijgegeven. Kies nu de laadeenheid en bouw de 4 zendingen veilig op in Fase 3.'
+      text: 'Het ladingsdossier is vrijgegeven. Kies nu de laadeenheid en bouw de 4 zendingen veilig op in Fase 3.'
     });
   }
 
   /* ---- FASE 3 ---- */
   function getP3Item(id) {
-    for (var i = 0; i < P3_ITEMS.length; i++) {
-      if (P3_ITEMS[i].id === id) return P3_ITEMS[i];
+    var items = curShift().p3.items;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === id) return items[i];
     }
     return null;
   }
 
   function renderP3() {
+    var items = curShift().p3.items;
     var banner = document.getElementById('ex5-p3-sel-banner');
     if (banner) {
       if (state.p3Selected) {
@@ -5387,7 +5813,7 @@ body.is-embed .college-logo {
       { cx: 121, topY: 114 }, { cx: 270, topY: 104 }, { cx: 419, topY: 114 }
     ];
 
-    P3_ITEMS.forEach(function(it) {
+    items.forEach(function(it) {
       var pos = state.p3Slots.indexOf(it.id);
       var b = document.createElement('button');
       b.type = 'button';
@@ -5480,27 +5906,24 @@ body.is-embed .college-logo {
   }
 
   function submitP3() {
+    var items = curShift().p3.items;
     var fb = document.getElementById('ex5-fb-p3');
     if (state.p3Uld !== 'VP-M') {
       penalize('3A');
       window.AirportGameCore.SoundFX.play('err');
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'err',
-        title: 'Deelcriterium 3A: Laadeenheid past niet optimaal bij 770 kg en 4,9 m³',
-        text: 'LC-S (650 kg) is te klein en VP-XL (€ 460,-) is onnodig duur. Kies VP-M (1.000 kg · € 210,-).',
+        title: 'Deelcriterium 3A: Laadeenheid past niet optimaal bij gewicht, volume en kosten',
+        text: 'Vergelijk het totale ladinggewicht (770 kg) en volume met het draagvermogen en de kosten van de drie eenheden.',
         actions: [{
-          label: 'Hersteloptie: Selecteer Vrachtpallet VP-M',
-          onClick: function() {
-            state.p3Uld = 'VP-M';
-            renderAllSelectors();
-            window.AirportGameCore.renderFeedback(fb, null);
-          }
+          label: 'Laadeenheid herzien',
+          onClick: function() { document.getElementById('ex5-p3-uld-LC-S').focus(); }
         }]
       });
       return;
     }
 
-    var missing = P3_ITEMS.filter(function(it) { return state.p3Slots.indexOf(it.id) === -1; });
+    var missing = items.filter(function(it) { return state.p3Slots.indexOf(it.id) === -1; });
     var floating = (state.p3Slots[3] && !state.p3Slots[0]) ||
                    (state.p3Slots[4] && !state.p3Slots[1]) ||
                    (state.p3Slots[5] && !state.p3Slots[2]);
@@ -5516,19 +5939,10 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'err',
         title: 'Deelcriterium 3B: Stapelvolgorde nog niet veilig of niet compleet',
-        text: 'Zorg dat alle 4 zendingen geplaatst zijn, geen enkel bovenvak zweeft, zware kisten (Z1/Z2) onderop staan en breekbare kist Z4 geen bovenlading draagt.',
+        text: 'Plaats zelf alle 4 zendingen, laat geen bovenvak zweven, zet zware kisten (Z1/Z2) op de draagvloer en belast breekbare kist Z4 niet van bovenaf.',
         actions: [{
-          label: 'Hersteloptie: Zet Z1 Links-Onder en Z2 Rechts-Onder als veilige basis',
-          onClick: function() {
-            state.p3Slots = ['Z1', 'Z3', 'Z2', 'Z4', null, null];
-            state.p3Selected = null;
-            renderP3();
-            window.AirportGameCore.renderFeedback(fb, {
-              kind: 'info',
-              title: 'Stapeling hersteld',
-              text: 'Controleer balans en contour en bevestig Fase 3.'
-            });
-          }
+          label: 'Stapeling zelf aanpassen',
+          onClick: function() { var el = document.getElementById('ex5-item-Z1'); if (el) el.focus(); }
         }]
       });
       return;
@@ -5545,14 +5959,10 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'err',
         title: 'Deelcriterium 3C: Contourmal-conflict of links-rechts onbalans',
-        text: 'Hoge dozen Z3 (145 cm) passen alleen vrij in Midden-Onder zonder bovenlading, en het verschil tussen Links (' + wL + ' kg) en Rechts (' + wR + ' kg) mag maximaal 150 kg zijn.',
+        text: 'Hoog pakket Z3 (145 cm) past alleen vrij in de middenkolom zonder bovenlading, en het verschil tussen Links (' + wL + ' kg) en Rechts (' + wR + ' kg) mag maximaal 150 kg zijn.',
         actions: [{
-          label: 'Hersteloptie: Plaats Z3 in Midden-Onder en verdeel Z1/Z2 in balans',
-          onClick: function() {
-            state.p3Slots = ['Z1', 'Z3', 'Z2', null, null, 'Z4'];
-            renderP3();
-            window.AirportGameCore.renderFeedback(fb, null);
-          }
+          label: 'Posities zelf bijstellen',
+          onClick: function() { var el = document.getElementById('ex5-item-Z3'); if (el) el.focus(); }
         }]
       });
       return;
@@ -5567,7 +5977,12 @@ body.is-embed .college-logo {
   }
 
   /* ---- FASE 4 ---- */
+  function normCode(str) {
+    return String(str || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+
   function updateP4Visuals() {
+    var sh = curShift();
     var anomG = document.getElementById('ex5-p4-anom');
     var arect = document.getElementById('ex5-p4-arect');
     var at2 = document.getElementById('ex5-p4-at2');
@@ -5605,23 +6020,25 @@ body.is-embed .college-logo {
       impBox.setAttribute('stroke', '#26874E');
       impBox.removeAttribute('stroke-dasharray');
       impTxt.setAttribute('fill', '#13532D');
-      impTxt.textContent = '✓ Vast Eindcontrole- & Zegelcheckpunt geplaatst op vloerplan';
+      impTxt.textContent = sh.p4.impDone;
     } else {
       impBox.setAttribute('fill', '#FFF6E5');
       impBox.setAttribute('stroke', '#C77700');
       impBox.setAttribute('stroke-dasharray', '6 4');
       impTxt.setAttribute('fill', '#6E3F00');
-      impTxt.textContent = '4C. Klik hier op vloerplan: Plaats Vast Eindcontrole- & Zegelcheckpunt vóór uitrijsluis';
+      impTxt.textContent = sh.p4.impIdle;
     }
 
-    var repOk = (state.p4Spec === 'OK-SPEC' && state.p4Follow === 'OK-FOL');
+    var repFilled = Boolean(state.p4Spec && state.p4Follow && String(state.p4Unit || '').trim().length > 0);
     document.getElementById('ex5-c4-sig').textContent = '1. Gesignaleerd: ' + (state.p4Signaled ? 'ja ✓' : 'nee');
     document.getElementById('ex5-c4-stp').textContent = '2. Gestopt: ' + (state.p4Stopped ? 'ja ✓' : 'nee');
-    document.getElementById('ex5-c4-rep').textContent = '3. Gemeld & geregistreerd: ' + (repOk ? 'ja ✓' : 'nee');
+    document.getElementById('ex5-c4-rep').textContent = '3. Melding & registratie: ' + (state.finished ? 'gecontroleerd ✓' : (repFilled ? 'ingevuld' : 'open'));
     document.getElementById('ex5-c4-imp').textContent = '4C. Vloeraanpassing: ' + (state.p4ImpPlaced ? 'ja ✓' : 'nee');
   }
 
   function finishExam() {
+    var sh = curShift();
+    state.p4Unit = document.getElementById('ex5-p4-unit').value;
     var fb = document.getElementById('ex5-fb-p4');
 
     if (!state.p4Signaled || !state.p4Stopped) {
@@ -5629,38 +6046,31 @@ body.is-embed .college-logo {
       window.AirportGameCore.SoundFX.play('err');
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'err',
-        title: 'Afronding geblokkeerd: Kritisch incident Kooi K-88 is nog niet gestopt!',
-        text: 'Een onopgelost kritisch incident mag nooit doorrollen bij dienstafsluiting. Signaleer Kooi K-88 en stop direct de uitrijbaan om de zending in het Wachtvak Controle te isoleren.',
+        title: 'Afronding geblokkeerd: Kritisch incident is nog niet gestopt!',
+        text: 'Een onopgelost kritisch incident mag nooit doorrollen bij dienstafsluiting. Signaleer de eenheid en druk zelf op STOP UITRIJBAAN om deze in het Wachtvak Controle te isoleren.',
         actions: [{
-          label: 'Hersteloptie: Signaleer K-88 & STOP uitrijbaan direct',
-          onClick: function() {
-            state.p4Signaled = true;
-            state.p4Stopped = true;
-            updateP4Visuals();
-            window.AirportGameCore.renderFeedback(fb, {
-              kind: 'info',
-              title: 'Uitrijbaan veilig gestopt',
-              text: 'Handel nu ook melding aan de specialist, registratie, opvolging en verbeteractie af om af te ronden.'
-            });
-          }
+          label: 'Focus op STOP UITRIJBAAN',
+          onClick: function() { var el = document.getElementById('ex5-p4-stop'); if (el) el.focus(); }
         }]
       });
       return;
     }
 
-    if (state.p4Spec !== 'OK-SPEC' || state.p4Follow !== 'OK-FOL') {
+    var codeOk = normCode(state.p4Unit) === normCode(sh.p4.expectedCode);
+    if (state.p4Spec !== 'OK-SPEC' || !codeOk || state.p4Follow !== 'OK-FOL') {
       penalize('4B');
       window.AirportGameCore.SoundFX.play('err');
+      var detail = 'Controleer de melding (kies de specialist die bij déze afwijking past), vul zelf de exacte eenheidscode van de vloer in en kies voor directe opvolging richting laadploeg en planning.';
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'err',
-        title: 'Afronding geblokkeerd: Kritisch incident nog niet gemeld, geregistreerd of opgevolgd (4B)',
-        text: 'Herstel eerst de melding aan de bevoegde controlespecialist/teamleider, de registratie in het afwijkingsregister en de instructie aan laadploeg en planning vóór afronding.',
+        title: 'Afronding geblokkeerd: Melding, eenheidscode of opvolging nog niet compleet (4B)',
+        text: detail,
         actions: [{
-          label: 'Hersteloptie: Bekijk melding & opvolging (4B) opnieuw',
+          label: 'Melding & registratie (4B) corrigeren',
           onClick: function() {
-            var targetId = (state.p4Spec !== 'OK-SPEC') ? 'ex5-p4-rg-spec-opt-0' : 'ex5-p4-rg-follow-opt-0';
-            var el = document.getElementById(targetId);
-            if (el) el.focus();
+            if (state.p4Spec !== 'OK-SPEC') { var s0 = document.getElementById('ex5-p4-rg-spec-opt-0'); if (s0) s0.focus(); }
+            else if (!codeOk) { document.getElementById('ex5-p4-unit').focus(); }
+            else { var f0 = document.getElementById('ex5-p4-rg-follow-opt-0'); if (f0) f0.focus(); }
           }
         }]
       });
@@ -5673,14 +6083,12 @@ body.is-embed .college-logo {
       window.AirportGameCore.renderFeedback(fb, {
         kind: 'warn',
         title: 'Deelcriterium 4C: Rond nog de concrete vloerverbetering en onderbouwing af',
-        text: 'Plaats op het SVG-vloerplan het vaste Eindcontrole- & Zegelcheckpunt en kies de passende onderbouwing (B1-K2-W2).',
+        text: 'Plaats op het SVG-vloerplan zelf het vaste controlepunt vóór de uitrijsluis en kies de onderbouwing die het proces bij de bron verbetert (B1-K2-W2).',
         actions: [{
-          label: 'Hersteloptie: Plaats vloeraanpassing en bekijk onderbouwing',
+          label: 'Naar vloerverbetering (4C)',
           onClick: function() {
-            state.p4ImpPlaced = true;
-            updateP4Visuals();
-            var el = document.getElementById('ex5-p4-rg-prop-opt-0');
-            if (el) el.focus();
+            if (!state.p4ImpPlaced) { var h = document.getElementById('ex5-p4-imphotspot'); if (h) h.focus(); }
+            else { var p0 = document.getElementById('ex5-p4-rg-prop-opt-0'); if (p0) p0.focus(); }
           }
         }]
       });
@@ -5694,6 +6102,7 @@ body.is-embed .college-logo {
   }
 
   function showResults() {
+    var sh = curShift();
     var total = getTotalScore();
     var passed = total >= 80;
     if (passed) window.AirportGameCore.notifyExerciseDone(5);
@@ -5716,11 +6125,11 @@ body.is-embed .college-logo {
       }).join('<br>');
       return '<tr><td><strong>' + pm.title + '</strong></td><td style="font-size:0.84rem;">' + cLines + '</td><td><strong>' + getPhaseScore(pm.p) + ' / 25 pt</strong></td></tr>';
     }).join('');
-    rows += '<tr style="background:var(--bg-subtle);"><td><strong>Totaalscore Praktijkproef</strong></td><td>Geen dubbele aftrek bij doorwerkende fouten · Certificaatgrens: 80 pt (80%)</td><td><strong>' + total + ' / 100 pt (' + total + '%)</strong></td></tr>';
+    rows += '<tr style="background:var(--bg-subtle);"><td><strong>Totaalscore Praktijkproef (' + sh.code + ')</strong></td><td>Geen dubbele aftrek bij doorwerkende fouten · Certificaatgrens: 80 pt (80%)</td><td><strong>' + total + ' / 100 pt (' + total + '%)</strong></td></tr>';
     tbody.innerHTML = rows;
 
     document.getElementById('ex5-res-intro').innerHTML =
-      'Je hebt een eindscore behaald van <strong>' + total + ' van de 100 punten (' + total + '%)</strong> met <strong>' + state.errors + '</strong> herstelde fout(en).';
+      'Shift <strong>' + sh.code + '</strong> afgerond met een eindscore van <strong>' + total + ' van de 100 punten (' + total + '%)</strong> (' + state.errors + ' geregistreerde foutpoging(en)).';
 
     if (passed) {
       document.body.classList.add('has-certificate');
@@ -5728,6 +6137,8 @@ body.is-embed .college-logo {
       document.getElementById('ex5-cert-controls').hidden = false;
       document.getElementById('ex5-certificate').hidden = false;
 
+      document.getElementById('ex5-cert-shift-label').textContent =
+        'Dienstdoend Air cargo specialist – Shift ' + sh.code + ' (fictieve ketensimulatie KD 23311 – Luchtvracht)';
       document.getElementById('ex5-cert-scorebadge').textContent = 'GESLAAGD · ' + total + '% (' + total + '/100)';
       document.getElementById('ex5-cert-total').textContent = total + ' / 100 punten (' + total + '%)';
       document.getElementById('ex5-cert-f1').textContent = getPhaseScore(1) + ' / 25 pt';
@@ -5748,11 +6159,16 @@ body.is-embed .college-logo {
     }
   }
 
-  function resetEx5() {
+  function resetEx5(keepShift) {
+    if (!keepShift) {
+      /* behoud huidige shiftIdx bij Opnieuw zodat je dezelfde of andere shift direct kunt overdoen */
+    }
     state.phase = 1;
     state.errors = 0;
     state.mistakesByCrit = {};
     state.p1Measured = false;
+    state.p1Basis = '';
+    state.p1CalcPassed = false;
     state.p1Dlg = '';
     state.p2BugFound = false;
     state.p2Route = '';
@@ -5764,6 +6180,7 @@ body.is-embed .college-logo {
     state.p4Stopped = false;
     state.p4ImpPlaced = false;
     state.p4Spec = '';
+    state.p4Unit = '';
     state.p4Follow = '';
     state.p4Prop = '';
     state.finished = false;
@@ -5772,12 +6189,19 @@ body.is-embed .college-logo {
     document.getElementById('ex5-play-card').hidden = false;
     document.getElementById('ex5-result-area').hidden = true;
 
+    applyShiftContent();
+
     document.getElementById('ex5-p1-dims').textContent = 'Maten per doos: [Klik rechts op Meetbrug uitlezen]';
     document.getElementById('ex5-p1-weight').textContent = '---,- kg';
     document.getElementById('ex5-p1-led').setAttribute('fill', '#64748B');
     document.getElementById('ex5-p1-read-rect').setAttribute('fill', '#FFFFFF');
     document.getElementById('ex5-p1-cw').value = '';
+    document.getElementById('ex5-p1-cw').disabled = false;
     document.getElementById('ex5-p1-price').value = '';
+    document.getElementById('ex5-p1-price').disabled = false;
+    document.getElementById('ex5-btn-p1-calc').disabled = false;
+    var hd = document.getElementById('ex5-p1-hint-drawer');
+    if (hd) hd.open = false;
 
     [0, 1, 2].forEach(function(i) {
       var r = document.getElementById('ex5-p2-r' + i);
@@ -5786,10 +6210,11 @@ body.is-embed .college-logo {
     document.getElementById('ex5-p2-pcs').value = '';
     document.getElementById('ex5-p2-gross').value = '';
     document.getElementById('ex5-p2-val').value = '';
+    document.getElementById('ex5-p4-unit').value = '';
     document.getElementById('ex5-cert-name-input').value = '';
     document.getElementById('ex5-cert-name-display').textContent = '[Vul hierboven je naam in]';
 
-    ['p1', 'p2', 'p3', 'p4'].forEach(function(k) {
+    ['p1-calc', 'p1-dlg', 'p2', 'p3', 'p4'].forEach(function(k) {
       window.AirportGameCore.renderFeedback(document.getElementById('ex5-fb-' + k), null);
     });
 
@@ -5802,8 +6227,16 @@ body.is-embed .college-logo {
   function initEx5() {
     if (!document.getElementById('module-ex5')) return;
 
+    document.getElementById('ex5-tab-s0').addEventListener('click', function() {
+      state.shiftIdx = 0; resetEx5(true);
+    });
+    document.getElementById('ex5-tab-s1').addEventListener('click', function() {
+      state.shiftIdx = 1; resetEx5(true);
+    });
+
     document.getElementById('ex5-p1-svg-read').addEventListener('click', readP1Scale);
-    document.getElementById('ex5-btn-p1').addEventListener('click', submitP1);
+    document.getElementById('ex5-btn-p1-calc').addEventListener('click', checkP1Calc);
+    document.getElementById('ex5-btn-p1-next').addEventListener('click', submitP1Contract);
 
     [0, 1, 2].forEach(function(idx) {
       document.getElementById('ex5-p2-f' + idx).addEventListener('click', function() { clickP2Field(idx); });
@@ -5841,6 +6274,10 @@ body.is-embed .college-logo {
       window.AirportGameCore.SoundFX.play('tap');
       updateP4Visuals();
     });
+    document.getElementById('ex5-p4-unit').addEventListener('input', function(ev) {
+      state.p4Unit = ev.target.value;
+      updateP4Visuals();
+    });
     document.getElementById('ex5-btn-finish').addEventListener('click', finishExam);
 
     document.getElementById('ex5-cert-name-input').addEventListener('input', function(ev) {
@@ -5849,13 +6286,13 @@ body.is-embed .college-logo {
     });
 
     document.getElementById('ex5-btn-print').addEventListener('click', function() { window.print(); });
-    document.getElementById('ex5-btn-retry-below').addEventListener('click', resetEx5);
-    document.getElementById('ex5-btn-retry-pass').addEventListener('click', resetEx5);
+    document.getElementById('ex5-btn-retry-below').addEventListener('click', function() { resetEx5(true); });
+    document.getElementById('ex5-btn-retry-pass').addEventListener('click', function() { resetEx5(true); });
 
-    resetEx5();
+    resetEx5(true);
   }
 
-  window.AirportEx5 = { init: initEx5, reset: resetEx5, syncHeader: syncHeader };
+  window.AirportEx5 = { init: initEx5, reset: function() { resetEx5(true); }, syncHeader: syncHeader };
 })();
 
 
