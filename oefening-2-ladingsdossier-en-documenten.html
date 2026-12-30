@@ -7,10 +7,8 @@
   <meta name="description" content="Interactieve HTML-oefengame voor MBO College Airport, opleiding Air cargo specialist (25778, niveau 4), KD 23311 Luchtvracht: Ladingsdossier & Vervoersdocumenten.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ED1A3B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='16' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
   <style>
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
-
 :root {
-  --font-sans: 'Figtree', Helvetica, Arial, sans-serif;
+  --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   --text-main: #36404D;
   --text-muted: #516072;
   --bg-page: #F4F5F7;
@@ -793,11 +791,181 @@ button:disabled {
   animation: slotPop 0.24s ease-out;
 }
 
+@keyframes beaconBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.28; }
+}
+
+@keyframes warnShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+}
+
+@keyframes flowGlide {
+  0% { transform: translate(0px, 0px); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate(118px, 0px); opacity: 0; }
+}
+
+.svg-beacon-blink {
+  animation: beaconBlink 1.2s ease-in-out infinite;
+}
+
+.svg-warn-shake {
+  animation: warnShake 0.36s ease-out;
+}
+
+.svg-flow-pkg {
+  animation: flowGlide 3.4s linear infinite;
+}
+
+.svg-flow-pkg.is-stopped {
+  animation-play-state: paused;
+}
+
+/* Compacte live KPI-vergelijkingsbalk & ketenkoppeling (H87) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px 0;
+}
+
+.kpi-card {
+  background: #F8FAFC;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kpi-card.is-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.kpi-card.is-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.kpi-card.is-err {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+}
+
+.kpi-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kpi-val {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.kpi-delta {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.chain-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px 0;
+  padding: 9px 11px;
+  background: #F8FAFC;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.chain-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #1F4368;
+  border-radius: 6px;
+  font-size: 0.80rem;
+}
+
+.chain-node.is-ok {
+  border-left-color: #26874E;
+  background: #F4FBF6;
+}
+
+.chain-node.is-warn {
+  border-left-color: #C77700;
+  background: #FFFBF2;
+}
+
+.chain-node.is-err {
+  border-left-color: #B84227;
+  background: #FDF4F2;
+}
+
+.measure-toggle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.measure-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.measure-btn:hover {
+  border-color: #1D5FA7;
+  background: #F6FAFF;
+}
+
+.measure-btn.is-active {
+  background: #E7F5EC;
+  border-color: #26874E;
+  color: #13532D;
+}
+
+.measure-btn.is-active-warn {
+  background: #FFF6E5;
+  border-color: #C77700;
+  color: #6E3F00;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .conveyor-flow,
   .svg-hotspot-pulse,
   .svg-stamp.is-stamped,
   .svg-slot-pop,
+  .svg-beacon-blink,
+  .svg-warn-shake,
+  .svg-flow-pkg,
   .feedback-box,
   .chat-row,
   .phase-enter {
@@ -1418,161 +1586,237 @@ body.is-embed .college-logo {
 <section class="exercise-module" id="module-ex2" aria-labelledby="ex2-title">
   <div class="work-card">
     <div class="module-top-bar">
-      <h1 class="section-heading" id="ex2-title">Ladingsdossier Controleren &amp; Vervoersdocumenten Opstellen</h1>
+      <h1 class="section-heading" id="ex2-title">Ladingsdossier, Zendinglabel &amp; Laadplan Controleren</h1>
       <div class="kd-subline">
         <span>Oefening 2/5 · B1-K3-W1 &amp; W2 (KD p. 12–13)</span>
-        <span class="sim-pill"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Fictieve oefendocumenten</span>
+        <span class="sim-pill"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Fictieve werkplek · 3 dossiers</span>
       </div>
     </div>
 
     <div class="brief-strip">
-      <p><strong>Werksituatie:</strong> Op de vrachtadministratie controleer je twee binnengekomen oefendossiers vóór vrijgave aan de loods.</p>
+      <p><strong>Werksituatie:</strong> Aan de acceptatiebalie leg je de <strong>fysieke zending + label</strong>, de <strong>factuurkaart</strong> en de <strong>concept-vrachtbrief (LVB)</strong> naast elkaar en controleer je direct het effect op het <strong>laadplan</strong>.</p>
       <ol class="brief-steps">
-        <li><span class="step-dot">1</span> Markeer de 2 fouten op het conceptblad links</li>
-        <li><span class="step-dot">2</span> Vul het gecorrigeerde LVB en oefenbedrag in</li>
-        <li><span class="step-dot">3</span> Kies de douaneroute en informeer ketenpartners</li>
+        <li><span class="step-dot">1</span> Vergelijk zendinglabel &amp; LVB en klik de 2 verschillen aan</li>
+        <li><span class="step-dot">2</span> Herstel de LVB-velden, waarde &amp; douaneroute</li>
+        <li><span class="step-dot">3</span> Controleer het gevolg op het live laadplan en geef vrij</li>
       </ol>
     </div>
 
     <div class="subtab-bar">
       <div class="subtab-group" role="group" aria-label="Dossierselectie Oefening 2">
-        <button type="button" class="btn-secondary" id="ex2-tab-d0">Dossier 1: DeltaTextiel Studio (Uitvoer)</button>
-        <button type="button" class="btn-ghost" id="ex2-tab-d1">Dossier 2: NoordKust Instrumenten (Invoer)</button>
+        <button type="button" class="btn-secondary" id="ex2-tab-d0">Dossier 1: DeltaTextiel (Uitvoer)</button>
+        <button type="button" class="btn-ghost" id="ex2-tab-d1">Dossier 2: NoordKust (Invoer)</button>
+        <button type="button" class="btn-ghost" id="ex2-tab-d2">Dossier 3: StaalVorm (Laadlimiet)</button>
       </div>
-      <span id="ex2-dossier-badge" class="kd-tag">Dossier 1 · Afwijkingen: 0/2</span>
+      <span id="ex2-dossier-badge" class="kd-tag">Dossier 1 · Verschillen: 0/2</span>
     </div>
 
     <div class="work-grid-2">
-      <!-- Linkerkolom: SVG Documentenbureau (640x466) met eigen vrijgave-stempelstrook onderaan (nul overlap!) -->
+      <!-- Linkerkolom: Interactieve 3-in-1 SVG Werkbank: Zending+Label | Factuur | Concept-LVB | Live Laadplan -->
       <div>
-        <div class="svg-stage" aria-label="Interactief documentenbureau met brondocumenten">
-          <svg viewBox="0 0 640 466" role="img" aria-labelledby="ex2-svg-title ex2-svg-desc">
-            <title id="ex2-svg-title">Fictief Oefen-Ladingsdossier Bureau</title>
-            <desc id="ex2-svg-desc">Vergelijk Bron 1 en Bron 2 bovenaan met het Conceptblad onderaan. Klik of druk Enter op de twee foutieve velden op het Conceptblad.</desc>
+        <div class="svg-stage" aria-label="Interactieve werkbank met fysieke zending, verzendlabel, concept-vrachtbrief en live laadplan">
+          <svg viewBox="0 0 660 538" role="img" aria-labelledby="ex2-svg-title ex2-svg-desc">
+            <title id="ex2-svg-title">Werkbank: Zending met Label, Concept-LVB en Live Laadplan</title>
+            <desc id="ex2-svg-desc">Links boven staat de fysieke zending op de vloerweegschaal met verzendlabel, rechts boven de factuur- en douanekaart, in het midden de concept-luchtvrachtbrief met vier klikbare velden en onderaan het live laadplan met vlucht- en gewichtsstatus.</desc>
             <defs>
               <filter id="ex2-paper-shadow" x="-5%" y="-5%" width="112%" height="114%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#36404D" flood-opacity="0.11"/>
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#36404D" flood-opacity="0.12"/>
               </filter>
+              <pattern id="ex2-wood" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#D9B68C"/>
+                <line x1="0" y1="6" x2="12" y2="6" stroke="#C49B6C" stroke-width="1"/>
+              </pattern>
             </defs>
 
-            <rect x="0" y="0" width="640" height="466" fill="#E9EEF4"/>
+            <!-- Werkblad achtergrond -->
+            <rect x="0" y="0" width="660" height="538" fill="#E8EEF4"/>
 
-            <!-- Linker brondocument -->
+            <!-- BLOK 1 (LINKS BOVEN): FYSIEKE ZENDING OP PALLET + VERZENDLABEL -->
             <g filter="url(#ex2-paper-shadow)">
-              <rect x="14" y="14" width="298" height="184" rx="8" fill="#FFFFFF" stroke="#B8C4D2" stroke-width="1.3"/>
-              <path d="M14,22 Q14,14 22,14 H304 Q312,14 312,22 V42 H14 Z" fill="#1F4368"/>
-              <text x="26" y="33" fill="#FFFFFF" font-size="11.5" font-weight="800">BRON 1: ORDER &amp; PAKLIJST ✓</text>
-              <text id="ex2-src1-l1" x="26" y="61" fill="#36404D" font-size="11.2" font-weight="800"></text>
-              <text id="ex2-src1-l2" x="26" y="82" fill="#36404D" font-size="10.8"></text>
-              <text id="ex2-src1-l3" x="26" y="103" fill="#36404D" font-size="10.8" font-weight="700"></text>
-              <text id="ex2-src1-l4" x="26" y="124" fill="#36404D" font-size="10.8"></text>
-              <text id="ex2-src1-l5" x="26" y="145" fill="#36404D" font-size="10.8"></text>
-              <rect x="26" y="160" width="274" height="24" rx="4" fill="#E7F5EC"/>
-              <text x="34" y="176" fill="#13532D" font-size="10.2" font-weight="700">Loodstelling klopt met paklijst</text>
+              <rect x="12" y="12" width="322" height="190" rx="8" fill="#FFFFFF" stroke="#B8C4D2" stroke-width="1.4"/>
+              <path d="M12,20 Q12,12 20,12 H326 Q334,12 334,20 V38 H12 Z" fill="#1F4368"/>
+              <text x="24" y="30" fill="#FFFFFF" font-size="11.2" font-weight="800">1. FYSIEKE ZENDING &amp; VERZENDLABEL ✓</text>
+
+              <!-- Tekening van fysieke kist/dozen op vloerweegschaal -->
+              <rect x="22" y="148" width="114" height="12" rx="3" fill="#475569"/>
+              <rect x="28" y="160" width="14" height="7" rx="1.5" fill="#334155"/>
+              <rect x="72" y="160" width="14" height="7" rx="1.5" fill="#334155"/>
+              <rect x="116" y="160" width="14" height="7" rx="1.5" fill="#334155"/>
+              <!-- Stapel kratten met spanbanden -->
+              <rect x="30" y="66" width="98" height="82" rx="4" fill="url(#ex2-wood)" stroke="#785832" stroke-width="1.8"/>
+              <line x1="30" y1="107" x2="128" y2="107" stroke="#785832" stroke-width="1.5"/>
+              <line x1="56" y1="66" x2="56" y2="148" stroke="#36404D" stroke-width="3" stroke-opacity="0.7"/>
+              <line x1="102" y1="66" x2="102" y2="148" stroke="#36404D" stroke-width="3" stroke-opacity="0.7"/>
+              <!-- Handelingssymbool op kist -->
+              <rect x="65" y="76" width="28" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.9" stroke="#785832" stroke-width="1"/>
+              <path d="M74,93 V81 M71,84 L74,80 L77,84 M84,93 V81 M81,84 L84,80 L87,84" fill="none" stroke="#36404D" stroke-width="1.4" stroke-linecap="round"/>
+              <!-- Digitale weegbalk onder pallet -->
+              <rect x="22" y="171" width="114" height="22" rx="4" fill="#172A22" stroke="#2D6A4F"/>
+              <text id="ex2-crate-scale" x="79" y="186" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="11.6" font-weight="700">240 kg</text>
+              <rect x="36" y="47" width="86" height="16" rx="8" fill="#1F4368"/>
+              <text id="ex2-crate-pcs" x="79" y="58.5" text-anchor="middle" fill="#FFFFFF" font-size="9.6" font-weight="800">6× collo geteld</text>
+
+              <!-- Verzendlabel naast de kist (met barcode en harde brondata) -->
+              <rect x="146" y="46" width="178" height="147" rx="5" fill="#FFFDF7" stroke="#94A3B8" stroke-width="1.3"/>
+              <rect x="146" y="46" width="178" height="22" rx="4" fill="#F2F6FA" stroke="#CBD5E1" stroke-width="1"/>
+              <text id="ex2-lbl-awb" x="154" y="61" fill="#1F4368" font-size="10.2" font-weight="800">LABEL · DT-2026-411</text>
+              <!-- Barcode strook -->
+              <g fill="#1E293B">
+                <rect x="155" y="73" width="2.5" height="15"/><rect x="160" y="73" width="1.2" height="15"/>
+                <rect x="164" y="73" width="3.2" height="15"/><rect x="170" y="73" width="1.5" height="15"/>
+                <rect x="174" y="73" width="2.2" height="15"/><rect x="179" y="73" width="3.5" height="15"/>
+                <rect x="185" y="73" width="1.2" height="15"/><rect x="189" y="73" width="2.4" height="15"/>
+                <rect x="195" y="73" width="1.8" height="15"/><rect x="200" y="73" width="3" height="15"/>
+                <rect x="206" y="73" width="1.4" height="15"/><rect x="210" y="73" width="2.6" height="15"/>
+              </g>
+              <text id="ex2-lbl-route-big" x="316" y="85" text-anchor="end" fill="#1F4368" font-size="11.8" font-weight="800">NLA → MDP</text>
+              <line x1="154" y1="94" x2="316" y2="94" stroke="#E2E8F0" stroke-width="1"/>
+              <text id="ex2-src1-l1" x="154" y="110" fill="#36404D" font-size="10.2" font-weight="800"></text>
+              <text id="ex2-src1-l2" x="154" y="126" fill="#36404D" font-size="9.9"></text>
+              <text id="ex2-src1-l3" x="154" y="142" fill="#36404D" font-size="10.1" font-weight="700"></text>
+              <text id="ex2-src1-l4" x="154" y="158" fill="#36404D" font-size="10.1" font-weight="700"></text>
+              <rect x="154" y="167" width="162" height="19" rx="3" fill="#E7F5EC"/>
+              <text x="160" y="180" fill="#13532D" font-size="9.3" font-weight="700">Loodstelling &amp; label geverifieerd ✓</text>
             </g>
 
-            <!-- Rechter brondocument -->
+            <!-- BLOK 2 (RECHTS BOVEN): FACTUUR- & OEFENDOUANEKAART -->
             <g filter="url(#ex2-paper-shadow)">
-              <rect x="328" y="14" width="298" height="184" rx="8" fill="#FFFFFF" stroke="#B8C4D2" stroke-width="1.3"/>
-              <path d="M328,22 Q328,14 336,14 H618 Q626,14 626,22 V42 H328 Z" fill="#0D5964"/>
-              <text x="340" y="33" fill="#FFFFFF" font-size="11.5" font-weight="800">BRON 2: FACTUUR &amp; OEFENKAART ✓</text>
-              <text id="ex2-src2-l1" x="340" y="61" fill="#36404D" font-size="11.2" font-weight="800"></text>
-              <text id="ex2-src2-l2" x="340" y="82" fill="#36404D" font-size="10.8"></text>
-              <text id="ex2-src2-l3" x="340" y="103" fill="#36404D" font-size="10.8"></text>
-              <text id="ex2-src2-l4" x="340" y="124" fill="#36404D" font-size="10.8" font-weight="700"></text>
-              <text id="ex2-src2-l5" x="340" y="145" fill="#36404D" font-size="10.8"></text>
-              <rect x="340" y="160" width="274" height="24" rx="4" fill="#E9F2FA"/>
-              <text id="ex2-src2-l6" x="348" y="176" fill="#1A4473" font-size="10.2" font-weight="700"></text>
+              <rect x="346" y="12" width="302" height="190" rx="8" fill="#FFFFFF" stroke="#B8C4D2" stroke-width="1.4"/>
+              <path d="M346,20 Q346,12 354,12 H640 Q648,12 648,20 V38 H346 Z" fill="#0D5964"/>
+              <text x="358" y="30" fill="#FFFFFF" font-size="11.2" font-weight="800">2. FACTUUR-, DOUANE- &amp; SLOTKAART ✓</text>
+              <text id="ex2-src2-l1" x="358" y="59" fill="#36404D" font-size="10.9" font-weight="800"></text>
+              <text id="ex2-src2-l2" x="358" y="79" fill="#36404D" font-size="10.4"></text>
+              <text id="ex2-src2-l3" x="358" y="99" fill="#36404D" font-size="10.4"></text>
+              <text id="ex2-src2-l4" x="358" y="119" fill="#36404D" font-size="10.4" font-weight="700"></text>
+              <text id="ex2-src2-l5" x="358" y="139" fill="#36404D" font-size="10.4"></text>
+              <rect x="358" y="152" width="278" height="39" rx="5" fill="#E9F2FA" stroke="#BFD5EC" stroke-width="1"/>
+              <text id="ex2-src2-l6" x="366" y="168" fill="#1A4473" font-size="10" font-weight="800"></text>
+              <text id="ex2-src2-l7" x="366" y="184" fill="#1A4473" font-size="9.6" font-weight="600"></text>
             </g>
 
-            <!-- Onderste document: Conceptblad + vrije Stempelstrook onderaan -->
+            <!-- BLOK 3 (MIDDEN): TE CONTROLEREN CONCEPT-LUCHTVRACHTBRIEF (LVB) -->
             <g filter="url(#ex2-paper-shadow)">
-              <rect x="14" y="210" width="612" height="244" rx="8" fill="#FFFFFF" stroke="#36404D" stroke-width="1.8"/>
-              <path d="M14,218 Q14,210 22,210 H618 Q626,210 626,218 V242 H14 Z" fill="#36404D"/>
-              <text x="26" y="231" fill="#FFFFFF" font-size="11.6" font-weight="800">TE CONTROLEREN CONCEPTBLAD — Klik of druk Enter op de 2 foutieve velden</text>
+              <rect x="12" y="212" width="636" height="176" rx="8" fill="#FFFFFF" stroke="#36404D" stroke-width="1.7"/>
+              <path d="M12,220 Q12,212 20,212 H640 Q648,212 648,220 V240 H12 Z" fill="#36404D"/>
+              <text x="24" y="230" fill="#FFFFFF" font-size="11.1" font-weight="800">3. CONCEPT-LUCHTVRACHTBRIEF (LVB) — Klik of druk Enter op de 2 verschillen t.o.v. label &amp; kaart</text>
             </g>
 
             <g id="ex2-field-0" role="button" tabindex="0" style="cursor:pointer;">
-              <rect id="ex2-frect-0" x="26" y="254" width="286" height="60" rx="7" fill="#F8FAFC" stroke="#9AA8B8" stroke-width="1.8"/>
-              <text id="ex2-flbl-0" x="38" y="274" fill="#516072" font-size="10.4" font-weight="700"></text>
-              <text id="ex2-fval-0" x="38" y="297" fill="#36404D" font-size="12.1" font-weight="800"></text>
-              <text id="ex2-fmark-0" x="300" y="274" text-anchor="end" fill="#B84227" font-size="10.6" font-weight="800"></text>
+              <rect id="ex2-frect-0" x="24" y="250" width="298" height="58" rx="6" fill="#F8FAFC" stroke="#9AA8B8" stroke-width="1.8"/>
+              <text id="ex2-flbl-0" x="36" y="269" fill="#516072" font-size="10.1" font-weight="700"></text>
+              <text id="ex2-fval-0" x="36" y="292" fill="#36404D" font-size="11.8" font-weight="800"></text>
+              <text id="ex2-fmark-0" x="310" y="269" text-anchor="end" fill="#B84227" font-size="10.2" font-weight="800"></text>
             </g>
 
             <g id="ex2-field-1" role="button" tabindex="0" style="cursor:pointer;">
-              <rect id="ex2-frect-1" x="328" y="254" width="286" height="60" rx="7" fill="#F8FAFC" stroke="#9AA8B8" stroke-width="1.8"/>
-              <text id="ex2-flbl-1" x="340" y="274" fill="#516072" font-size="10.4" font-weight="700"></text>
-              <text id="ex2-fval-1" x="340" y="297" fill="#36404D" font-size="12.1" font-weight="800"></text>
-              <text id="ex2-fmark-1" x="602" y="274" text-anchor="end" fill="#B84227" font-size="10.6" font-weight="800"></text>
+              <rect id="ex2-frect-1" x="338" y="250" width="298" height="58" rx="6" fill="#F8FAFC" stroke="#9AA8B8" stroke-width="1.8"/>
+              <text id="ex2-flbl-1" x="350" y="269" fill="#516072" font-size="10.1" font-weight="700"></text>
+              <text id="ex2-fval-1" x="350" y="292" fill="#36404D" font-size="11.8" font-weight="800"></text>
+              <text id="ex2-fmark-1" x="624" y="269" text-anchor="end" fill="#B84227" font-size="10.2" font-weight="800"></text>
             </g>
 
             <g id="ex2-field-2" role="button" tabindex="0" style="cursor:pointer;">
-              <rect id="ex2-frect-2" x="26" y="324" width="286" height="60" rx="7" fill="#F8FAFC" stroke="#9AA8B8" stroke-width="1.8"/>
-              <text id="ex2-flbl-2" x="38" y="344" fill="#516072" font-size="10.4" font-weight="700"></text>
-              <text id="ex2-fval-2" x="38" y="367" fill="#36404D" font-size="12.1" font-weight="800"></text>
-              <text id="ex2-fmark-2" x="300" y="344" text-anchor="end" fill="#B84227" font-size="10.6" font-weight="800"></text>
+              <rect id="ex2-frect-2" x="24" y="318" width="298" height="58" rx="6" fill="#F8FAFC" stroke="#9AA8B8" stroke-width="1.8"/>
+              <text id="ex2-flbl-2" x="36" y="337" fill="#516072" font-size="10.1" font-weight="700"></text>
+              <text id="ex2-fval-2" x="36" y="360" fill="#36404D" font-size="11.8" font-weight="800"></text>
+              <text id="ex2-fmark-2" x="310" y="337" text-anchor="end" fill="#B84227" font-size="10.2" font-weight="800"></text>
             </g>
 
             <g id="ex2-field-3" role="button" tabindex="0" style="cursor:pointer;">
-              <rect id="ex2-frect-3" x="328" y="324" width="286" height="60" rx="7" fill="#F8FAFC" stroke="#9AA8B8" stroke-width="1.8"/>
-              <text id="ex2-flbl-3" x="340" y="344" fill="#516072" font-size="10.4" font-weight="700"></text>
-              <text id="ex2-fval-3" x="340" y="367" fill="#36404D" font-size="12.1" font-weight="800"></text>
-              <text id="ex2-fmark-3" x="602" y="344" text-anchor="end" fill="#B84227" font-size="10.6" font-weight="800"></text>
+              <rect id="ex2-frect-3" x="338" y="318" width="298" height="58" rx="6" fill="#F8FAFC" stroke="#9AA8B8" stroke-width="1.8"/>
+              <text id="ex2-flbl-3" x="350" y="337" fill="#516072" font-size="10.1" font-weight="700"></text>
+              <text id="ex2-fval-3" x="350" y="360" fill="#36404D" font-size="11.8" font-weight="800"></text>
+              <text id="ex2-fmark-3" x="624" y="337" text-anchor="end" fill="#B84227" font-size="10.2" font-weight="800"></text>
             </g>
 
-            <!-- Eigen vrijgave- en stempelzone onderaan (volledig vrij van alle kop- en veldteksten!) -->
-            <line x1="26" y1="396" x2="614" y2="396" stroke="#E2E8F0" stroke-width="1.5"/>
-            <text id="ex2-footer-status" x="28" y="427" fill="#64748B" font-size="11.2" font-weight="700">Dossierstatus: In controle — markeer 2 afwijkingen en vul rechts het LVB in</text>
+            <!-- BLOK 4 (ONDERAAN): LIVE LAADPLAN- & VLUCHTVRIJGAVE-MONITOR (zichtbaar gevolg!) -->
+            <g id="ex2-lp-panel" filter="url(#ex2-paper-shadow)">
+              <rect id="ex2-lp-bg" x="12" y="398" width="636" height="128" rx="8" fill="#FFFDF9" stroke="#C77700" stroke-width="1.8"/>
+              <path id="ex2-lp-hdr" d="M12,406 Q12,398 20,398 H640 Q648,398 648,406 V424 H12 Z" fill="#25303B"/>
+              <circle id="ex2-lp-beacon" cx="27" cy="411" r="5" fill="#F2B705" class="svg-beacon-blink"/>
+              <text id="ex2-lp-title" x="39" y="415" fill="#FFFFFF" font-size="10.8" font-weight="800">4. LIVE LAADPLAN-MONITOR — Gevolg van jouw LVB-invoer op vlucht &amp; ULD</text>
 
-            <g id="ex2-stamp-ok" class="svg-stamp" pointer-events="none">
-              <rect x="404" y="402" width="210" height="42" rx="7" fill="#E7F5EC" stroke="#1D6F42" stroke-width="2.6"/>
-              <text x="509" y="421" text-anchor="middle" fill="#13532D" font-size="12.4" font-weight="800" letter-spacing="0.04em">DOSSIER VRIJGEGEVEN ✓</text>
-              <text x="509" y="436" text-anchor="middle" fill="#26874E" font-size="8.8" font-weight="700">LVB &amp; OEFENKAART AKKOORD</text>
+              <!-- 3 Live statuschips in het laadplan -->
+              <rect id="ex2-lp-c1" x="24" y="434" width="132" height="40" rx="5" fill="#FCECE8" stroke="#B84227" stroke-width="1.4"/>
+              <text x="32" y="449" fill="#516072" font-size="8.8" font-weight="700">VLUCHT / TRAJECT</text>
+              <text id="ex2-lp-c1t" x="32" y="466" fill="#6B1D0B" font-size="10.4" font-weight="800">Conflict op LVB</text>
+
+              <rect id="ex2-lp-c2" x="166" y="434" width="128" height="40" rx="5" fill="#FCECE8" stroke="#B84227" stroke-width="1.4"/>
+              <text x="174" y="449" fill="#516072" font-size="8.8" font-weight="700">MANIFEST COLLI</text>
+              <text id="ex2-lp-c2t" x="174" y="466" fill="#6B1D0B" font-size="10.4" font-weight="800">Wacht op herstel</text>
+
+              <rect id="ex2-lp-c3" x="304" y="434" width="144" height="40" rx="5" fill="#FFF6E5" stroke="#C77700" stroke-width="1.4"/>
+              <text x="312" y="449" fill="#516072" font-size="8.8" font-weight="700">ULD-GEWICHT / BALANS</text>
+              <text id="ex2-lp-c3t" x="312" y="466" fill="#6E3F00" font-size="10.4" font-weight="800">--- / 260 kg</text>
+
+              <!-- ULD-belastingsbalk rechts -->
+              <text id="ex2-lp-bar-lbl" x="462" y="447" fill="#36404D" font-size="9.4" font-weight="800">ULD-slotbelasting:</text>
+              <rect x="462" y="454" width="172" height="16" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+              <rect id="ex2-lp-bar-fill" x="463" y="455" width="0" height="14" rx="3" fill="#C77700" style="transition: width 0.35s ease, fill 0.25s ease;"/>
+              <line x1="600" y1="452" x2="600" y2="472" stroke="#36404D" stroke-width="1.5" stroke-dasharray="2 2"/>
+
+              <!-- Statusregel & vrijgavestempel -->
+              <text id="ex2-footer-status" x="24" y="502" fill="#6B1D0B" font-size="10.8" font-weight="800">Laadplan geblokkeerd: spoor eerst de 2 verschillen op en herstel de LVB-velden rechts.</text>
+
+              <g id="ex2-stamp-ok" class="svg-stamp" pointer-events="none">
+                <rect x="444" y="481" width="192" height="38" rx="6" fill="#E7F5EC" stroke="#1D6F42" stroke-width="2.4"/>
+                <text id="ex2-stamp-t1" x="540" y="498" text-anchor="middle" fill="#13532D" font-size="11.2" font-weight="800">LAADPLAN VRIJGEGEVEN ✓</text>
+                <text id="ex2-stamp-t2" x="540" y="512" text-anchor="middle" fill="#26874E" font-size="8.6" font-weight="700">LVB &amp; ZENDING IN OVEREENSTEMMING</text>
+              </g>
             </g>
           </svg>
         </div>
         <div id="ex2-fb-inspect" class="feedback-box" hidden></div>
       </div>
 
-      <!-- Rechterkolom: Klikbare Trajectpillen + uitgelijnde velden + gevarieerde radiokaarten -->
+      <!-- Rechterkolom: Herstellen van het LVB + Laadplan-gevolg controleren -->
       <div>
-        <h2 style="margin:0 0 6px 0; font-size:1.06rem;">Stap 2: Fictieve Luchtvrachtbrief (LVB) opstellen (B1-K3-W2)</h2>
-        <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 10px 0;">
-          Neem na de controle links de juiste waarden over in het dossier en rond de douane- en meldingsstap af.
+        <h2 style="margin:0 0 6px 0; font-size:1.06rem;">Stap 2 &amp; 3: LVB herstellen &amp; Laadplan controleren (B1-K3-W1/W2)</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 10px 0;">
+          Herstel hieronder de juiste gegevens vanaf het verzendlabel en de factuurkaart; bekijk direct links onderaan wat er op het <strong>live laadplan</strong> gebeurt.
         </p>
 
         <div class="radio-group-block">
-          <p class="field-legend" style="margin-bottom:6px;">Trajectcode op LVB (Vertrek → Bestemming):</p>
+          <p class="field-legend" style="margin-bottom:6px;">Trajectcode op herstelde LVB:</p>
           <div id="ex2-pills-route" class="pill-selector" role="radiogroup" aria-label="Trajectcode kiezen"></div>
         </div>
 
         <div class="form-row">
           <div class="field-group">
             <label for="ex2-inp-pcs">Aantal colli (stuks)</label>
-            <input type="number" id="ex2-inp-pcs" min="1" step="1" placeholder="Aantal colli">
+            <input type="number" id="ex2-inp-pcs" min="1" step="1" placeholder="Colli van label">
           </div>
           <div class="field-group">
             <label for="ex2-inp-weight">Brutogewicht op LVB (kg)</label>
-            <input type="number" id="ex2-inp-weight" min="1" step="0.5" placeholder="Gewicht in kg">
+            <input type="number" id="ex2-inp-weight" min="1" step="0.5" placeholder="Gewicht weegbalk">
           </div>
           <div class="field-group">
             <label for="ex2-inp-calc" id="ex2-lbl-calc">Dossierwaarde (hele €)</label>
             <input type="number" id="ex2-inp-calc" min="0" step="1" placeholder="Bedrag in hele €">
           </div>
         </div>
-        <p class="field-hint" id="ex2-hint-calc" style="margin:-6px 0 10px 0;">Volg de expliciete rekenregel op Bron 2.</p>
+        <p class="field-hint" id="ex2-hint-calc" style="margin:-6px 0 8px 0;">Volg de expliciete rekenregel op kaart 2.</p>
+
+        <details class="helper-drawer" id="ex2-hint-drawer">
+          <summary><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6" r="0.8" fill="currentColor"/></svg> Optionele hint: Zo controleer je zendinglabel, LVB en laadplan</summary>
+          <ol style="margin:6px 0 2px 18px; padding:0; display:flex; flex-direction:column; gap:3px;">
+            <li>Leg <strong>traject, colli-aantal en gewicht</strong> op het verzendlabel (blok 1) naast de 4 velden van het concept-LVB (blok 3).</li>
+            <li>Controleer op blok 2 welke <strong>douaneroute</strong> (uitvoer/invoer) en <strong>rekenregel</strong> gelden.</li>
+            <li>Kijk na invullen in het <strong>live laadplan (blok 4)</strong> of het gecorrigeerde gewicht binnen de ULD-slotlimiet past of dat herindeling nodig is.</li>
+          </ol>
+        </details>
 
         <div class="radio-group-block">
-          <p class="field-legend" style="margin-bottom:6px;">Fictieve douane-opdracht voor dit dossier:</p>
+          <p class="field-legend" style="margin-bottom:5px;">Fictieve douane-opdracht bij dit dossier:</p>
           <div id="ex2-rg-customs" class="choice-list" role="radiogroup" aria-label="Fictieve douane-opdracht"></div>
         </div>
 
         <div class="radio-group-block">
-          <p class="field-legend" style="margin-bottom:6px;">Communicatie met ketenpartners (B1-K3-W1):</p>
-          <div id="ex2-rg-notify" class="choice-list" role="radiogroup" aria-label="Bericht aan betrokken partij"></div>
+          <p class="field-legend" style="margin-bottom:5px;">Stap 3 — Controleer het laadplan-gevolg &amp; meldingsactie (B1-K3-W1):</p>
+          <div id="ex2-rg-loadplan" class="choice-list" role="radiogroup" aria-label="Gevolg op laadplan en ketenmelding kiezen"></div>
         </div>
 
-        <button type="button" class="btn-primary" id="ex2-btn-submit">Documenten controleren &amp; vrijgeven</button>
+        <button type="button" class="btn-primary" id="ex2-btn-submit">Herstelde LVB &amp; laadplan vrijgeven</button>
         <div id="ex2-fb-submit" class="feedback-box" hidden></div>
       </div>
     </div>
@@ -1580,10 +1824,10 @@ body.is-embed .college-logo {
     <details class="glossary-panel">
       <summary>Vaktermen &amp; uitleg bij Oefening 2 (klik om te openen)</summary>
       <div class="glossary-grid">
-        <div class="glossary-item"><strong>Ladingsdossier (B1-K3-W1)</strong>Verzameling van klantorder, paklijst, factuur, vervoersbrief en bijbehorende aangifte- of statusformulieren.</div>
-        <div class="glossary-item"><strong>Luchtvrachtbrief (LVB)</strong>Fictief lesmodel van het vervoersdocument met traject, colli-aantal, brutogewicht en goederenomschrijving.</div>
-        <div class="glossary-item"><strong>Discrepantie</strong>Een verschil tussen twee documenten of tussen document en fysieke telling in de loods.</div>
-        <div class="glossary-item"><strong>Oefen-douanewaarde</strong>In deze fictieve casus berekend volgens de expliciete lesformule op Bron 2 (goederenwaarde + vracht tot grens).</div>
+        <div class="glossary-item"><strong>Drieslagcontrole (B1-K3-W1)</strong>Fysieke zending + verzendlabel, factuur/douanekaart en luchtvrachtbrief (LVB) moeten 100% overeenkomen vóór belading.</div>
+        <div class="glossary-item"><strong>Gevolg op laadplan</strong>Een onjuist gewicht of traject op het LVB leidt tot verkeerde vluchtbelading, onbalans of overschrijding van het ULD-slotgewicht.</div>
+        <div class="glossary-item"><strong>Oefen-douanewaarde</strong>In deze fictieve casus berekend volgens de lesregel op kaart 2 (goederenwaarde + vracht tot grens).</div>
+        <div class="glossary-item"><strong>Herindeling bij overschrijding</strong>Als een gecorrigeerd brutogewicht de geplande ULD-limiet overschrijdt, blokkeer je de oorspronkelijke ULD en meld je herindeling bij laadplanning.</div>
       </div>
     </details>
   </div>
@@ -1865,100 +2109,174 @@ body.is-embed .college-logo {
     { val: 'ALP-NLA', text: 'ALP → NLA' }
   ];
 
-  /* Gevarieerde optieposities (goede optie staat niet bovenaan!) */
   var CUSTOMS_OPTS = [
     { val: 'DOC-DOORVOER', text: 'Fictieve Doorvoerregistratie (ongeopend door naar volgende hub)' },
     { val: 'DOC-UITVOER', text: 'Fictieve Uitvoeraangifte (goederen verlaten oefengebied)' },
     { val: 'DOC-INVOER', text: 'Fictieve Invoeraangifte met oefenrechtenberekening' }
   ];
 
-  var NOTIFY_OPTS = [
-    { val: 'WRONG-SILENT', text: 'Geen bericht sturen; afwijkingen stilzwijgend in het dossier laten staan' },
-    { val: 'OK-NOTIFY', text: 'Afzender & vervoerder direct informeren over gecorrigeerd LVB en vrijgave' },
-    { val: 'WRONG-UNCHECKED', text: 'Ongewijzigd conceptblad direct doorsturen naar de laadvloer' }
-  ];
-
   var DOSSIERS = [
     {
       id: 'd0',
       title: 'Dossier 1: DeltaTextiel Studio',
+      awbLabel: 'LABEL · DT-2026-411',
+      routeDisp: 'NLA → MDP',
+      cratePcsBadge: '6× collo geteld',
+      crateScale: '240 kg',
+      flightCode: 'AFX-411',
+      slotName: 'ULD-slot LC-S (max. 260 kg)',
+      slotMaxKg: 260,
+      overLimit: false,
       src1: [
-        'Klant: DeltaTextiel Studio B.V.',
-        'Orderref.: DT-2026-411 (Uitvoer)',
-        'Traject: NLA (Polderport) → MDP (MedPort)',
-        'Paklijst: 6 kratten katoenen stoffen',
-        'Brutogewicht paklijst: 240 kg'
+        'DeltaTextiel Studio B.V.',
+        'Goed: Katoenen stoffen',
+        'Telling: 6 kratten (6/6)',
+        'Bruto weegbalk: 240 kg'
       ],
       src2: [
-        'Factuur HF-411: € 7.800,- waarde',
+        'Factuur HF-411: € 7.800,- goederenwaarde',
         'Bestemming: buiten oefen-douanegebied',
-        'Oefenroute: Uitvoeraangifte vereist',
-        'Dossierwaarde LVB: € 7800 (hele €)',
-        'Vrachtsoort: gewone handelsgoederen',
-        'Status: Wacht op gecorrigeerd LVB'
+        'Oefenroute: Fictieve Uitvoeraangifte',
+        'Te vullen waarde LVB: € 7.800,- (hele €)',
+        'Vlucht: AFX-411 richting MDP (MedPort)',
+        'Gepland laadplan-slot: Vak LC-S (max. 260 kg)',
+        'Vrachtsoort: gewone handelsgoederen'
       ],
       conceptFields: [
-        { label: '1. Trajectcode op conceptblad', val: 'NLA → NTH (Northgate)', isBug: true, bugExplain: 'Tegenstrijdigheid gevonden! De order in Bron 1 is bestemd voor MDP (MedPort), niet NTH.' },
-        { label: '2. Goederenomschrijving', val: 'Katoenen stoffen (gewone vracht)', isBug: false, okExplain: 'Dit veld klopt met de paklijst en handelsfactuur.' },
-        { label: '3. Aantal colli op conceptblad', val: '5 kratten (conceptinvoer)', isBug: true, bugExplain: 'Tegenstrijdigheid gevonden! De paklijst en loodstelling vermelden 6 kratten, geen 5.' },
-        { label: '4. Totaal brutogewicht', val: '240 kg bruto', isBug: false, okExplain: 'Het brutogewicht van 240 kg komt overeen met de paklijst.' }
+        { label: '1. Trajectcode op concept-LVB', val: 'NLA → NTH (Northgate)', isBug: true, bugExplain: 'Verschil gevonden! Op het verzendlabel staat bestemming MDP (MedPort), niet NTH — zonder herstel gaat de vracht op de verkeerde vlucht.' },
+        { label: '2. Goederenomschrijving', val: 'Katoenen stoffen (gewone vracht)', isBug: false, okExplain: 'De goederenomschrijving klopt met het verzendlabel en de factuur.' },
+        { label: '3. Aantal colli op concept-LVB', val: '5 kratten (conceptinvoer)', isBug: true, bugExplain: 'Verschil gevonden! De fysieke loodstelling en het label tonen 6 kratten, geen 5 — een stuksverschil blokkeert het vluchtmanifest.' },
+        { label: '4. Brutogewicht op concept-LVB', val: '240 kg bruto', isBug: false, okExplain: 'Het brutogewicht van 240 kg komt overeen met de vloerweegschaal.' }
       ],
+      loadplanOpts: [
+        { val: 'WRONG-WAIT', text: 'Gecorrigeerde LVB pas na het beladen doorsturen naar de vervoerder zodat vlucht AFX-411 geen tijd verliest op de laadvloer.' },
+        { val: 'OK-RELEASE', text: 'Traject (MDP) en 6 kratten (240 / 260 kg) passen binnen vak LC-S: LVB vrijgeven voor AFX-411 en direct bevestigen aan afzender en vervoerder.' },
+        { val: 'WRONG-REALLOC', text: 'Vak LC-S afkeuren wegens overbelasting en een zwaarder vrachtpallet aanvragen voordat de 6 kratten naar de laadvloer mogen.' }
+      ],
+      stampT1: 'LAADPLAN VRIJGEGEVEN ✓',
+      stampT2: 'AFX-411 · 240/260 KG AKKOORD',
       calcLabel: 'Goederenwaarde (hele €)',
-      calcHint: 'Neem de volledige goederenwaarde van Factuur HF-411 (Bron 2) over in hele euro’s.',
+      calcHint: 'Neem de volledige goederenwaarde van Factuur HF-411 (kaart 2) over in hele euro’s.',
       expected: {
         route: 'NLA-MDP',
         pcs: 6,
         weight: 240,
         customstype: 'DOC-UITVOER',
         calc: 7800,
-        notify: 'OK-NOTIFY'
+        loadplan: 'OK-RELEASE'
       }
     },
     {
       id: 'd1',
       title: 'Dossier 2: NoordKust Instrumenten',
+      awbLabel: 'LABEL · NK-2026-809',
+      routeDisp: 'ALP → NLA',
+      cratePcsBadge: '8× collo geteld',
+      crateScale: '195 kg',
+      flightCode: 'AFX-809',
+      slotName: 'Invoer-slot ULD-B (max. 250 kg)',
+      slotMaxKg: 250,
+      overLimit: false,
       src1: [
-        'Ontvanger: NoordKust Instrumenten B.V.',
-        'Orderref.: NK-2026-809 (Invoer)',
-        'Traject: ALP (AlpenCargo) → NLA (Polderport)',
-        'Paklijst: 8 dozen meetstatieven',
-        'Brutogewicht paklijst: 195 kg'
+        'NoordKust Instrumenten',
+        'Goed: Meetstatieven',
+        'Telling: 8 dozen (8/8)',
+        'Bruto weegbalk: 195 kg'
       ],
       src2: [
         'Factuur HF-809: Goederen € 4.000,-',
         'Vrachtkosten tot grens: € 500,-',
         'Oefenwaarde = € 4.000 + € 500 = € 4.500',
-        'Oefentarief invoerrecht: 4% van € 4.500',
-        'Oefenroute: Invoeraangifte vereist',
+        'Oefentarief invoerrecht: 4% van oefenwaarde',
+        'Oefenroute: Fictieve Invoeraangifte vereist',
+        'Laadplan-slot: Invoer ULD-B (max. 250 kg)',
         'Te vullen bedrag: 4% oefenrecht (hele €)'
       ],
       conceptFields: [
-        { label: '1. Trajectcode op conceptblad', val: 'ALP → NLA (Polderport)', isBug: false, okExplain: 'De trajectcode ALP → NLA klopt met de order.' },
-        { label: '2. Aantal colli op conceptblad', val: '8 dozen meetstatieven', isBug: false, okExplain: 'Het aantal van 8 dozen klopt met de paklijst.' },
-        { label: '3. Brutogewicht op conceptblad', val: '159 kg bruto (cijferfout)', isBug: true, bugExplain: 'Tegenstrijdigheid gevonden! Cijfers zijn omgedraaid: 159 kg i.p.v. 195 kg op de paklijst.' },
-        { label: '4. Douaneroute op conceptblad', val: 'Geen aangifte nodig', isBug: true, bugExplain: 'Tekortkoming gevonden! Volgens Bron 2 betreft dit invoer met fictieve invoeraangifte.' }
+        { label: '1. Trajectcode op concept-LVB', val: 'ALP → NLA (Polderport)', isBug: false, okExplain: 'De trajectcode ALP → NLA komt overeen met het verzendlabel.' },
+        { label: '2. Aantal colli op concept-LVB', val: '8 dozen meetstatieven', isBug: false, okExplain: 'Het aantal van 8 dozen komt overeen met de loodstelling en het label.' },
+        { label: '3. Brutogewicht op concept-LVB', val: '159 kg bruto (cijferfout)', isBug: true, bugExplain: 'Verschil gevonden! De weegbalk geeft 195 kg aan i.p.v. 159 kg — een onderschatting van 36 kg verstoort het gewichts- en balansblad.' },
+        { label: '4. Douaneroute op concept-LVB', val: 'Geen aangifte nodig', isBug: true, bugExplain: 'Verschil gevonden! Kaart 2 vereist een fictieve invoeraangifte met 4% oefenrecht voordat de zending mag worden vrijgegeven.' }
       ],
+      loadplanOpts: [
+        { val: 'OK-RELEASE', text: 'Gecorrigeerd gewicht (195 / 250 kg) past binnen ULD-B en het invoerdossier klopt: manifest bijwerken en direct melden aan ontvanger en vervoerder.' },
+        { val: 'WRONG-REALLOC', text: 'Het herstelde gewicht overschrijdt het draagvermogen van ULD-B; zending blokkeren voor herindeling naar een grootpallet.' },
+        { val: 'WRONG-WAIT', text: 'De 8 dozen alvast vrijgeven zonder gecorrigeerd brutogewicht en het verschil van 36 kg na aankomst in het archief verwerken.' }
+      ],
+      stampT1: 'INVOER & BALANS AKKOORD ✓',
+      stampT2: 'AFX-809 · 195/250 KG VRIJGEGEVEN',
       calcLabel: 'Oefenrecht 4% (hele €)',
-      calcHint: 'Oefenformule Bron 2: (€ 4.000 goederen + € 500 vracht) × 4% = oefenrecht in hele euro’s.',
+      calcHint: 'Rekenregel kaart 2: (goederenwaarde + vracht tot grens) × 4%, afgerond op hele euro’s.',
       expected: {
         route: 'ALP-NLA',
         pcs: 8,
         weight: 195,
         customstype: 'DOC-INVOER',
         calc: 180,
-        notify: 'OK-NOTIFY'
+        loadplan: 'OK-RELEASE'
+      }
+    },
+    {
+      id: 'd2',
+      title: 'Dossier 3: StaalVorm Techniek',
+      awbLabel: 'LABEL · SV-2026-631',
+      routeDisp: 'NLA → NTH',
+      cratePcsBadge: '4× kist geteld',
+      crateScale: '310 kg',
+      flightCode: 'AFX-631',
+      slotName: 'Gepland vak LC-S (max. 280 kg!)',
+      slotMaxKg: 280,
+      overLimit: true,
+      src1: [
+        'StaalVorm Techniek B.V.',
+        'Goed: Stalen koppelingen',
+        'Telling: 4 kisten (4/4)',
+        'Bruto weegbalk: 310 kg'
+      ],
+      src2: [
+        'Factuur HF-631: € 9.400,- goederenwaarde',
+        'Bestemming: NTH (buiten oefengebied)',
+        'Oefenroute: Fictieve Uitvoeraangifte',
+        'Te vullen waarde LVB: € 9.400,- (hele €)',
+        'Vlucht: AFX-631 richting NTH (Northgate)',
+        'LET OP laadplan: Gepland vak LC-S = max. 280 kg!',
+        'Controleer na gewichtsherstel de slotlimiet'
+      ],
+      conceptFields: [
+        { label: '1. Trajectcode op concept-LVB', val: 'NLA → MDP (MedPort)', isBug: true, bugExplain: 'Verschil gevonden! Het verzendlabel is gericht aan NTH (Northgate), niet MDP — dit dreigt op de verkeerde vlucht geladen te worden.' },
+        { label: '2. Aantal colli op concept-LVB', val: '4 kisten koppelingen', isBug: false, okExplain: 'Het aantal van 4 kisten komt overeen met het verzendlabel.' },
+        { label: '3. Brutogewicht op concept-LVB', val: '210 kg bruto (concept)', isBug: true, bugExplain: 'Verschil gevonden! De weegbalk geeft 310 kg aan i.p.v. 210 kg — let straks op het directe gevolg voor de slotlimiet van 280 kg!' },
+        { label: '4. Douaneroute op concept-LVB', val: 'Fictieve Uitvoeraangifte', isBug: false, okExplain: 'De uitvoeraangifte komt overeen met kaart 2.' }
+      ],
+      loadplanOpts: [
+        { val: 'WRONG-WAIT', text: 'Het oorspronkelijke gewicht van 210 kg op het laadplan laten staan zodat de 4 kisten zonder herindeling in vak LC-S passen.' },
+        { val: 'WRONG-RELEASE', text: 'Het gecorrigeerde LVB met 310 kg direct vrijgeven voor het geplande vak LC-S en afzender en vervoerder bevestigen.' },
+        { val: 'OK-REALLOC', text: 'Hersteld gewicht (310 kg) overschrijdt vak LC-S (max. 280 kg): vak LC-S blokkeren, herindeling naar vrachtpallet VP-M melden aan laadplanning en afzender informeren.' }
+      ],
+      stampT1: 'HERINDELING GEMELD ✓',
+      stampT2: '310 KG > 280 KG → OMGEBOEKT VP-M',
+      calcLabel: 'Goederenwaarde (hele €)',
+      calcHint: 'Neem de volledige goederenwaarde van Factuur HF-631 (kaart 2) over in hele euro’s.',
+      expected: {
+        route: 'NLA-NTH',
+        pcs: 4,
+        weight: 310,
+        customstype: 'DOC-UITVOER',
+        calc: 9400,
+        loadplan: 'OK-REALLOC'
       }
     }
   ];
 
   var state = {
+    playCycle: 0,
     dossierIdx: 0,
     errors: 0,
     foundBugs: {},
     routeVal: '',
     customsVal: '',
-    notifyVal: '',
-    completed: { d0: false, d1: false }
+    loadplanVal: '',
+    completed: { d0: false, d1: false, d2: false }
   };
 
   function isActiveModule() {
@@ -1972,30 +2290,130 @@ body.is-embed .college-logo {
 
   function syncHeader() {
     if (!isActiveModule()) return;
-    var doneCount = (state.completed.d0 ? 1 : 0) + (state.completed.d1 ? 1 : 0);
-    var extra = (!state.completed[DOSSIERS[state.dossierIdx].id]) ? (countFound() * 12) : 0;
+    var doneCount = (state.completed.d0 ? 1 : 0) + (state.completed.d1 ? 1 : 0) + (state.completed.d2 ? 1 : 0);
+    var extra = (!state.completed[DOSSIERS[state.dossierIdx].id]) ? (countFound() * 8) : 0;
     window.AirportGameCore.updateHeaderStats({
-      progressPct: Math.min(100, doneCount * 50 + extra),
-      progressLabel: doneCount === 2 ? '2/2 ✓' : (doneCount + '/2 dossiers'),
+      progressPct: Math.min(100, Math.round((doneCount / 3) * 100) + (doneCount < 3 ? extra : 0)),
+      progressLabel: doneCount === 3 ? '3/3 ✓' : (doneCount + '/3 dossiers'),
       errors: state.errors
     });
   }
 
   function updateBadge() {
     var d = DOSSIERS[state.dossierIdx];
-    var suffix = state.completed[d.id] ? 'Voltooid ✓' : ('Afwijkingen: ' + countFound() + '/2');
+    var suffix = state.completed[d.id] ? 'Voltooid ✓' : ('Verschillen: ' + countFound() + '/2');
     document.getElementById('ex2-dossier-badge').textContent = 'Dossier ' + (state.dossierIdx + 1) + ' · ' + suffix;
   }
 
+  function updateLiveLoadplan(shakeOnWarn) {
+    var d = DOSSIERS[state.dossierIdx];
+    var pcs = parseInt(document.getElementById('ex2-inp-pcs').value, 10);
+    var w = parseFloat(String(document.getElementById('ex2-inp-weight').value).replace(',', '.'));
+    var isDone = !!state.completed[d.id];
+
+    var routeOk = (state.routeVal === d.expected.route);
+    var pcsOk = (pcs === d.expected.pcs);
+    var wEntered = !isNaN(w) && w > 0;
+    var wMatchesLabel = wEntered && Math.abs(w - d.expected.weight) <= 0.1;
+    var wOverSlot = wEntered && (w > d.slotMaxKg);
+
+    var c1 = document.getElementById('ex2-lp-c1');
+    var c1t = document.getElementById('ex2-lp-c1t');
+    if (routeOk) {
+      c1.setAttribute('fill', '#E7F5EC'); c1.setAttribute('stroke', '#26874E');
+      c1t.setAttribute('fill', '#13532D'); c1t.textContent = d.routeDisp + ' ✓';
+    } else if (state.routeVal) {
+      c1.setAttribute('fill', '#FCECE8'); c1.setAttribute('stroke', '#B84227');
+      c1t.setAttribute('fill', '#6B1D0B'); c1t.textContent = 'Verkeerde vlucht!';
+    } else {
+      c1.setAttribute('fill', '#FFF6E5'); c1.setAttribute('stroke', '#C77700');
+      c1t.setAttribute('fill', '#6E3F00'); c1t.textContent = 'Kies traject';
+    }
+
+    var c2 = document.getElementById('ex2-lp-c2');
+    var c2t = document.getElementById('ex2-lp-c2t');
+    if (pcsOk) {
+      c2.setAttribute('fill', '#E7F5EC'); c2.setAttribute('stroke', '#26874E');
+      c2t.setAttribute('fill', '#13532D'); c2t.textContent = pcs + ' stuks klopt ✓';
+    } else if (!isNaN(pcs) && pcs > 0) {
+      c2.setAttribute('fill', '#FCECE8'); c2.setAttribute('stroke', '#B84227');
+      c2t.setAttribute('fill', '#6B1D0B'); c2t.textContent = pcs + ' ≠ label!';
+    } else {
+      c2.setAttribute('fill', '#FFF6E5'); c2.setAttribute('stroke', '#C77700');
+      c2t.setAttribute('fill', '#6E3F00'); c2t.textContent = 'Vul colli in';
+    }
+
+    var c3 = document.getElementById('ex2-lp-c3');
+    var c3t = document.getElementById('ex2-lp-c3t');
+    var barFill = document.getElementById('ex2-lp-bar-fill');
+    var barLbl = document.getElementById('ex2-lp-bar-lbl');
+    var shownW = wEntered ? w : 0;
+    var pct = Math.min(100, Math.round((shownW / (d.slotMaxKg * 1.25)) * 100));
+    barFill.setAttribute('width', String(Math.round((pct / 100) * 170)));
+    barLbl.textContent = d.slotName + ':';
+
+    if (wMatchesLabel && !wOverSlot) {
+      c3.setAttribute('fill', '#E7F5EC'); c3.setAttribute('stroke', '#26874E');
+      c3t.setAttribute('fill', '#13532D'); c3t.textContent = w + ' / ' + d.slotMaxKg + ' kg ✓';
+      barFill.setAttribute('fill', '#26874E');
+    } else if (wMatchesLabel && wOverSlot) {
+      c3.setAttribute('fill', '#FCECE8'); c3.setAttribute('stroke', '#B84227');
+      c3t.setAttribute('fill', '#6B1D0B'); c3t.textContent = w + ' > ' + d.slotMaxKg + ' kg!';
+      barFill.setAttribute('fill', '#B84227');
+    } else if (wEntered) {
+      c3.setAttribute('fill', '#FCECE8'); c3.setAttribute('stroke', '#B84227');
+      c3t.setAttribute('fill', '#6B1D0B'); c3t.textContent = w + ' kg ≠ weegbalk!';
+      barFill.setAttribute('fill', '#C77700');
+    } else {
+      c3.setAttribute('fill', '#FFF6E5'); c3.setAttribute('stroke', '#C77700');
+      c3t.setAttribute('fill', '#6E3F00'); c3t.textContent = '--- / ' + d.slotMaxKg + ' kg';
+      barFill.setAttribute('fill', '#94A3B8');
+    }
+
+    var bg = document.getElementById('ex2-lp-bg');
+    var beacon = document.getElementById('ex2-lp-beacon');
+    var footer = document.getElementById('ex2-footer-status');
+
+    if (isDone) {
+      bg.setAttribute('fill', '#F4FBF6'); bg.setAttribute('stroke', '#26874E');
+      beacon.setAttribute('fill', '#34D399'); beacon.classList.remove('svg-beacon-blink');
+      footer.setAttribute('fill', '#13532D');
+      footer.textContent = d.overLimit
+        ? 'Afgerond: LVB hersteld (310 kg) → omboeking VP-M gemeld.'
+        : 'Afgerond: LVB & laadplan (' + d.flightCode + ') vrijgegeven.';
+    } else if (wMatchesLabel && wOverSlot && routeOk && pcsOk) {
+      bg.setAttribute('fill', '#FDF4F2'); bg.setAttribute('stroke', '#B84227');
+      beacon.setAttribute('fill', '#EF4444'); beacon.classList.add('svg-beacon-blink');
+      footer.setAttribute('fill', '#6B1D0B');
+      footer.textContent = 'LET OP LAADPLAN: 310 kg overschrijdt vak LC-S (max. 280 kg)! Kies rechts de passende actie.';
+    } else if (routeOk && pcsOk && wMatchesLabel && !wOverSlot) {
+      bg.setAttribute('fill', '#F4FBF6'); bg.setAttribute('stroke', '#26874E');
+      beacon.setAttribute('fill', '#34D399'); beacon.classList.remove('svg-beacon-blink');
+      footer.setAttribute('fill', '#13532D');
+      footer.textContent = 'Laadplan-check: traject, colli en gewicht passen binnen ' + d.slotName + '. Rond stap 3 rechts af.';
+    } else {
+      bg.setAttribute('fill', '#FFFDF9'); bg.setAttribute('stroke', '#C77700');
+      beacon.setAttribute('fill', '#F2B705'); beacon.classList.add('svg-beacon-blink');
+      footer.setAttribute('fill', '#6E3F00');
+      footer.textContent = 'Laadplan geblokkeerd: vind beide verschillen op de LVB en herstel de velden rechts.';
+    }
+
+    if (shakeOnWarn) {
+      var p = document.getElementById('ex2-lp-panel');
+      if (p) { p.classList.remove('svg-warn-shake'); void p.offsetWidth; p.classList.add('svg-warn-shake'); }
+    }
+  }
+
   function renderSelectors() {
+    var d = DOSSIERS[state.dossierIdx];
     window.AirportGameCore.renderPillSelector('ex2-pills-route', ROUTE_PILLS, state.routeVal, function(val) {
-      state.routeVal = val; renderSelectors();
+      state.routeVal = val; renderSelectors(); updateLiveLoadplan(false);
     });
     window.AirportGameCore.renderRadioGroup('ex2-rg-customs', CUSTOMS_OPTS, state.customsVal, function(val) {
       state.customsVal = val; renderSelectors();
     });
-    window.AirportGameCore.renderRadioGroup('ex2-rg-notify', NOTIFY_OPTS, state.notifyVal, function(val) {
-      state.notifyVal = val; renderSelectors();
+    window.AirportGameCore.renderRadioGroup('ex2-rg-loadplan', d.loadplanOpts, state.loadplanVal, function(val) {
+      state.loadplanVal = val; renderSelectors();
     });
   }
 
@@ -2004,21 +2422,28 @@ body.is-embed .college-logo {
     state.foundBugs = {};
     state.routeVal = '';
     state.customsVal = '';
-    state.notifyVal = '';
+    state.loadplanVal = '';
     var d = DOSSIERS[idx];
 
-    document.getElementById('ex2-tab-d0').className = idx === 0 ? 'btn-secondary' : 'btn-ghost';
-    document.getElementById('ex2-tab-d1').className = idx === 1 ? 'btn-secondary' : 'btn-ghost';
-    var isDone = !!state.completed[d.id];
-    document.getElementById('ex2-stamp-ok').classList.toggle('is-stamped', isDone);
-    document.getElementById('ex2-footer-status').textContent = isDone
-      ? 'Dossierstatus: Gecontroleerd & vrijgegeven voor transport'
-      : 'Dossierstatus: In controle — markeer 2 afwijkingen en vul rechts het LVB in';
+    [0, 1, 2].forEach(function(i) {
+      var b = document.getElementById('ex2-tab-d' + i);
+      if (b) b.className = (i === idx) ? 'btn-secondary' : 'btn-ghost';
+    });
 
-    for (var i = 0; i < 5; i++) {
+    var isDone = !!state.completed[d.id];
+    document.getElementById('ex2-stamp-t1').textContent = d.stampT1;
+    document.getElementById('ex2-stamp-t2').textContent = d.stampT2;
+    document.getElementById('ex2-stamp-ok').classList.toggle('is-stamped', isDone);
+
+    document.getElementById('ex2-lbl-awb').textContent = d.awbLabel;
+    document.getElementById('ex2-lbl-route-big').textContent = d.routeDisp;
+    document.getElementById('ex2-crate-pcs').textContent = d.cratePcsBadge;
+    document.getElementById('ex2-crate-scale').textContent = d.crateScale;
+
+    for (var i = 0; i < 4; i++) {
       document.getElementById('ex2-src1-l' + (i + 1)).textContent = d.src1[i] || '';
     }
-    for (var j = 0; j < 6; j++) {
+    for (var j = 0; j < 7; j++) {
       document.getElementById('ex2-src2-l' + (j + 1)).textContent = d.src2[j] || '';
     }
 
@@ -2039,6 +2464,7 @@ body.is-embed .college-logo {
     document.getElementById('ex2-hint-calc').textContent = d.calcHint;
 
     renderSelectors();
+    updateLiveLoadplan(false);
     window.AirportGameCore.renderFeedback(document.getElementById('ex2-fb-inspect'), null);
     window.AirportGameCore.renderFeedback(document.getElementById('ex2-fb-submit'), null);
     updateBadge();
@@ -2056,15 +2482,15 @@ body.is-embed .college-logo {
       state.foundBugs[fIdx] = true;
       rect.setAttribute('fill', '#FFF6E5');
       rect.setAttribute('stroke', '#C77700');
-      mark.textContent = 'AFWIJKING ✓';
+      mark.textContent = 'VERSCHIL ✓';
       mark.setAttribute('fill', '#B84227');
       window.AirportGameCore.SoundFX.play('ok');
       updateBadge();
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: countFound() === 2 ? 'ok' : 'info',
-        title: 'Tekortkoming gemarkeerd (' + countFound() + ' van 2)',
-        text: cf.bugExplain + (countFound() === 2 ? ' Beide afwijkingen zijn gevonden! Stel nu rechts het gecorrigeerde LVB op.' : '')
+        title: 'Verschil met zendinglabel / kaart gevonden (' + countFound() + ' van 2)',
+        text: cf.bugExplain + (countFound() === 2 ? ' Beide verschillen zijn opgespoord! Herstel nu rechts de LVB-velden en bekijk het effect op het live laadplan.' : '')
       });
     } else {
       state.errors += 1;
@@ -2076,8 +2502,8 @@ body.is-embed .college-logo {
       syncHeader();
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'warn',
-        title: 'Geen afwijking in dit veld',
-        text: cf.okExplain + ' Hersteloptie: vergelijk de overige velden op het conceptblad met Bron 1 en Bron 2.'
+        title: 'Geen verschil in dit LVB-veld',
+        text: cf.okExplain + ' Vergelijk de overige velden op het concept-LVB met het verzendlabel links boven en kaart 2.'
       });
     }
   }
@@ -2090,17 +2516,14 @@ body.is-embed .college-logo {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
+      updateLiveLoadplan(true);
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'warn',
-        title: 'Documentcontrole (B1-K3-W1) nog niet voltooid',
-        text: 'Gevolg: zonder eerst beide fouten op het conceptblad te signaleren blijft onjuiste data in het systeem staan.',
+        title: 'Laadplan geblokkeerd: spoor eerst beide verschillen zelf op (B1-K3-W1)',
+        text: 'Gevolg: zonder de twee afwijkingen op het concept-LVB aan te wijzen blijft foutieve data op het vluchtmanifest staan.',
         actions: [{
-          label: 'Hersteloptie: Markeer ontbrekende afwijkingen op het conceptblad',
-          onClick: function() {
-            d.conceptFields.forEach(function(cf, idx) {
-              if (cf.isBug) onClickField(idx);
-            });
-          }
+          label: 'Focus op concept-LVB links',
+          onClick: function() { var el = document.getElementById('ex2-field-0'); if (el) el.focus(); }
         }]
       });
       return;
@@ -2111,49 +2534,64 @@ body.is-embed .college-logo {
     var calc = parseInt(document.getElementById('ex2-inp-calc').value, 10);
 
     var problems = [];
-    if (state.routeVal !== d.expected.route) problems.push({ field: 'ex2-pills-route-pill-0', msg: 'Trajectcode op de LVB komt niet overeen met Bron 1.' });
-    if (pcs !== d.expected.pcs) problems.push({ field: 'ex2-inp-pcs', msg: 'Aantal colli moet overeenstemmen met de paklijst (' + d.expected.pcs + ' stuks).' });
-    if (isNaN(weight) || Math.abs(weight - d.expected.weight) > 0.1) problems.push({ field: 'ex2-inp-weight', msg: 'Brutogewicht moet exact van de paklijst worden overgenomen (' + d.expected.weight + ' kg).' });
-    if (calc !== d.expected.calc) problems.push({ field: 'ex2-inp-calc', msg: 'Het ingevulde bedrag klopt nog niet met Bron 2 (verwacht: € ' + d.expected.calc + ').' });
-    if (state.customsVal !== d.expected.customstype) problems.push({ field: 'ex2-rg-customs-opt-0', msg: 'Kies de fictieve douane-opdracht die bij Bron 2 hoort.' });
-    if (state.notifyVal !== d.expected.notify) problems.push({ field: 'ex2-rg-notify-opt-0', msg: 'Kies voor actieve communicatie met afzender en vervoerder (B1-K3-W1).' });
+    if (state.routeVal !== d.expected.route) {
+      problems.push({ field: 'ex2-pills-route-pill-0', msg: 'De gekozen trajectcode wijkt af van het verzendlabel (blok 1), waardoor de zending op de verkeerde vlucht dreigt te belanden.' });
+    }
+    if (pcs !== d.expected.pcs) {
+      problems.push({ field: 'ex2-inp-pcs', msg: 'Het aantal colli komt niet overeen met de fysieke telling op het verzendlabel (blok 1).' });
+    }
+    if (isNaN(weight) || Math.abs(weight - d.expected.weight) > 0.1) {
+      problems.push({ field: 'ex2-inp-weight', msg: 'Het brutogewicht op de LVB wijkt af van de vloerweegschaal onder de zending (blok 1), wat een balansfout op het laadplan geeft.' });
+    }
+    if (calc !== d.expected.calc) {
+      problems.push({ field: 'ex2-inp-calc', msg: 'Het ingevulde eurobedrag sluit nog niet aan op de factuur- en rekenregel in kaart 2.' });
+    }
+    if (state.customsVal !== d.expected.customstype) {
+      problems.push({ field: 'ex2-rg-customs-opt-0', msg: 'De gekozen fictieve douane-opdracht past niet bij de richting op kaart 2.' });
+    }
+    if (state.loadplanVal !== d.expected.loadplan) {
+      problems.push({
+        field: 'ex2-rg-loadplan-opt-0',
+        msg: d.overLimit
+          ? 'Kijk naar het live laadplan (blok 4): het herstelde brutogewicht overschrijdt de maximale limiet van vak LC-S, dus reguliere vrijgave op LC-S is niet toegestaan.'
+          : 'Kijk naar het live laadplan (blok 4): de herstelde zending past binnen het geplande vak en vereist directe bevestiging aan de ketenpartners vóór belading.'
+      });
+    }
 
     if (problems.length > 0) {
       state.errors += 1;
       window.AirportGameCore.SoundFX.play('err');
       syncHeader();
+      updateLiveLoadplan(true);
       var first = problems[0];
       window.AirportGameCore.renderFeedback(fbEl, {
         kind: 'err',
-        title: 'Ladingsdossier bevat nog een fout (' + problems.length + ' aandachtspunt' + (problems.length > 1 ? 'en' : '') + ')',
-        text: 'Gevolg in de keten: een fout op vervoersbrief of aangiftekaart zorgt voor vertraging bij vrijgave. Eerste punt: ' + first.msg,
+        title: 'Laadplan geblokkeerd (' + problems.length + ' herstelpunt' + (problems.length > 1 ? 'en' : '') + ')',
+        text: first.msg,
         actions: [{
-          label: 'Hersteloptie: Ga direct naar het te corrigeren onderdeel',
-          onClick: function() {
-            var el = document.getElementById(first.field);
-            if (el) el.focus();
-          }
+          label: 'Ga naar het te herstellen veld',
+          onClick: function() { var el = document.getElementById(first.field); if (el) el.focus(); }
         }]
       });
       return;
     }
 
     state.completed[d.id] = true;
-    document.getElementById('ex2-footer-status').textContent = 'Dossierstatus: Gecontroleerd & vrijgegeven voor transport';
+    updateLiveLoadplan(false);
     var stamp = document.getElementById('ex2-stamp-ok');
     stamp.classList.remove('is-stamped');
     void stamp.offsetWidth;
     stamp.classList.add('is-stamped');
 
-    var bothDone = state.completed.d0 && state.completed.d1;
-    if (bothDone) window.AirportGameCore.notifyExerciseDone(2);
-    window.AirportGameCore.SoundFX.play(bothDone ? 'done' : 'ok');
+    var allDone = state.completed.d0 && state.completed.d1 && state.completed.d2;
+    if (allDone) window.AirportGameCore.notifyExerciseDone(2);
+    window.AirportGameCore.SoundFX.play(allDone ? 'done' : 'ok');
     updateBadge();
     syncHeader();
 
     var acts = [];
-    if (!bothDone) {
-      var nextIdx = state.dossierIdx === 0 ? 1 : 0;
+    if (!allDone) {
+      var nextIdx = !state.completed.d0 ? 0 : (!state.completed.d1 ? 1 : 2);
       acts.push({
         label: 'Open Dossier ' + (nextIdx + 1) + ' →',
         className: 'btn-primary',
@@ -2163,27 +2601,36 @@ body.is-embed .college-logo {
 
     window.AirportGameCore.renderFeedback(fbEl, {
       kind: 'ok',
-      title: bothDone ? 'Oefening 2 volledig voltooid!' : 'Dossier vrijgegeven en verstuurd!',
-      text: 'De afwijkingen zijn gesignaleerd (B1-K3-W1), het fictieve LVB en de oefen-douanekaart zijn compleet opgesteld (B1-K3-W2) en ketenpartners zijn geïnformeerd.',
+      title: allDone ? 'Oefening 2 volledig voltooid (3/3 dossiers)!' : (d.overLimit ? 'LVB hersteld & herindeling gemeld bij laadplanning!' : 'Dossier & laadplan vrijgegeven!'),
+      text: d.overLimit
+        ? 'Je hebt het gewichtsverschil (310 kg) hersteld én direct gezien dat vak LC-S (max. 280 kg) overbelast raakt, zodat de laadplanning op tijd naar VP-M kan omboeken.'
+        : 'Zendinglabel, factuurkaart, hersteld LVB en het live laadplan sluiten volledig op elkaar aan (B1-K3-W1 & W2).',
       actions: acts
     });
   }
 
   function resetEx2() {
     state.errors = 0;
-    state.completed = { d0: false, d1: false };
-    loadDossier(0);
+    state.completed = { d0: false, d1: false, d2: false };
+    var hd = document.getElementById('ex2-hint-drawer');
+    if (hd) hd.open = false;
+    /* Wissel bij Opnieuw automatisch naar een volgend startdossier zodat de afweging varieert */
+    state.playCycle = (state.playCycle + 1) % DOSSIERS.length;
+    loadDossier(state.playCycle);
   }
 
   function initEx2() {
     if (!document.getElementById('module-ex2')) return;
-    document.getElementById('ex2-tab-d0').addEventListener('click', function() { loadDossier(0); });
-    document.getElementById('ex2-tab-d1').addEventListener('click', function() { loadDossier(1); });
+    [0, 1, 2].forEach(function(i) {
+      document.getElementById('ex2-tab-d' + i).addEventListener('click', function() { loadDossier(i); });
+    });
 
     [0, 1, 2, 3].forEach(function(idx) {
       document.getElementById('ex2-field-' + idx).addEventListener('click', function() { onClickField(idx); });
     });
 
+    document.getElementById('ex2-inp-pcs').addEventListener('input', function() { updateLiveLoadplan(false); });
+    document.getElementById('ex2-inp-weight').addEventListener('input', function() { updateLiveLoadplan(false); });
     document.getElementById('ex2-btn-submit').addEventListener('click', checkDossierSubmit);
     loadDossier(0);
   }
